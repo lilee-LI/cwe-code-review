@@ -1,0 +1,121 @@
+[
+  {
+    "case_id": "R5_DEV_MULTI_01",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_MULTI_01",
+    "file": "src/main/java/com/acme/order/OrderService.java"
+  },
+  {
+    "case_id": "R5_DEV_MULTI_02",
+    "language": "cpp",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_MULTI_02",
+    "file": "src/metrics_counter.cpp"
+  },
+  {
+    "case_id": "R5_DEV_VUL4J_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_VUL4J_01",
+    "file": "src/main/java/com/alibaba/fastjson/serializer/ObjectArrayCodec.java"
+  },
+  {
+    "case_id": "R5_DEV_VUL4J_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_VUL4J_02",
+    "file": "util/src/main/java/org/eclipse/rdf4j/common/io/ZipUtil.java"
+  },
+  {
+    "case_id": "R5_DEV_VUL4J_03",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_VUL4J_03",
+    "file": "src/main/java/org/apache/commons/compress/archivers/zip/NioZipEncoding.java"
+  },
+  {
+    "case_id": "R5_DEV_SVEN_01",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_SVEN_01",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R5_DEV_SVEN_02",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_SVEN_02",
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "R5_DEV_SVEN_03",
+    "language": "cpp",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_SVEN_03",
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "R5_DEV_SVEN_04",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_SVEN_04",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R5_DEV_SCB_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_SCB_01",
+    "file": "src/main/java/com/example/service/YamlService.java"
+  },
+  {
+    "case_id": "R5_DEV_SCB_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_SCB_02",
+    "file": "src/main/java/com/example/service/ExpressionService.java"
+  },
+  {
+    "case_id": "R5_DEV_SCB_03",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_SCB_03",
+    "file": "src/compression_tool.c"
+  },
+  {
+    "case_id": "R5_DEV_SCB_04",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_SCB_04",
+    "file": "src/db_processor.c"
+  },
+  {
+    "case_id": "R5_DEV_JULIET_01",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_JULIET_01",
+    "file": "src/worker_01.cpp"
+  },
+  {
+    "case_id": "R5_DEV_JULIET_02",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_JULIET_02",
+    "file": "src/worker_02.cpp"
+  },
+  {
+    "case_id": "R5_DEV_JULIET_03",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_JULIET_03",
+    "file": "src/worker_03.cpp"
+  },
+  {
+    "case_id": "R5_DEV_CWEBENCH_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_DEV_CWEBENCH_01",
+    "file": "src/main/java/org/jenkinsci/plugins/docker/commons/credentials/DockerRegistryEndpoint.java"
+  }
+]

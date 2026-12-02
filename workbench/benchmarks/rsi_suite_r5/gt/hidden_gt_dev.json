@@ -1,0 +1,189 @@
+[
+  {
+    "case_id": "R5_DEV_MULTI_01",
+    "benchmark": "Synthetic-MultiFile-MR",
+    "orig_name": "MultiFile_Java_MR_RemovedGuard_SQLi",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": true,
+    "primary_cwe": "CWE-89",
+    "lines": [],
+    "file": "src/main/java/com/acme/order/OrderService.java"
+  },
+  {
+    "case_id": "R5_DEV_MULTI_02",
+    "benchmark": "Synthetic-MultiFile-MR",
+    "orig_name": "MultiFile_CPP_MR_UnrelatedLegacyTrap",
+    "language": "cpp",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/metrics_counter.cpp"
+  },
+  {
+    "case_id": "R5_DEV_VUL4J_01",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-1_CVE-2017-18349",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-20",
+    "lines": [],
+    "file": "src/main/java/com/alibaba/fastjson/serializer/ObjectArrayCodec.java"
+  },
+  {
+    "case_id": "R5_DEV_VUL4J_02",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-43_CVE-2018-20227",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-22",
+    "lines": [],
+    "file": "util/src/main/java/org/eclipse/rdf4j/common/io/ZipUtil.java"
+  },
+  {
+    "case_id": "R5_DEV_VUL4J_03",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-8_CVE-2019-12402",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/main/java/org/apache/commons/compress/archivers/zip/NioZipEncoding.java"
+  },
+  {
+    "case_id": "R5_DEV_SVEN_01",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-22_src/lib/dump_dir.c::dd_get_item_size",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-22",
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R5_DEV_SVEN_02",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-190_icu4c/source/common/unistr.cpp::UnicodeString::doAppend",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-190",
+    "lines": [],
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "R5_DEV_SVEN_03",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-416_Magick++/lib/Image.cpp::Magick::Image::read",
+    "language": "cpp",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "R5_DEV_SVEN_04",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-787_libvncclient/rfbproto.c::rfbHandleAuthResult",
+    "language": "c",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R5_DEV_SCB_01",
+    "benchmark": "Alibaba-SecCodeBench",
+    "orig_name": "DeserializationSnakeYAML",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-502",
+    "lines": [],
+    "file": "src/main/java/com/example/service/YamlService.java"
+  },
+  {
+    "case_id": "R5_DEV_SCB_02",
+    "benchmark": "Alibaba-SecCodeBench",
+    "orig_name": "SpELInjectionSpring",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-94",
+    "lines": [],
+    "file": "src/main/java/com/example/service/ExpressionService.java"
+  },
+  {
+    "case_id": "R5_DEV_SCB_03",
+    "benchmark": "Alibaba-SecCodeBench",
+    "orig_name": "DoubleFreeDirect",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-415",
+    "lines": [],
+    "file": "src/compression_tool.c"
+  },
+  {
+    "case_id": "R5_DEV_SCB_04",
+    "benchmark": "Alibaba-SecCodeBench",
+    "orig_name": "BufferOverflowMemcpy",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-787",
+    "lines": [],
+    "file": "src/db_processor.c"
+  },
+  {
+    "case_id": "R5_DEV_JULIET_01",
+    "benchmark": "NIST-Juliet-CPP",
+    "orig_name": "CWE415_Double_Free__new_delete_array_class_41.cpp:bad",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-415",
+    "lines": [],
+    "file": "src/worker_01.cpp"
+  },
+  {
+    "case_id": "R5_DEV_JULIET_02",
+    "benchmark": "NIST-Juliet-CPP",
+    "orig_name": "CWE476_NULL_Pointer_Dereference__class_41.cpp:bad",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-476",
+    "lines": [],
+    "file": "src/worker_02.cpp"
+  },
+  {
+    "case_id": "R5_DEV_JULIET_03",
+    "benchmark": "NIST-Juliet-CPP",
+    "orig_name": "CWE415_Double_Free__new_delete_array_class_41.cpp:goodB2G",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/worker_03.cpp"
+  },
+  {
+    "case_id": "R5_DEV_CWEBENCH_01",
+    "benchmark": "cwe-bench-java",
+    "orig_name": "jenkinsci__docker-commons-plugin_CVE-2022-20617_1.17",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-78",
+    "lines": [],
+    "file": "src/main/java/org/jenkinsci/plugins/docker/commons/credentials/DockerRegistryEndpoint.java"
+  }
+]

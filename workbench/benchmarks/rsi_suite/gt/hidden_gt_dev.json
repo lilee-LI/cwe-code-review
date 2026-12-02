@@ -1,0 +1,144 @@
+[
+  {
+    "case_id": "DEV_C_01",
+    "benchmark": "CASTLE-Benchmark",
+    "orig_name": "CASTLE-125-1.c",
+    "language": "c",
+    "mode": "mr",
+    "vulnerable": true,
+    "primary_cwe": "CWE-125",
+    "lines": [
+      7
+    ],
+    "file": "src/mod_01.c"
+  },
+  {
+    "case_id": "DEV_C_02",
+    "benchmark": "CASTLE-Benchmark",
+    "orig_name": "CASTLE-787-1.c",
+    "language": "c",
+    "mode": "mr",
+    "vulnerable": true,
+    "primary_cwe": "CWE-787",
+    "lines": [
+      7
+    ],
+    "file": "src/mod_02.c"
+  },
+  {
+    "case_id": "DEV_C_03",
+    "benchmark": "CASTLE-Benchmark",
+    "orig_name": "CASTLE-416-1.c",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-416",
+    "lines": [
+      20
+    ],
+    "file": "src/mod_03.c"
+  },
+  {
+    "case_id": "DEV_C_04",
+    "benchmark": "CASTLE-Benchmark",
+    "orig_name": "CASTLE-761-1.c",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-761",
+    "lines": [
+      15,
+      19,
+      22
+    ],
+    "file": "src/mod_04.c"
+  },
+  {
+    "case_id": "DEV_C_05",
+    "benchmark": "CASTLE-Benchmark",
+    "orig_name": "CASTLE-787-9.c",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/mod_05.c"
+  },
+  {
+    "case_id": "DEV_C_06",
+    "benchmark": "CASTLE-Benchmark",
+    "orig_name": "CASTLE-416-9.c",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/mod_06.c"
+  },
+  {
+    "case_id": "DEV_JAVA_01",
+    "benchmark": "OWASP-BenchmarkJava",
+    "orig_name": "BenchmarkTest00001",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": true,
+    "primary_cwe": "CWE-22",
+    "lines": [],
+    "file": "src/main/java/com/acme/app/Handler01.java"
+  },
+  {
+    "case_id": "DEV_JAVA_02",
+    "benchmark": "OWASP-BenchmarkJava",
+    "orig_name": "BenchmarkTest00008",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": true,
+    "primary_cwe": "CWE-89",
+    "lines": [],
+    "file": "src/main/java/com/acme/app/Handler02.java"
+  },
+  {
+    "case_id": "DEV_JAVA_03",
+    "benchmark": "OWASP-BenchmarkJava",
+    "orig_name": "BenchmarkTest00003",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-328",
+    "lines": [],
+    "file": "src/main/java/com/acme/app/Handler03.java"
+  },
+  {
+    "case_id": "DEV_JAVA_04",
+    "benchmark": "OWASP-BenchmarkJava",
+    "orig_name": "BenchmarkTest00004",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-501",
+    "lines": [],
+    "file": "src/main/java/com/acme/app/Handler04.java"
+  },
+  {
+    "case_id": "DEV_JAVA_05",
+    "benchmark": "OWASP-BenchmarkJava",
+    "orig_name": "BenchmarkTest00009",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/main/java/com/acme/app/Handler05.java"
+  },
+  {
+    "case_id": "DEV_JAVA_06",
+    "benchmark": "OWASP-BenchmarkJava",
+    "orig_name": "BenchmarkTest00010",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/main/java/com/acme/app/Handler06.java"
+  }
+]

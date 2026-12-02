@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "ace_positive_patterns",
+  "language": "java",
+  "entries": [
+    {
+      "pattern_id": "MEM-JAVA-POS-001",
+      "language": "java",
+      "cwe_ids": ["CWE-22"],
+      "tags": ["zip", "archive", "path-traversal", "zip-slip", "filesystem"],
+      "summary": "ZipSlip 归档解压路径穿越：ZipEntry.getName() 直接拼接目标目录写入",
+      "trigger_shape": "遍历 ZipInputStream / ZipFile 时直接 new File(destDir, entry.getName()) 或 destPath.resolve(entry.getName()) 写入文件，未校验 canonical/normalized 路径是否仍落在 destDir 内。",
+      "verification_hint": "检查是否使用 normalize().startsWith(destNormalized) 或 getCanonicalPath().startsWith(destCanonical + File.separator)。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-POS-002",
+      "language": "java",
+      "cwe_ids": ["CWE-89"],
+      "tags": ["sql", "mybatis", "jdbc", "sqli", "interpolation"],
+      "summary": "MyBatis ${} 与 JDBC 字符串拼接 SQL 注入（含 ORDER BY / IN 场景）",
+      "trigger_shape": "在 @Select/@Update/XML 中使用 ${param}，或在 Statement/JdbcTemplate/createNativeQuery 中用 + / String.format 拼接用户输入。",
+      "verification_hint": "确认变量来源于外部请求参数，且未通过固定白名单枚举映射。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-POS-003",
+      "language": "java",
+      "cwe_ids": ["CWE-502"],
+      "tags": ["deserialization", "objectinputstream", "snakeyaml", "jackson", "fastjson"],
+      "summary": "不可信输入进入多态反序列化（ObjectInputStream / SnakeYAML / Jackson / Fastjson）",
+      "trigger_shape": "对网络/请求字节流或文本调用 ObjectInputStream.readObject()（未覆写 resolveClass 且无 ObjectInputFilter）、new Yaml().load()（未使用 SafeConstructor）、enableDefaultTyping() 或未限制类型的 JSON.parseObject。",
+      "verification_hint": "确认输入可控且无封闭类型白名单限制。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-POS-004",
+      "language": "java",
+      "cwe_ids": ["CWE-611"],
+      "tags": ["xxe", "xml", "documentbuilder", "saxparser", "dom4j"],
+      "summary": "XML 解析工厂未禁用 DOCTYPE 与外部实体导致 XXE",
+      "trigger_shape": "使用 DocumentBuilderFactory / SAXParserFactory / XMLInputFactory / TransformerFactory / SAXReader 解析外部 XML，未设置 disallow-doctype-decl=true 或禁用外部实体特性。",
+      "verification_hint": "检查同一工厂实例配置块中是否遗漏任意关键 feature。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-POS-005",
+      "language": "java",
+      "cwe_ids": ["CWE-918"],
+      "tags": ["ssrf", "url", "httpclient", "resttemplate", "webclient"],
+      "summary": "服务端发起用户可控 URL 请求且未拦截内网/环回/元数据地址",
+      "trigger_shape": "请求参数直接构造 URL/URI 传入 openConnection/RestTemplate/HttpClient/WebClient，未限定 http/https 协议、未解析 IP 屏蔽私有/环回/链路本地段或未处理重定向。",
+      "verification_hint": "警惕仅用字符串前缀或 contains 判断域名（易被 userinfo@ 或子域名绕过）。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-POS-006",
+      "language": "java",
+      "cwe_ids": ["CWE-22", "CWE-73"],
+      "tags": ["path-traversal", "prefix-bypass", "startswith", "file"],
+      "summary": "路径前缀校验缺少目录分隔符导致同级兄弟目录绕过",
+      "trigger_shape": "使用 canonicalPath.startsWith(baseDir.getCanonicalPath()) 而 baseDir 末尾无 File.separator（例如 /app/data 允许访问 /app/data_secret/key）。",
+      "verification_hint": "优先采用 Path.normalize().startsWith(basePath.normalize())（Path.startsWith 按路径段比较）。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-POS-007",
+      "language": "java",
+      "cwe_ids": ["CWE-78", "CWE-917"],
+      "tags": ["command-injection", "spel", "processbuilder", "runtime-exec"],
+      "summary": "通过 sh -c / cmd /c 或 StandardEvaluationContext 触发命令/SpEL 注入",
+      "trigger_shape": "ProcessBuilder(\"sh\", \"-c\", cmd + userInput) 或 SpelExpressionParser.parseExpression(userInput).getValue(StandardEvaluationContext)。",
+      "verification_hint": "即便用了 ProcessBuilder，只要调用了 shell -c 且命令串拼入不可信输入仍构成命令注入。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-POS-008",
+      "language": "java",
+      "cwe_ids": ["CWE-639", "CWE-862"],
+      "tags": ["idor", "authorization", "controller", "ownership", "spring"],
+      "summary": "基于请求传入主键 ID 直接读写/删除对象，缺少归属权或角色校验（IDOR）",
+      "trigger_shape": "Controller/Service 接口接收客户端传入的 orderId/userId/fileId 直接执行查询修改删除，未绑定当前登录态主体 ID 或校验角色权限。",
+      "verification_hint": "检查是否通过 SecurityContext/Session 获取当前用户并参与查询条件。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-POS-009",
+      "language": "java",
+      "cwe_ids": ["CWE-772", "CWE-775"],
+      "tags": ["resource-leak", "stream", "connection", "lock", "exception"],
+      "summary": "非 try-with-resources 打开流/连接/锁，在异常或早退分支泄漏",
+      "trigger_shape": "在 try 块外部或未使用 try-with-resources 打开 InputStream/Connection/Statement，并在方法末尾才 close()；或者 ReentrantLock.lock() 未在紧随其后的 try-finally 中 unlock()。",
+      "verification_hint": "跟踪每一条异常抛出与 early return 路径。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-POS-010",
+      "language": "java",
+      "cwe_ids": ["CWE-362"],
+      "tags": ["concurrency", "dcl", "volatile", "hashmap", "race"],
+      "summary": "双重检查锁（DCL）缺少 volatile 或多线程共享非线程安全 HashMap",
+      "trigger_shape": "单例懒加载 DCL 字段未声明 volatile 导致部分构造对象发布；或者多线程并发读写 static/单例 HashMap/ArrayList 及非原子 check-then-act。",
+      "verification_hint": "确认该实例确实被多请求/多线程共享访问。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-POS-011",
+      "language": "java",
+      "cwe_ids": ["CWE-327", "CWE-798", "CWE-295"],
+      "tags": ["crypto", "ecb", "hardcoded-secret", "trustmanager", "tls"],
+      "summary": "AES/ECB 模式、硬编码加解密密钥或空实现 X509TrustManager",
+      "trigger_shape": "Cipher.getInstance(\"AES\") 默认等价 ECB；SecretKeySpec 使用源码字面量字节；checkServerTrusted 方法体为空或 HostnameVerifier 恒返回 true。",
+      "verification_hint": "确认密钥字面量并非仅存在于测试桩代码中。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-POS-012",
+      "language": "java",
+      "cwe_ids": ["CWE-1333", "CWE-770"],
+      "tags": ["redos", "regex", "zip-bomb", "oom", "unbounded"],
+      "summary": "嵌套量词正则导致 ReDoS 或外部可控长度分配/解压无上限",
+      "trigger_shape": "对外部长字符串匹配形如 (a+)+ / ([a-zA-Z]+)* 的正则；或直接按外部 header 长度 new byte[len] / 解压 ZipEntry 不累计总解压字节数。",
+      "verification_hint": "检查输入长度和量词嵌套结构。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-POS-013",
+      "language": "java",
+      "cwe_ids": ["CWE-476", "CWE-252"],
+      "tags": ["null", "map-get", "inputstream-read", "optional"],
+      "summary": "忽略 InputStream.read 返回字节数或 Map.get 返回空值直接拆箱/解引用",
+      "trigger_shape": "调用 inputStream.read(buf) 后未检查返回值直接使用完整 buf；或 map.get(key).method() / optional.get() 前无空检查或 isPresent()。",
+      "verification_hint": "确认上游不能保证 key 必然存在或流必定一次性读满。",
+      "status": "promoted"
+    }
+  ]
+}

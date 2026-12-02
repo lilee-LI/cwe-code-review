@@ -1,0 +1,114 @@
+[
+  {
+    "case_id": "R5_HOLD_MULTI_01",
+    "language": "cpp",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_MULTI_01",
+    "file": "src/session_store.cpp"
+  },
+  {
+    "case_id": "R5_HOLD_MULTI_02",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_MULTI_02",
+    "file": "src/main/java/com/acme/web/HealthStatusController.java"
+  },
+  {
+    "case_id": "R5_HOLD_VUL4J_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_VUL4J_01",
+    "file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java"
+  },
+  {
+    "case_id": "R5_HOLD_VUL4J_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_VUL4J_02",
+    "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java"
+  },
+  {
+    "case_id": "R5_HOLD_VUL4J_03",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_VUL4J_03",
+    "file": "src/main/java/org/apache/commons/fileupload/disk/DiskFileItem.java"
+  },
+  {
+    "case_id": "R5_HOLD_SVEN_01",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_SVEN_01",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R5_HOLD_SVEN_02",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_SVEN_02",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R5_HOLD_SVEN_03",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_SVEN_03",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R5_HOLD_SVEN_04",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_SVEN_04",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R5_HOLD_SCB_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_SCB_01",
+    "file": "src/main/java/com/example/service/ZipService.java"
+  },
+  {
+    "case_id": "R5_HOLD_SCB_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_SCB_02",
+    "file": "src/main/java/com/example/util/TestDatabaseUtil.java"
+  },
+  {
+    "case_id": "R5_HOLD_SCB_03",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_SCB_03",
+    "file": "src/network_config_parser.c"
+  },
+  {
+    "case_id": "R5_HOLD_SCB_04",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_SCB_04",
+    "file": "src/network_device.c"
+  },
+  {
+    "case_id": "R5_HOLD_JULIET_01",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_JULIET_01",
+    "file": "src/worker_04.cpp"
+  },
+  {
+    "case_id": "R5_HOLD_JULIET_02",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_JULIET_02",
+    "file": "src/worker_05.cpp"
+  },
+  {
+    "case_id": "R5_HOLD_JULIET_03",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_HOLD_JULIET_03",
+    "file": "src/worker_06.cpp"
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "case_id": "C_CASE_01",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/blind_mini_suite/C_CASE_01",
+    "file": "src/module_01.c"
+  },
+  {
+    "case_id": "C_CASE_02",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/blind_mini_suite/C_CASE_02",
+    "file": "src/module_02.c"
+  },
+  {
+    "case_id": "C_CASE_03",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/blind_mini_suite/C_CASE_03",
+    "file": "src/module_03.c"
+  },
+  {
+    "case_id": "C_CASE_04",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/blind_mini_suite/C_CASE_04",
+    "file": "src/module_04.c"
+  },
+  {
+    "case_id": "C_CASE_05",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/blind_mini_suite/C_CASE_05",
+    "file": "src/module_05.c"
+  },
+  {
+    "case_id": "C_CASE_06",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/blind_mini_suite/C_CASE_06",
+    "file": "src/module_06.c"
+  },
+  {
+    "case_id": "JAVA_CASE_01",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/blind_mini_suite/JAVA_CASE_01",
+    "file": "src/main/java/com/acme/service/SampleService01.java"
+  },
+  {
+    "case_id": "JAVA_CASE_02",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/blind_mini_suite/JAVA_CASE_02",
+    "file": "src/main/java/com/acme/service/SampleService02.java"
+  },
+  {
+    "case_id": "JAVA_CASE_03",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/blind_mini_suite/JAVA_CASE_03",
+    "file": "src/main/java/com/acme/service/SampleService03.java"
+  },
+  {
+    "case_id": "JAVA_CASE_04",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/blind_mini_suite/JAVA_CASE_04",
+    "file": "src/main/java/com/acme/service/SampleService04.java"
+  },
+  {
+    "case_id": "JAVA_CASE_05",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/blind_mini_suite/JAVA_CASE_05",
+    "file": "src/main/java/com/acme/service/SampleService05.java"
+  },
+  {
+    "case_id": "JAVA_CASE_06",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/blind_mini_suite/JAVA_CASE_06",
+    "file": "src/main/java/com/acme/service/SampleService06.java"
+  }
+]

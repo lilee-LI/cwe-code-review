@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "ace_fp_suppression",
+  "language": "cpp",
+  "entries": [
+    {
+      "pattern_id": "MEM-CPP-FP-001",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-401",
+        "CWE-772",
+        "CWE-667",
+        "CWE-415"
+      ],
+      "tags": [
+        "raii",
+        "unique_ptr",
+        "shared_ptr",
+        "lock_guard",
+        "scoped_lock"
+      ],
+      "summary": "标准库及项目自定义 RAII 包装器自动管理内存、句柄与锁生命周期",
+      "safe_idiom": "资源在构造时直接交由 std::unique_ptr / std::shared_ptr / std::lock_guard / std::unique_lock / std::ifstream 托管且未通过 .release() 或裸指针逃逸，异常与早退路径均会自动析构释放。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-FP-002",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-787",
+        "CWE-120",
+        "CWE-170"
+      ],
+      "tags": [
+        "snprintf",
+        "sizeof",
+        "bounds-check",
+        "nul"
+      ],
+      "summary": "snprintf(buf, sizeof(buf), ...) 对静态数组自动保证上限与 NUL 终止",
+      "safe_idiom": "对真实数组 char buf[N] 调用 snprintf(buf, sizeof(buf), \"%s\", s) 时，snprintf 保证最多写入 N-1 字符并强制 NUL 终止（前提是不直接将返回值不加裁剪地累加作下一轮偏移）。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-FP-003",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-787",
+        "CWE-125",
+        "CWE-195"
+      ],
+      "tags": [
+        "dominating-guard",
+        "size_t",
+        "bounds"
+      ],
+      "summary": "同一路径已用无符号/双侧边界校验支配后续 memcpy 或下标访问",
+      "safe_idiom": "在 memcpy(dst, src, len) 前存在 if (len < 0 || (size_t)len > cap) return; 或 len 本身类型为 size_t 且已校验 len <= sizeof(dst)。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-FP-004",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-416",
+        "CWE-415"
+      ],
+      "tags": [
+        "set-null",
+        "after-free",
+        "cleanup"
+      ],
+      "summary": "free/delete 后立即置 NULL/nullptr 且无其他有效别名指针",
+      "safe_idiom": "free(ptr); ptr = NULL; 之后即使统一 cleanup 再次执行 free(ptr) 也是 C 标准合法的空操作，不构成 Double Free。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-FP-005",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-476"
+      ],
+      "tags": [
+        "xmalloc",
+        "abort",
+        "non-null-allocator"
+      ],
+      "summary": "项目明确定义永不返回 NULL（OOM 时 abort/throw）的封装分配器或 C++ new",
+      "safe_idiom": "普通 C++ new (不带 std::nothrow) 失败抛出 std::bad_alloc 而不返回 nullptr；或仓库 L2 记忆已登记自定义 xmalloc/safe_alloc 内部失败直接 abort/exit。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-FP-006",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-134"
+      ],
+      "tags": [
+        "format-string",
+        "literal"
+      ],
+      "summary": "格式串为编译期字符串字面量或 constexpr const char*",
+      "safe_idiom": "printf(\"%s\\n\", user_str) 或使用常量格式串宏拼接（如 PRIu64），用户输入仅作为可变参数而非格式串本身。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-FP-007",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-457",
+        "CWE-908"
+      ],
+      "tags": [
+        "zero-init",
+        "memset",
+        "aggregate-init"
+      ],
+      "summary": "声明处采用 = {0} / {} 聚合零初始化或后续覆盖写入全部字节",
+      "safe_idiom": "struct Foo f = {0}; 或 Foo f{}; 在 C/C++ 中将所有成员及 C++ 值初始化清零；需要注意 C 中 = {0} 对 struct padding 字节的特殊要求仅在直接 memcpy 发送给外部时才构成信息泄露。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-FP-008",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-190"
+      ],
+      "tags": [
+        "overflow-check",
+        "builtin-overflow",
+        "precondition"
+      ],
+      "summary": "使用 __builtin_mul_overflow / std::numeric_limits 除法前置校验",
+      "safe_idiom": "在乘法前已判断 if (elem_size != 0 && count > SIZE_MAX / elem_size) return -1; 或使用 __builtin_mul_overflow(count, elem_size, &total)。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-FP-009",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-401"
+      ],
+      "tags": [
+        "ownership-transfer",
+        "out-param",
+        "factory"
+      ],
+      "summary": "函数为工厂/构造函数，在成功路径将新分配指针通过返回值或 *out 参数合法移交调用方",
+      "safe_idiom": "仅在失败退出路径需要释放，成功路径通过 return ptr 或 *out = ptr 移交所有权（此时不能误报成功路径内存泄漏）。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-FP-010",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-787",
+        "CWE-125"
+      ],
+      "tags": [
+        "vector-at",
+        "span",
+        "bounds-checked-container"
+      ],
+      "summary": "使用 std::vector::at / std::array::at 等带越界抛异常容器方法（非安全上下文）",
+      "safe_idiom": "at() 越界会抛出 std::out_of_range 不会导致内存破坏；仅在异常未捕获引发进程崩溃或 DoS 时需关注。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-FP-011",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-252",
+        "CWE-457"
+      ],
+      "tags": [
+        "scanf",
+        "interactive-loop",
+        "bounds-safe",
+        "nitpick"
+      ],
+      "summary": "有严格缓冲区容量与循环范围校验的交互式 scanf 提示不应误报为漏洞",
+      "safe_idiom": "本地交互式 CLI 中使用带字段宽度的 scanf（如 %9d）并受后续上下界校验与固定大小输出数组约束、且无远程/不可信越界路径时，未处理 EOF 属健壮性微瑕而非可利用内存/安全 CWE。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-FP-012",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-416",
+        "CWE-415"
+      ],
+      "tags": [
+        "no-op-callee",
+        "pointer-pass-by-value",
+        "uaf-false-positive",
+        "double-free-false-positive"
+      ],
+      "summary": "仅将已释放指针按值传入从不解引用也从不再次释放该参数的空操作辅助函数不构成 UAF/Double-Free",
+      "safe_idiom": "调用方执行 delete/delete[]/free 后虽把指针变量传给 helper(data)，但检查 helper 函数体发现其仅为空语句或日志占位、既未执行 *data / data-> / data[] 解引用也未再次 delete/free，则运行时不发生任何悬垂解引用或二次释放，应判为 REFUTED。",
+      "status": "promoted"
+    }
+  ]
+}

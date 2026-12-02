@@ -1,0 +1,22 @@
+# Python caches
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Review & runtime artifacts
+**/.review_work/
+workbench/benchmarks/rsi_runs/
+
+# External cloned benchmark repositories & generated case snapshots
+workbench/benchmarks/BenchmarkJava/
+workbench/benchmarks/CASTLE-Benchmark/
+workbench/benchmarks/cwe-bench-java/
+workbench/benchmarks/juliet-cpp/
+workbench/benchmarks/sec-code-bench/
+workbench/benchmarks/sven/
+workbench/benchmarks/vul4j/
+workbench/benchmarks/rsi_suite*/repos/
+workbench/benchmarks/rsi_suite*/_stage/
+workbench/benchmarks/ood_suite_v1/repos/
+workbench/benchmarks/blind_mini_suite/repos/
+workbench/benchmarks/samples/

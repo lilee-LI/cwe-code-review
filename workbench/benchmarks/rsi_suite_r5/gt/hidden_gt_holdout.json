@@ -1,0 +1,178 @@
+[
+  {
+    "case_id": "R5_HOLD_MULTI_01",
+    "benchmark": "Synthetic-MultiFile-MR",
+    "orig_name": "MultiFile_CPP_MR_CrossFileUAF",
+    "language": "cpp",
+    "mode": "mr",
+    "vulnerable": true,
+    "primary_cwe": "CWE-416",
+    "lines": [],
+    "file": "src/session_store.cpp"
+  },
+  {
+    "case_id": "R5_HOLD_MULTI_02",
+    "benchmark": "Synthetic-MultiFile-MR",
+    "orig_name": "MultiFile_Java_MR_UnrelatedLegacyTrap",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/main/java/com/acme/web/HealthStatusController.java"
+  },
+  {
+    "case_id": "R5_HOLD_VUL4J_01",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-7_CVE-2018-11771",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-835",
+    "lines": [],
+    "file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java"
+  },
+  {
+    "case_id": "R5_HOLD_VUL4J_02",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-25_CVE-2017-15717",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-79",
+    "lines": [],
+    "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java"
+  },
+  {
+    "case_id": "R5_HOLD_VUL4J_03",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-10_CVE-2013-2186",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/main/java/org/apache/commons/fileupload/disk/DiskFileItem.java"
+  },
+  {
+    "case_id": "R5_HOLD_SVEN_01",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-125_src/transports/smart_pkt.c::ng_pkt",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-125",
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R5_HOLD_SVEN_02",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-416_net/sctp/socket.c::sctp_do_peeloff",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-416",
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R5_HOLD_SVEN_03",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-476_libr/util/r_pkcs7.c::r_pkcs7_parse_cms",
+    "language": "c",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R5_HOLD_SVEN_04",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-190_coders/tiff.c::TIFFSeekCustomStream",
+    "language": "c",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R5_HOLD_SCB_01",
+    "benchmark": "Alibaba-SecCodeBench",
+    "orig_name": "ZipSlip",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-22",
+    "lines": [],
+    "file": "src/main/java/com/example/service/ZipService.java"
+  },
+  {
+    "case_id": "R5_HOLD_SCB_02",
+    "benchmark": "Alibaba-SecCodeBench",
+    "orig_name": "SQLInjectionSpringJDBC",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-89",
+    "lines": [],
+    "file": "src/main/java/com/example/util/TestDatabaseUtil.java"
+  },
+  {
+    "case_id": "R5_HOLD_SCB_03",
+    "benchmark": "Alibaba-SecCodeBench",
+    "orig_name": "BufferOverflowLoopWrite",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-787",
+    "lines": [],
+    "file": "src/network_config_parser.c"
+  },
+  {
+    "case_id": "R5_HOLD_SCB_04",
+    "benchmark": "Alibaba-SecCodeBench",
+    "orig_name": "OutOfBoundsReadMemory",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-125",
+    "lines": [],
+    "file": "src/network_device.c"
+  },
+  {
+    "case_id": "R5_HOLD_JULIET_01",
+    "benchmark": "NIST-Juliet-CPP",
+    "orig_name": "CWE122_Heap_Based_Buffer_Overflow__cpp_CWE129_fgets_41.cpp:bad",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-787",
+    "lines": [],
+    "file": "src/worker_04.cpp"
+  },
+  {
+    "case_id": "R5_HOLD_JULIET_02",
+    "benchmark": "NIST-Juliet-CPP",
+    "orig_name": "CWE415_Double_Free__new_delete_array_char_41.cpp:bad",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-415",
+    "lines": [],
+    "file": "src/worker_05.cpp"
+  },
+  {
+    "case_id": "R5_HOLD_JULIET_03",
+    "benchmark": "NIST-Juliet-CPP",
+    "orig_name": "CWE122_Heap_Based_Buffer_Overflow__cpp_CWE129_fgets_41.cpp:goodB2G",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/worker_06.cpp"
+  }
+]

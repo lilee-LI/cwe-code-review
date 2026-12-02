@@ -1,0 +1,2582 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "cwe_catalog",
+  "description": "Structured MITRE CWE-1000/699 subset for Java and C/C++ code review, with abstraction hierarchy, language applicability, and confusion-pair disambiguation rules.",
+  "cwes": [
+    {
+      "cwe_id": "CWE-119",
+      "name_en": "Improper Restriction of Operations within the Bounds of a Memory Buffer",
+      "name_zh": "内存缓冲区边界操作限制不当",
+      "abstraction": "Class",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-118",
+      "definition": "Software performs operations on a memory buffer outside its intended boundary. Prefer child Base CWEs (CWE-787 for write, CWE-125 for read, CWE-120/121/122 for specific buffer overflow modes) whenever direction or location is known.",
+      "keywords": [
+        "buffer",
+        "bounds",
+        "memory",
+        "overflow",
+        "oob"
+      ],
+      "typical_sinks": [
+        "memcpy",
+        "memmove",
+        "strcpy",
+        "buffer[i]"
+      ]
+    },
+    {
+      "cwe_id": "CWE-120",
+      "name_en": "Buffer Copy without Checking Size of Input ('Classic Buffer Overflow')",
+      "name_zh": "复制缓冲区时未检查输入大小（经典缓冲区溢出）",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-119",
+      "definition": "The program copies an input buffer to an output buffer without verifying that the size of the input buffer is less than the size of the output buffer.",
+      "keywords": [
+        "strcpy",
+        "strcat",
+        "sprintf",
+        "gets",
+        "scanf",
+        "copy",
+        "unbounded copy"
+      ],
+      "typical_sinks": [
+        "strcpy",
+        "strcat",
+        "sprintf",
+        "vsprintf",
+        "gets"
+      ]
+    },
+    {
+      "cwe_id": "CWE-121",
+      "name_en": "Stack-based Buffer Overflow",
+      "name_zh": "基于栈的缓冲区溢出",
+      "abstraction": "Variant",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-787",
+      "definition": "A stack-based buffer overflow condition where the buffer being overwritten is allocated on the stack (local array or alloca).",
+      "keywords": [
+        "stack",
+        "local array",
+        "alloca",
+        "stack overflow",
+        "char buf["
+      ],
+      "typical_sinks": [
+        "memcpy(local_buf",
+        "strcpy(local_buf",
+        "sprintf(local_buf",
+        "read(fd, local_buf"
+      ]
+    },
+    {
+      "cwe_id": "CWE-122",
+      "name_en": "Heap-based Buffer Overflow",
+      "name_zh": "基于堆的缓冲区溢出",
+      "abstraction": "Variant",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-787",
+      "definition": "A heap overflow condition where the buffer being overwritten is allocated in the heap portion of memory (malloc/calloc/realloc/new).",
+      "keywords": [
+        "heap",
+        "malloc",
+        "calloc",
+        "realloc",
+        "new[]",
+        "heap overflow"
+      ],
+      "typical_sinks": [
+        "memcpy(heap_ptr",
+        "memmove(heap_ptr",
+        "strcpy(heap_ptr"
+      ]
+    },
+    {
+      "cwe_id": "CWE-125",
+      "name_en": "Out-of-bounds Read",
+      "name_zh": "越界读",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-119",
+      "definition": "The product reads data past the end, or before the beginning, of the intended buffer or array.",
+      "keywords": [
+        "out-of-bounds read",
+        "oob read",
+        "over-read",
+        "index out of bounds",
+        "negative index",
+        "underread"
+      ],
+      "typical_sinks": [
+        "arr[idx]",
+        "memcpy(dst, src",
+        "memcmp",
+        "strnlen",
+        "buf.charAt"
+      ]
+    },
+    {
+      "cwe_id": "CWE-787",
+      "name_en": "Out-of-bounds Write",
+      "name_zh": "越界写",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-119",
+      "definition": "The product writes data past the end, or before the beginning, of the intended buffer or array.",
+      "keywords": [
+        "out-of-bounds write",
+        "oob write",
+        "buffer write",
+        "overwrite",
+        "off-by-one write",
+        "heap write",
+        "stack write",
+        "strcpy",
+        "strcat",
+        "sprintf",
+        "gets",
+        "scanf"
+      ],
+      "typical_sinks": [
+        "memcpy",
+        "memmove",
+        "memset",
+        "snprintf",
+        "strcpy",
+        "strcat",
+        "sprintf",
+        "gets",
+        "scanf",
+        "arr[idx] ="
+      ]
+    },
+    {
+      "cwe_id": "CWE-193",
+      "name_en": "Off-by-one Error",
+      "name_zh": "差一错误（Off-by-one）",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-682",
+      "definition": "A product calculates or uses an incorrect maximum or minimum value that is 1 more, or 1 less, than the correct value, often on loop bounds or NUL terminator placement.",
+      "keywords": [
+        "off-by-one",
+        "<= size",
+        "nul terminator",
+        "buf[len]",
+        "strncat"
+      ],
+      "typical_sinks": [
+        "for (i = 0; i <= n",
+        "buf[len] = '\\0'",
+        "strncat"
+      ]
+    },
+    {
+      "cwe_id": "CWE-170",
+      "name_en": "Improper Null Termination",
+      "name_zh": "空字符终止不当",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-665",
+      "definition": "The product does not terminate or incorrectly terminates a string or array with a null character or equivalent terminator.",
+      "keywords": [
+        "null termination",
+        "nul",
+        "strncpy",
+        "non-null-terminated",
+        "c-string"
+      ],
+      "typical_sinks": [
+        "strncpy",
+        "readlink",
+        "recv",
+        "read"
+      ]
+    },
+    {
+      "cwe_id": "CWE-415",
+      "name_en": "Double Free",
+      "name_zh": "双重释放",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-666",
+      "definition": "The product calls free() twice on the same memory address, potentially corrupting memory management data structures.",
+      "keywords": [
+        "double free",
+        "free twice",
+        "delete twice",
+        "cleanup",
+        "goto err"
+      ],
+      "typical_sinks": [
+        "free(",
+        "delete ",
+        "delete[] "
+      ]
+    },
+    {
+      "cwe_id": "CWE-416",
+      "name_en": "Use After Free",
+      "name_zh": "释放后使用（UAF）",
+      "abstraction": "Variant",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-825",
+      "definition": "Referencing memory after it has been freed can cause a program to crash, use unexpected values, or execute code.",
+      "keywords": [
+        "use after free",
+        "uaf",
+        "dangling pointer",
+        "iterator invalidation",
+        "freed",
+        "deleted"
+      ],
+      "typical_sinks": [
+        "free(",
+        "delete ",
+        "realloc(",
+        "vector::push_back",
+        "->"
+      ]
+    },
+    {
+      "cwe_id": "CWE-825",
+      "name_en": "Expired Pointer Dereference",
+      "name_zh": "过期指针解引用",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-672",
+      "definition": "The program dereferences a pointer that contains a location for memory that was previously valid, but is no longer valid (includes returning pointer to local stack).",
+      "keywords": [
+        "dangling",
+        "stack return",
+        "expired pointer",
+        "out of scope"
+      ],
+      "typical_sinks": [
+        "return &local",
+        "return local_buf"
+      ]
+    },
+    {
+      "cwe_id": "CWE-476",
+      "name_en": "NULL Pointer Dereference",
+      "name_zh": "空指针解引用",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-710",
+      "definition": "The product dereferences a pointer or object reference that it expects to be valid but is NULL.",
+      "keywords": [
+        "null pointer",
+        "nullptr",
+        "npe",
+        "null deref",
+        "malloc return",
+        "nullable"
+      ],
+      "typical_sinks": [
+        "ptr->",
+        "*ptr",
+        "obj.method()",
+        "strdup",
+        "malloc",
+        "Map.get"
+      ]
+    },
+    {
+      "cwe_id": "CWE-401",
+      "name_en": "Missing Release of Memory after Effective Lifetime",
+      "name_zh": "有效生命周期后未释放内存（内存泄漏）",
+      "abstraction": "Variant",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-772",
+      "definition": "The product does not sufficiently track and release allocated memory after it has been used, making the memory unavailable for reallocation.",
+      "keywords": [
+        "memory leak",
+        "missing free",
+        "missing delete",
+        "early return",
+        "palloc",
+        "malloc"
+      ],
+      "typical_sinks": [
+        "malloc",
+        "calloc",
+        "realloc",
+        "strdup",
+        "new "
+      ]
+    },
+    {
+      "cwe_id": "CWE-404",
+      "name_en": "Improper Resource Shutdown or Release",
+      "name_zh": "资源关闭或释放不当",
+      "abstraction": "Class",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-664",
+      "definition": "The product does not release or incorrectly releases a resource before it is made available for re-use.",
+      "keywords": [
+        "resource shutdown",
+        "close",
+        "unlock",
+        "release",
+        "cleanup"
+      ],
+      "typical_sinks": [
+        "close(",
+        "fclose(",
+        "Connection",
+        "InputStream"
+      ]
+    },
+    {
+      "cwe_id": "CWE-772",
+      "name_en": "Missing Release of Resource after Effective Lifetime",
+      "name_zh": "有效生命周期后未释放资源",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-404",
+      "definition": "The product does not release a resource after its effective lifetime has ended (locks, database connections, streams, handles).",
+      "keywords": [
+        "resource leak",
+        "stream leak",
+        "connection leak",
+        "try-with-resources",
+        "lock leak",
+        "finally"
+      ],
+      "typical_sinks": [
+        "InputStream",
+        "OutputStream",
+        "Connection",
+        "Statement",
+        "ResultSet",
+        "pthread_mutex_lock"
+      ]
+    },
+    {
+      "cwe_id": "CWE-775",
+      "name_en": "Missing Release of File Descriptor or Handle after Effective Lifetime",
+      "name_zh": "有效生命周期后未释放文件描述符或句柄",
+      "abstraction": "Variant",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-772",
+      "definition": "The product does not release a file descriptor or handle after its effective lifetime has ended.",
+      "keywords": [
+        "file descriptor leak",
+        "fd leak",
+        "socket leak",
+        "fopen",
+        "open",
+        "FileInputStream"
+      ],
+      "typical_sinks": [
+        "open(",
+        "fopen(",
+        "socket(",
+        "accept(",
+        "FileInputStream",
+        "Socket"
+      ]
+    },
+    {
+      "cwe_id": "CWE-190",
+      "name_en": "Integer Overflow or Wraparound",
+      "name_zh": "整数溢出或回绕",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-682",
+      "definition": "The product performs a calculation that can produce an integer overflow or wraparound when the logic assumes the resulting value will always be larger than the original.",
+      "keywords": [
+        "integer overflow",
+        "wraparound",
+        "size calculation",
+        "n * sizeof",
+        "add overflow",
+        "signed overflow"
+      ],
+      "typical_sinks": [
+        "malloc(n * ",
+        "new byte[",
+        "a + b",
+        "a * b",
+        "<< "
+      ]
+    },
+    {
+      "cwe_id": "CWE-191",
+      "name_en": "Integer Underflow (Wrap or Wraparound)",
+      "name_zh": "整数下溢（回绕）",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-682",
+      "definition": "The product subtracts one value from another, such that the result is less than the minimum allowable integer value, producing an underflow or unsigned wraparound.",
+      "keywords": [
+        "integer underflow",
+        "unsigned underflow",
+        "len - header",
+        "wraparound"
+      ],
+      "typical_sinks": [
+        "size - offset",
+        "len - hdr_len",
+        "memcpy(dst, src, len -"
+      ]
+    },
+    {
+      "cwe_id": "CWE-195",
+      "name_en": "Signed to Unsigned Conversion Error",
+      "name_zh": "有符号到无符号转换错误",
+      "abstraction": "Variant",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-681",
+      "definition": "The product uses a signed primitive and performs a cast to an unsigned primitive, causing negative values to become very large positive values (e.g., passed as size_t).",
+      "keywords": [
+        "signed to unsigned",
+        "size_t",
+        "negative length",
+        "int to size_t"
+      ],
+      "typical_sinks": [
+        "memcpy(..., int_len)",
+        "malloc(int_len)",
+        "read(..., int_len)"
+      ]
+    },
+    {
+      "cwe_id": "CWE-681",
+      "name_en": "Incorrect Conversion between Numeric Types",
+      "name_zh": "数值类型间转换错误",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-704",
+      "definition": "When converting from one data type to another, data can be truncated, lose precision, or change sign unexpectedly.",
+      "keywords": [
+        "numeric conversion",
+        "truncation",
+        "narrowing cast",
+        "long to int",
+        "size_t to int"
+      ],
+      "typical_sinks": [
+        "(int)",
+        "(short)",
+        "(uint32_t)"
+      ]
+    },
+    {
+      "cwe_id": "CWE-369",
+      "name_en": "Divide By Zero",
+      "name_zh": "除零错误",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-682",
+      "definition": "The product divides a value by zero.",
+      "keywords": [
+        "divide by zero",
+        "division by zero",
+        "modulo zero",
+        "/ 0",
+        "% 0"
+      ],
+      "typical_sinks": [
+        "/",
+        "%"
+      ]
+    },
+    {
+      "cwe_id": "CWE-457",
+      "name_en": "Use of Uninitialized Variable",
+      "name_zh": "使用未初始化变量",
+      "abstraction": "Variant",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-908",
+      "definition": "The code uses a variable that has not been initialized, leading to unpredictable or unintended results or stack information disclosure.",
+      "keywords": [
+        "uninitialized",
+        "uninitialized variable",
+        "uninitialized struct",
+        "stack garbage"
+      ],
+      "typical_sinks": [
+        "local var read",
+        "struct member read"
+      ]
+    },
+    {
+      "cwe_id": "CWE-908",
+      "name_en": "Use of Uninitialized Resource",
+      "name_zh": "使用未初始化资源",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-665",
+      "definition": "The product uses or accesses a resource that has not been initialized.",
+      "keywords": [
+        "uninitialized resource",
+        "uninitialized buffer",
+        "malloc without memset"
+      ],
+      "typical_sinks": [
+        "malloc(",
+        "struct"
+      ]
+    },
+    {
+      "cwe_id": "CWE-824",
+      "name_en": "Access of Uninitialized Pointer",
+      "name_zh": "访问未初始化指针",
+      "abstraction": "Variant",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-908",
+      "definition": "The program accesses or dereferences a pointer that has not been initialized.",
+      "keywords": [
+        "uninitialized pointer",
+        "wild pointer"
+      ],
+      "typical_sinks": [
+        "*p",
+        "p->",
+        "free(p)"
+      ]
+    },
+    {
+      "cwe_id": "CWE-843",
+      "name_en": "Access of Resource Using Incompatible Type ('Type Confusion')",
+      "name_zh": "使用不兼容类型访问资源（类型混淆）",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-704",
+      "definition": "The product allocates or initializes a resource such as a pointer, object, or variable using one type, but later accesses that resource using a type that is incompatible with the original type.",
+      "keywords": [
+        "type confusion",
+        "union",
+        "reinterpret_cast",
+        "unchecked cast",
+        "ClassCastException"
+      ],
+      "typical_sinks": [
+        "reinterpret_cast",
+        "static_cast",
+        "union",
+        "(TargetType)"
+      ]
+    },
+    {
+      "cwe_id": "CWE-704",
+      "name_en": "Incorrect Type Conversion or Cast",
+      "name_zh": "不正确的类型转换或强制转型",
+      "abstraction": "Class",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-664",
+      "definition": "The product does not correctly convert an object, resource, or structure from one type to a different type.",
+      "keywords": [
+        "type cast",
+        "conversion"
+      ],
+      "typical_sinks": [
+        "cast"
+      ]
+    },
+    {
+      "cwe_id": "CWE-134",
+      "name_en": "Use of Externally-Controlled Format String",
+      "name_zh": "使用外部可控的格式化字符串",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-668",
+      "definition": "The product uses a function that accepts a format string as an argument, but the format string originates from an external source.",
+      "keywords": [
+        "format string",
+        "printf",
+        "fprintf",
+        "snprintf",
+        "syslog",
+        "String.format"
+      ],
+      "typical_sinks": [
+        "printf(",
+        "fprintf(",
+        "snprintf(",
+        "sprintf(",
+        "syslog(",
+        "String.format("
+      ]
+    },
+    {
+      "cwe_id": "CWE-22",
+      "name_en": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+      "name_zh": "路径名限制不当（路径穿越）",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-706",
+      "definition": "The product uses external input to construct a pathname that is intended to identify a file or directory underneath a restricted parent directory, without properly neutralizing '..' or absolute path sequences.",
+      "keywords": [
+        "path traversal",
+        "directory traversal",
+        "zip slip",
+        "../",
+        "normalize",
+        "canonical",
+        "File("
+      ],
+      "typical_sinks": [
+        "new File(",
+        "Paths.get(",
+        "Path.of(",
+        "ZipEntry.getName",
+        "fopen(",
+        "open("
+      ]
+    },
+    {
+      "cwe_id": "CWE-23",
+      "name_en": "Relative Path Traversal",
+      "name_zh": "相对路径遍历",
+      "abstraction": "Variant",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-22",
+      "definition": "The product uses external input to construct a pathname that should be within a restricted directory, specifically allowing '..' relative sequences.",
+      "keywords": [
+        "relative path",
+        "../",
+        "..\\"
+      ],
+      "typical_sinks": [
+        "new File(",
+        "Paths.get("
+      ]
+    },
+    {
+      "cwe_id": "CWE-73",
+      "name_en": "External Control of File Name or Path",
+      "name_zh": "文件名或路径受外部控制",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-642",
+      "definition": "The product allows user input to control or influence paths or file names used in filesystem operations without confining to a restricted directory.",
+      "keywords": [
+        "arbitrary file",
+        "file path control",
+        "filename"
+      ],
+      "typical_sinks": [
+        "FileInputStream",
+        "FileOutputStream",
+        "fopen",
+        "unlink"
+      ]
+    },
+    {
+      "cwe_id": "CWE-77",
+      "name_en": "Improper Neutralization of Special Elements used in a Command ('Command Injection')",
+      "name_zh": "命令中特殊元素中和不当（命令注入）",
+      "abstraction": "Class",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-74",
+      "definition": "The product constructs all or part of a command using externally-influenced input without neutralizing special elements.",
+      "keywords": [
+        "command injection",
+        "command"
+      ],
+      "typical_sinks": [
+        "Runtime.exec",
+        "ProcessBuilder"
+      ]
+    },
+    {
+      "cwe_id": "CWE-78",
+      "name_en": "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')",
+      "name_zh": "OS 命令中特殊元素中和不当（OS 命令注入）",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-77",
+      "definition": "The product constructs all or part of an OS command using externally-influenced input without neutralizing special shell elements (e.g., ';', '|', '&&', backticks).",
+      "keywords": [
+        "os command injection",
+        "shell",
+        "Runtime.getRuntime().exec",
+        "ProcessBuilder",
+        "system(",
+        "popen(",
+        "execve"
+      ],
+      "typical_sinks": [
+        "Runtime.getRuntime().exec",
+        "ProcessBuilder",
+        "system(",
+        "popen(",
+        "execl("
+      ]
+    },
+    {
+      "cwe_id": "CWE-79",
+      "name_en": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
+      "name_zh": "网页生成期间输入中和不当（XSS 跨站脚本）",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-74",
+      "definition": "The product does not neutralize or incorrectly neutralizes user-controllable input before it is placed in output that is used as a web page served to other users.",
+      "keywords": [
+        "xss",
+        "cross-site scripting",
+        "html",
+        "getWriter().write",
+        "PrintWriter",
+        "innerHTML"
+      ],
+      "typical_sinks": [
+        "response.getWriter",
+        "ServletOutputStream",
+        "ModelAndView"
+      ]
+    },
+    {
+      "cwe_id": "CWE-89",
+      "name_en": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')",
+      "name_zh": "SQL 命令中特殊元素中和不当（SQL 注入）",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-943",
+      "definition": "The product constructs all or part of an SQL command using externally-influenced input without neutralizing special SQL elements (e.g. string concatenation or MyBatis ${} instead of PreparedStatement / #{}).",
+      "keywords": [
+        "sql injection",
+        "sqli",
+        "Statement.execute",
+        "createQuery",
+        "JdbcTemplate",
+        "${",
+        "strcat sql"
+      ],
+      "typical_sinks": [
+        "executeQuery(",
+        "executeUpdate(",
+        "createQuery(",
+        "createNativeQuery(",
+        "jdbcTemplate.query",
+        "${"
+      ]
+    },
+    {
+      "cwe_id": "CWE-943",
+      "name_en": "Improper Neutralization of Special Elements in Data Query Logic",
+      "name_zh": "数据查询逻辑中特殊元素中和不当",
+      "abstraction": "Class",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-74",
+      "definition": "Broader class covering query language injections including SQL, NoSQL, XPath, and LDAP queries.",
+      "keywords": [
+        "nosql",
+        "xpath",
+        "query injection"
+      ],
+      "typical_sinks": [
+        "XPath",
+        "MongoCollection"
+      ]
+    },
+    {
+      "cwe_id": "CWE-90",
+      "name_en": "Improper Neutralization of Special Elements used in an LDAP Query ('LDAP Injection')",
+      "name_zh": "LDAP 查询中特殊元素中和不当（LDAP 注入）",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-943",
+      "definition": "The product constructs all or part of an LDAP query using externally-influenced input without neutralizing special LDAP filter characters.",
+      "keywords": [
+        "ldap",
+        "DirContext",
+        "searchFilter",
+        "ldap_search"
+      ],
+      "typical_sinks": [
+        "DirContext.search",
+        "LdapTemplate",
+        "ldap_search_ext"
+      ]
+    },
+    {
+      "cwe_id": "CWE-94",
+      "name_en": "Improper Control of Generation of Code ('Code Injection')",
+      "name_zh": "代码生成控制不当（代码注入）",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-74",
+      "definition": "The product constructs all or part of a code segment using externally-influenced input without neutralizing special syntax elements, allowing arbitrary code execution.",
+      "keywords": [
+        "code injection",
+        "ScriptEngine",
+        "eval",
+        "GroovyShell",
+        "nashorn"
+      ],
+      "typical_sinks": [
+        "ScriptEngine.eval",
+        "GroovyShell.evaluate"
+      ]
+    },
+    {
+      "cwe_id": "CWE-917",
+      "name_en": "Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection')",
+      "name_zh": "表达式语言语句中特殊元素中和不当（EL/SpEL/OGNL 注入）",
+      "abstraction": "Base",
+      "languages": [
+        "java"
+      ],
+      "parent_cwe": "CWE-94",
+      "definition": "The product constructs an expression language statement (SpEL, OGNL, JEXL, MVEL) using externally-influenced input without proper neutralization.",
+      "keywords": [
+        "spel",
+        "ognl",
+        "el injection",
+        "ExpressionParser",
+        "parseExpression",
+        "Ognl.getValue"
+      ],
+      "typical_sinks": [
+        "SpelExpressionParser.parseExpression",
+        "Ognl.getValue",
+        "JexlEngine.createExpression"
+      ]
+    },
+    {
+      "cwe_id": "CWE-502",
+      "name_en": "Deserialization of Untrusted Data",
+      "name_zh": "不可信数据的反序列化",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-913",
+      "definition": "The product deserializes untrusted data without sufficiently verifying that the resulting data will be valid or restricting allowed classes/types.",
+      "keywords": [
+        "deserialization",
+        "ObjectInputStream",
+        "readObject",
+        "XMLDecoder",
+        "Yaml.load",
+        "JSON.parseObject",
+        "enableDefaultTyping",
+        "PolymorphicTypeValidator"
+      ],
+      "typical_sinks": [
+        "ObjectInputStream.readObject",
+        "XMLDecoder.readObject",
+        "Yaml.load",
+        "ObjectMapper.enableDefaultTyping",
+        "JSON.parseObject"
+      ]
+    },
+    {
+      "cwe_id": "CWE-611",
+      "name_en": "Improper Restriction of XML External Entity Reference",
+      "name_zh": "XML 外部实体引用限制不当（XXE）",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-610",
+      "definition": "The product processes an XML document that can contain XML entities with URIs resolving to external resources without disabling DTDs / external entities.",
+      "keywords": [
+        "xxe",
+        "xml external entity",
+        "DocumentBuilderFactory",
+        "SAXParserFactory",
+        "XMLInputFactory",
+        "TransformerFactory",
+        "SAXReader",
+        "libxml2"
+      ],
+      "typical_sinks": [
+        "DocumentBuilderFactory.newInstance",
+        "SAXParserFactory.newInstance",
+        "XMLInputFactory.newInstance",
+        "SAXReader",
+        "xmlReadMemory"
+      ]
+    },
+    {
+      "cwe_id": "CWE-918",
+      "name_en": "Server-Side Request Forgery (SSRF)",
+      "name_zh": "服务端请求伪造（SSRF）",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-441",
+      "definition": "The web server receives a URL or similar request from an upstream component and retrieves the contents of this URL without sufficiently ensuring it cannot target internal/loopback/metadata endpoints.",
+      "keywords": [
+        "ssrf",
+        "openConnection",
+        "RestTemplate",
+        "WebClient",
+        "HttpClient",
+        "curl_easy_setopt"
+      ],
+      "typical_sinks": [
+        "URL.openConnection",
+        "URL.openStream",
+        "RestTemplate",
+        "HttpClient.execute",
+        "curl_easy_perform"
+      ]
+    },
+    {
+      "cwe_id": "CWE-601",
+      "name_en": "URL Redirection to Untrusted Site ('Open Redirect')",
+      "name_zh": "URL 重定向到不可信站点（开放重定向）",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-610",
+      "definition": "A web application accepts a user-controlled input that specifies a link to an external site, and uses that link in a Redirect.",
+      "keywords": [
+        "open redirect",
+        "sendRedirect",
+        "Location header"
+      ],
+      "typical_sinks": [
+        "response.sendRedirect",
+        "RedirectView"
+      ]
+    },
+    {
+      "cwe_id": "CWE-113",
+      "name_en": "Improper Neutralization of CRLF Sequences in HTTP Headers ('HTTP Request/Response Splitting')",
+      "name_zh": "HTTP 头中 CRLF 序列中和不当（HTTP 响应拆分）",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-74",
+      "definition": "The product receives data from an upstream component and writes it to an HTTP header without neutralizing CR/LF characters.",
+      "keywords": [
+        "crlf",
+        "http header injection",
+        "setHeader",
+        "addHeader"
+      ],
+      "typical_sinks": [
+        "response.setHeader",
+        "response.addHeader"
+      ]
+    },
+    {
+      "cwe_id": "CWE-434",
+      "name_en": "Unrestricted Upload of File with Dangerous Type",
+      "name_zh": "危险类型文件无限制上传",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-669",
+      "definition": "The product allows the upload or transfer of dangerous file types that are automatically processed within the environment.",
+      "keywords": [
+        "file upload",
+        "MultipartFile",
+        "extension check",
+        "content-type"
+      ],
+      "typical_sinks": [
+        "MultipartFile.transferTo",
+        "Files.copy"
+      ]
+    },
+    {
+      "cwe_id": "CWE-352",
+      "name_en": "Cross-Site Request Forgery (CSRF)",
+      "name_zh": "跨站请求伪造（CSRF）",
+      "abstraction": "Base",
+      "languages": [
+        "java"
+      ],
+      "parent_cwe": "CWE-345",
+      "definition": "The web application does not sufficiently verify whether a well-formed, valid, consistent request was intentionally provided by the user who submitted it.",
+      "keywords": [
+        "csrf",
+        "csrf().disable()",
+        "SameSite"
+      ],
+      "typical_sinks": [
+        "http.csrf().disable()"
+      ]
+    },
+    {
+      "cwe_id": "CWE-287",
+      "name_en": "Improper Authentication",
+      "name_zh": "身份认证不当",
+      "abstraction": "Class",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-284",
+      "definition": "When an actor claims to have a given identity, the product does not prove or insufficiently proves that the claim is correct.",
+      "keywords": [
+        "authentication",
+        "login bypass",
+        "jwt verify",
+        "parseClaimsJws"
+      ],
+      "typical_sinks": [
+        "Jwts.parser().parse",
+        "authenticate"
+      ]
+    },
+    {
+      "cwe_id": "CWE-306",
+      "name_en": "Missing Authentication for Critical Function",
+      "name_zh": "关键功能缺少身份认证",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-287",
+      "definition": "The product does not perform any authentication for functionality that requires a provable user identity.",
+      "keywords": [
+        "missing authentication",
+        "permitAll",
+        "unauthenticated endpoint"
+      ],
+      "typical_sinks": [
+        "@RequestMapping",
+        "permitAll()"
+      ]
+    },
+    {
+      "cwe_id": "CWE-862",
+      "name_en": "Missing Authorization",
+      "name_zh": "缺少权限控制",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-285",
+      "definition": "The product does not perform an authorization check when an actor attempts to access a resource or perform an action.",
+      "keywords": [
+        "missing authorization",
+        "missing permission check",
+        "privilege",
+        "admin endpoint"
+      ],
+      "typical_sinks": [
+        "Controller",
+        "deleteById",
+        "updateUser"
+      ]
+    },
+    {
+      "cwe_id": "CWE-863",
+      "name_en": "Incorrect Authorization",
+      "name_zh": "权限控制不正确",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-285",
+      "definition": "The product performs an authorization check when an actor attempts to access a resource or perform an action, but it does not correctly perform the check.",
+      "keywords": [
+        "incorrect authorization",
+        "idor",
+        "horizontal privilege",
+        "role check flaw"
+      ],
+      "typical_sinks": [
+        "hasRole",
+        "getUserId"
+      ]
+    },
+    {
+      "cwe_id": "CWE-639",
+      "name_en": "Authorization Bypass Through User-Controlled Key (IDOR)",
+      "name_zh": "通过用户可控密钥绕过授权（越权/IDOR）",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-863",
+      "definition": "The system's authorization functionality does not prevent one user from gaining access to another user's data or record by modifying the key value identifying the data.",
+      "keywords": [
+        "idor",
+        "ownership check",
+        "userId",
+        "orderId",
+        "tenant"
+      ],
+      "typical_sinks": [
+        "findById(id)",
+        "selectById"
+      ]
+    },
+    {
+      "cwe_id": "CWE-295",
+      "name_en": "Improper Certificate Validation",
+      "name_zh": "证书验证不当",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-287",
+      "definition": "The product does not validate, or incorrectly validates, a certificate (e.g., TrustAllManager, NoopHostnameVerifier, SSL_VERIFY_NONE).",
+      "keywords": [
+        "certificate validation",
+        "TrustManager",
+        "HostnameVerifier",
+        "SSL_VERIFY_NONE",
+        "checkServerTrusted"
+      ],
+      "typical_sinks": [
+        "X509TrustManager",
+        "NoopHostnameVerifier",
+        "CURLOPT_SSL_VERIFYPEER"
+      ]
+    },
+    {
+      "cwe_id": "CWE-327",
+      "name_en": "Use of a Broken or Risky Cryptographic Algorithm",
+      "name_zh": "使用破损或高风险的加密算法",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-693",
+      "definition": "The use of a broken or risky cryptographic algorithm (DES, RC4, ECB mode, MD5/SHA1 for signatures/passwords).",
+      "keywords": [
+        "ecb",
+        "des",
+        "rc4",
+        "weak cipher",
+        "AES/ECB",
+        "Cipher.getInstance"
+      ],
+      "typical_sinks": [
+        "Cipher.getInstance(\"AES/ECB",
+        "Cipher.getInstance(\"DES",
+        "EVP_des_"
+      ]
+    },
+    {
+      "cwe_id": "CWE-328",
+      "name_en": "Use of Weak Hash",
+      "name_zh": "使用弱哈希算法",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-327",
+      "definition": "The product uses an algorithm that produces a digest using a weak one-way hash (MD5, SHA-1) for security-sensitive integrity or password storage.",
+      "keywords": [
+        "md5",
+        "sha1",
+        "weak hash",
+        "MessageDigest.getInstance(\"MD5\")"
+      ],
+      "typical_sinks": [
+        "MessageDigest.getInstance(\"MD5",
+        "MessageDigest.getInstance(\"SHA-1",
+        "MD5("
+      ]
+    },
+    {
+      "cwe_id": "CWE-330",
+      "name_en": "Use of Insufficiently Random Values",
+      "name_zh": "使用随机性不足的数值",
+      "abstraction": "Class",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-693",
+      "definition": "The product uses a pseudo-random number generator (PRNG) in a security context where unpredictability is required (e.g. java.util.Random or rand() for tokens/keys).",
+      "keywords": [
+        "random",
+        "prng",
+        "token",
+        "rand()",
+        "java.util.Random",
+        "SecureRandom"
+      ],
+      "typical_sinks": [
+        "new Random(",
+        "Math.random(",
+        "rand(",
+        "srand("
+      ]
+    },
+    {
+      "cwe_id": "CWE-798",
+      "name_en": "Use of Hard-coded Credentials",
+      "name_zh": "使用硬编码凭据",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-1392",
+      "definition": "The product contains hard-coded credentials, such as a password, secret key, or API token, in its source code.",
+      "keywords": [
+        "hardcoded password",
+        "hardcoded secret",
+        "api key",
+        "SecretKeySpec"
+      ],
+      "typical_sinks": [
+        "password =",
+        "secret =",
+        "SecretKeySpec("
+      ]
+    },
+    {
+      "cwe_id": "CWE-200",
+      "name_en": "Exposure of Sensitive Information to an Unauthorized Actor",
+      "name_zh": "敏感信息泄露给未授权访问者",
+      "abstraction": "Class",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-668",
+      "definition": "The product exposes sensitive information to an actor that is not explicitly authorized to have access to that information.",
+      "keywords": [
+        "sensitive info",
+        "leak",
+        "disclosure"
+      ],
+      "typical_sinks": [
+        "return",
+        "send"
+      ]
+    },
+    {
+      "cwe_id": "CWE-209",
+      "name_en": "Generation of Error Message Containing Sensitive Information",
+      "name_zh": "错误消息包含敏感信息",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-200",
+      "definition": "The product generates an error message that includes sensitive information (stack trace, SQL query, internal paths) exposed to untrusted users.",
+      "keywords": [
+        "stack trace",
+        "printStackTrace",
+        "error message",
+        "getMessage()"
+      ],
+      "typical_sinks": [
+        "e.printStackTrace(",
+        "response.getWriter().write(e"
+      ]
+    },
+    {
+      "cwe_id": "CWE-532",
+      "name_en": "Insertion of Sensitive Information into Log File",
+      "name_zh": "将敏感信息写入日志文件",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-200",
+      "definition": "Information written to log files can be of a sensitive nature (passwords, tokens, PII) and give valuable guidance to an attacker.",
+      "keywords": [
+        "log",
+        "password in log",
+        "token in log",
+        "logger.info",
+        "printf"
+      ],
+      "typical_sinks": [
+        "log.info(",
+        "logger.debug(",
+        "System.out.println(",
+        "fprintf(stderr"
+      ]
+    },
+    {
+      "cwe_id": "CWE-362",
+      "name_en": "Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition')",
+      "name_zh": "使用共享资源并发执行时同步不当（竞态条件）",
+      "abstraction": "Class",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-662",
+      "definition": "The program contains a code sequence that can run concurrently with other code, and the code sequence requires temporary, exclusive access to a shared resource, but a timing window exists.",
+      "keywords": [
+        "race condition",
+        "data race",
+        "thread safety",
+        "volatile",
+        "double-checked locking",
+        "unsynchronized"
+      ],
+      "typical_sinks": [
+        "shared field",
+        "static map",
+        "HashMap",
+        "global var"
+      ]
+    },
+    {
+      "cwe_id": "CWE-367",
+      "name_en": "Time-of-check Time-of-use (TOCTOU) Race Condition",
+      "name_zh": "检查时与使用时（TOCTOU）竞态条件",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-362",
+      "definition": "The product checks the state of a resource before using that resource, but the resource's state can change between the check and the use.",
+      "keywords": [
+        "toctou",
+        "access(",
+        "stat(",
+        "Files.exists",
+        "check then act"
+      ],
+      "typical_sinks": [
+        "access(",
+        "stat(",
+        "Files.exists("
+      ]
+    },
+    {
+      "cwe_id": "CWE-667",
+      "name_en": "Improper Locking",
+      "name_zh": "加锁不当",
+      "abstraction": "Class",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-662",
+      "definition": "The product does not properly acquire or release a lock on a resource, permitting unintended concurrent access or lock imbalance.",
+      "keywords": [
+        "improper locking",
+        "missing unlock",
+        "lock leak",
+        "ReentrantLock"
+      ],
+      "typical_sinks": [
+        "pthread_mutex_lock",
+        "lock.lock()",
+        "mutex.lock()"
+      ]
+    },
+    {
+      "cwe_id": "CWE-833",
+      "name_en": "Deadlock",
+      "name_zh": "死锁",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-667",
+      "definition": "The product contains multiple threads or executables that are waiting for each other to release a needed resource (e.g., inconsistent lock acquisition order).",
+      "keywords": [
+        "deadlock",
+        "lock order",
+        "ab-ba",
+        "circular wait"
+      ],
+      "typical_sinks": [
+        "synchronized",
+        "pthread_mutex_lock",
+        "std::lock"
+      ]
+    },
+    {
+      "cwe_id": "CWE-400",
+      "name_en": "Uncontrolled Resource Consumption",
+      "name_zh": "不受控制的资源消耗",
+      "abstraction": "Class",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-664",
+      "definition": "The product does not properly control the allocation and maintenance of a limited resource (CPU, memory, disk, threads).",
+      "keywords": [
+        "dos",
+        "resource exhaustion",
+        "zip bomb",
+        "unbounded"
+      ],
+      "typical_sinks": [
+        "ZipInputStream",
+        "while",
+        "Thread"
+      ]
+    },
+    {
+      "cwe_id": "CWE-770",
+      "name_en": "Allocation of Resources Without Limits or Throttling",
+      "name_zh": "无限制或无节流的资源分配",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-400",
+      "definition": "The product allocates a reusable resource or group of resources on behalf of an actor without imposing any restrictions on the size or number of resources.",
+      "keywords": [
+        "unbounded allocation",
+        "untrusted size",
+        "oom",
+        "new byte[len]",
+        "malloc(user_len)"
+      ],
+      "typical_sinks": [
+        "malloc(",
+        "new byte[",
+        "ArrayList(",
+        "Executors.newCachedThreadPool"
+      ]
+    },
+    {
+      "cwe_id": "CWE-674",
+      "name_en": "Uncontrolled Recursion",
+      "name_zh": "不受控制的递归",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-400",
+      "definition": "The product does not properly control the amount of recursion that takes place, consuming excessive stack memory.",
+      "keywords": [
+        "unbounded recursion",
+        "stack overflow",
+        "recursive"
+      ],
+      "typical_sinks": [
+        "recursive call"
+      ]
+    },
+    {
+      "cwe_id": "CWE-835",
+      "name_en": "Loop with Unreachable Exit Condition ('Infinite Loop')",
+      "name_zh": "存在不可达退出条件的循环（死循环）",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-834",
+      "definition": "The program contains an iteration or loop with an exit condition that cannot be reached, i.e., an infinite loop.",
+      "keywords": [
+        "infinite loop",
+        "while(true)",
+        "loop exit",
+        "unsigned >= 0"
+      ],
+      "typical_sinks": [
+        "while (",
+        "for ("
+      ]
+    },
+    {
+      "cwe_id": "CWE-1333",
+      "name_en": "Inefficient Regular Expression Complexity",
+      "name_zh": "低效正则表达式复杂度（ReDoS）",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-407",
+      "definition": "The product uses a regular expression with an inefficient, possibly exponential worst-case computational complexity that consumes excessive CPU time (catastrophic backtracking).",
+      "keywords": [
+        "redos",
+        "catastrophic backtracking",
+        "Pattern.compile",
+        "std::regex"
+      ],
+      "typical_sinks": [
+        "Pattern.compile",
+        "String.matches",
+        "std::regex_match"
+      ]
+    },
+    {
+      "cwe_id": "CWE-252",
+      "name_en": "Unchecked Return Value",
+      "name_zh": "未检查返回值",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-754",
+      "definition": "The product does not check the return value from a method or function, which can prevent it from detecting unexpected states and conditions.",
+      "keywords": [
+        "unchecked return",
+        "return value ignored",
+        "realloc",
+        "InputStream.read",
+        "File.delete"
+      ],
+      "typical_sinks": [
+        "read(",
+        "write(",
+        "realloc(",
+        "InputStream.read",
+        "File.mkdirs"
+      ]
+    },
+    {
+      "cwe_id": "CWE-253",
+      "name_en": "Incorrect Check of Function Return Value",
+      "name_zh": "函数返回值检查错误",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-754",
+      "definition": "The product incorrectly checks a return value from a function (e.g., checking < 0 on unsigned return, or == -1 when EOF/error differs).",
+      "keywords": [
+        "incorrect return check",
+        "sentinel mismatch",
+        "unsigned < 0",
+        "snprintf return"
+      ],
+      "typical_sinks": [
+        "snprintf(",
+        "read(",
+        "indexOf("
+      ]
+    },
+    {
+      "cwe_id": "CWE-754",
+      "name_en": "Improper Check for Unusual or Exceptional Conditions",
+      "name_zh": "异常或特殊条件检查不当",
+      "abstraction": "Class",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-703",
+      "definition": "The product does not check or incorrectly checks for unusual or exceptional conditions that are not expected to occur frequently during day-to-day operation.",
+      "keywords": [
+        "exceptional condition",
+        "boundary check",
+        "error check"
+      ],
+      "typical_sinks": [
+        "if ("
+      ]
+    },
+    {
+      "cwe_id": "CWE-755",
+      "name_en": "Improper Handling of Exceptional Conditions",
+      "name_zh": "异常条件处理不当",
+      "abstraction": "Class",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-703",
+      "definition": "The product does not handle or incorrectly handles an exceptional condition (e.g. empty catch block, state not restored on error).",
+      "keywords": [
+        "exception handling",
+        "swallowed exception",
+        "error cleanup",
+        "state compensation"
+      ],
+      "typical_sinks": [
+        "catch (",
+        "goto err"
+      ]
+    },
+    {
+      "cwe_id": "CWE-391",
+      "name_en": "Unchecked Error Condition",
+      "name_zh": "未检查错误条件",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-755",
+      "definition": "Ignoring exceptions or error conditions allows the program to continue operating in an invalid or corrupted state.",
+      "keywords": [
+        "empty catch",
+        "ignored error",
+        "swallow exception"
+      ],
+      "typical_sinks": [
+        "catch (Exception"
+      ]
+    },
+    {
+      "cwe_id": "CWE-20",
+      "name_en": "Improper Input Validation",
+      "name_zh": "输入验证不当",
+      "abstraction": "Class",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-707",
+      "definition": "The product receives input or data, but does not validate or incorrectly validates that the input has the properties required to process the data safely. Prefer more specific child CWEs (CWE-22, CWE-78, CWE-89, CWE-190, etc.) when the failure mode is known.",
+      "keywords": [
+        "input validation",
+        "untrusted input",
+        "missing validation"
+      ],
+      "typical_sinks": [
+        "request.getParameter",
+        "argv",
+        "recv"
+      ]
+    },
+    {
+      "cwe_id": "CWE-682",
+      "name_en": "Incorrect Calculation",
+      "name_zh": "计算错误",
+      "abstraction": "Pillar",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": null,
+      "definition": "The product performs a calculation that generates incorrect or unintended results that are later used in security-critical decisions or resource management.",
+      "keywords": [
+        "calculation",
+        "arithmetic",
+        "precedence",
+        "formula"
+      ],
+      "typical_sinks": [
+        "+",
+        "-",
+        "*",
+        "/"
+      ]
+    },
+    {
+      "cwe_id": "CWE-570",
+      "name_en": "Expression is Always False",
+      "name_zh": "表达式恒为假",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-561",
+      "definition": "The software contains an expression that will always evaluate to false, creating dead code or bypassed checks.",
+      "keywords": [
+        "always false",
+        "dead branch",
+        "tautology"
+      ],
+      "typical_sinks": [
+        "if ("
+      ]
+    },
+    {
+      "cwe_id": "CWE-571",
+      "name_en": "Expression is Always True",
+      "name_zh": "表达式恒为真",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-561",
+      "definition": "The software contains an expression that will always evaluate to true (e.g., unsigned >= 0, wrong boolean operator).",
+      "keywords": [
+        "always true",
+        "unsigned >= 0",
+        "inverted condition"
+      ],
+      "typical_sinks": [
+        "if (",
+        "while ("
+      ]
+    },
+    {
+      "cwe_id": "CWE-670",
+      "name_en": "Always-Incorrect Control Flow Implementation",
+      "name_zh": "控制流实现始终不正确",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-691",
+      "definition": "The code contains a control flow path that does not reflect the algorithm that the control flow is intended to implement (e.g., missing break in switch, wrong branch condition).",
+      "keywords": [
+        "control flow",
+        "missing break",
+        "fallthrough",
+        "wrong branch",
+        "inverted condition"
+      ],
+      "typical_sinks": [
+        "switch",
+        "if",
+        "else"
+      ]
+    },
+    {
+      "cwe_id": "CWE-915",
+      "name_en": "Improperly Controlled Modification of Dynamically-Determined Object Attributes",
+      "name_zh": "动态确定对象属性的修改控制不当（原型/属性注入/Mass Assignment）",
+      "abstraction": "Base",
+      "languages": [
+        "java"
+      ],
+      "parent_cwe": "CWE-913",
+      "definition": "The product receives input from an upstream component that specifies multiple attributes, properties, or fields to be initialized or updated in an object without restricting allowed fields.",
+      "keywords": [
+        "mass assignment",
+        "BeanUtils.copyProperties",
+        "@ModelAttribute",
+        "InitBinder"
+      ],
+      "typical_sinks": [
+        "BeanUtils.copyProperties",
+        "@ModelAttribute"
+      ]
+    },
+    {
+      "cwe_id": "CWE-590",
+      "name_en": "Free of Memory not on the Heap",
+      "name_zh": "释放非堆内存",
+      "abstraction": "Class",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-404",
+      "definition": "The product calls free() on memory that was not allocated on the heap (stack, static, or offset pointer).",
+      "keywords": [
+        "free",
+        "non-heap",
+        "invalid free",
+        "stack free"
+      ],
+      "typical_sinks": [
+        "free(",
+        "delete "
+      ]
+    },
+    {
+      "cwe_id": "CWE-761",
+      "name_en": "Free of Pointer not at Start of Buffer",
+      "name_zh": "释放非缓冲区起始位置的指针",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-590",
+      "definition": "The application calls free() on a pointer to memory that was allocated on the heap, but the pointer has been incremented/offset away from the start of the buffer.",
+      "keywords": [
+        "free",
+        "pointer arithmetic",
+        "incremented pointer",
+        "offset pointer",
+        "start of buffer"
+      ],
+      "typical_sinks": [
+        "free("
+      ]
+    },
+    {
+      "cwe_id": "CWE-501",
+      "name_en": "Trust Boundary Violation",
+      "name_zh": "信任边界违反",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-20",
+      "definition": "The product mixes trusted and untrusted data in the same data structure or writes untrusted user-controlled input directly into a trusted store such as HttpSession attributes without validation.",
+      "keywords": [
+        "trust boundary",
+        "HttpSession",
+        "setAttribute",
+        "session attribute",
+        "untrusted key"
+      ],
+      "typical_sinks": [
+        "session.setAttribute",
+        "getSession().setAttribute"
+      ]
+    },
+    {
+      "cwe_id": "CWE-522",
+      "name_en": "Insufficiently Protected Credentials",
+      "name_zh": "凭据保护不足",
+      "abstraction": "Class",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-287",
+      "definition": "The product transmits or stores authentication credentials without adequate protection against interception or extraction.",
+      "keywords": [
+        "credentials",
+        "plaintext password",
+        "unprotected secret"
+      ],
+      "typical_sinks": [
+        "password",
+        "cookie",
+        "Properties"
+      ]
+    },
+    {
+      "cwe_id": "CWE-319",
+      "name_en": "Cleartext Transmission of Sensitive Information",
+      "name_zh": "敏感信息明文传输",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-200",
+      "definition": "The product transmits sensitive or security-critical data in cleartext in a communication channel.",
+      "keywords": [
+        "cleartext",
+        "http://",
+        "unencrypted",
+        "ssl",
+        "tls"
+      ],
+      "typical_sinks": [
+        "http://",
+        "Socket(",
+        "setSecure(false)"
+      ]
+    },
+    {
+      "cwe_id": "CWE-614",
+      "name_en": "Sensitive Cookie in HTTPS Session Without 'Secure' Attribute",
+      "name_zh": "HTTPS 会话中的敏感 Cookie 未设置 Secure 属性",
+      "abstraction": "Variant",
+      "languages": [
+        "java"
+      ],
+      "parent_cwe": "CWE-319",
+      "definition": "The Secure flag is not set on a sensitive cookie, allowing it to be sent over unencrypted HTTP.",
+      "keywords": [
+        "cookie",
+        "setSecure",
+        "httpOnly",
+        "secure flag"
+      ],
+      "typical_sinks": [
+        "response.addCookie",
+        "new Cookie("
+      ]
+    },
+    {
+      "cwe_id": "CWE-617",
+      "name_en": "Reachable Assertion",
+      "name_zh": "可达断言（触发 DoS 进程中止）",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-670",
+      "definition": "The product contains an assert() or similar statement that can be triggered by an attacker or reachable invalid input, leading to an application abort/exit (DoS).",
+      "keywords": [
+        "assert",
+        "reachable assertion",
+        "abort",
+        "crash",
+        "assertion failure"
+      ],
+      "typical_sinks": [
+        "assert("
+      ]
+    },
+    {
+      "cwe_id": "CWE-628",
+      "name_en": "Function Call with Incorrectly Specified Arguments",
+      "name_zh": "函数调用参数指定错误",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "parent_cwe": "CWE-686",
+      "definition": "The product calls a function, procedure, or routine with arguments that are not correctly specified (e.g. swapped arguments, wrong type/meaning).",
+      "keywords": [
+        "swapped arguments",
+        "wrong argument",
+        "argument order",
+        "memset(p, n, 0)"
+      ],
+      "typical_sinks": [
+        "memset(",
+        "memcpy(",
+        "strncpy("
+      ]
+    },
+    {
+      "cwe_id": "CWE-643",
+      "name_en": "Improper Neutralization of Data within XPath Expressions ('XPath Injection')",
+      "name_zh": "XPath 表达式中数据中和不当（XPath 注入）",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-943",
+      "definition": "The product uses external input to dynamically construct an XPath expression used to retrieve data from an XML database without neutralizing special XPath syntax.",
+      "keywords": [
+        "xpath",
+        "XPathExpression",
+        "evaluate",
+        "compile("
+      ],
+      "typical_sinks": [
+        "XPath.evaluate",
+        "XPath.compile"
+      ]
+    },
+    {
+      "cwe_id": "CWE-822",
+      "name_en": "Untrusted Pointer Dereference",
+      "name_zh": "不可信指针解引用",
+      "abstraction": "Base",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-119",
+      "definition": "The product obtains a value from an untrusted source, converts this value to a pointer, and dereferences the resulting pointer.",
+      "keywords": [
+        "untrusted pointer",
+        "integer to pointer",
+        "cast to pointer",
+        "arbitrary pointer"
+      ],
+      "typical_sinks": [
+        "*(int*)",
+        "reinterpret_cast<"
+      ]
+    }
+  ],
+  "confusion_pairs": [
+    {
+      "pair": [
+        "CWE-787",
+        "CWE-119"
+      ],
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "rule": "当明确是越界写入时选 Base 级 CWE-787（或已知明确是栈/堆时选 CWE-121/CWE-122），不要停留在笼统的 Class 级 CWE-119。"
+    },
+    {
+      "pair": [
+        "CWE-125",
+        "CWE-119"
+      ],
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "rule": "当明确是越界读取时选 Base 级 CWE-125，不要停留在 Class 级 CWE-119。"
+    },
+    {
+      "pair": [
+        "CWE-787",
+        "CWE-125"
+      ],
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "rule": "区分访问方向：向缓冲区/数组写数据越界用 CWE-787；从缓冲区/数组读数据越界用 CWE-125。"
+    },
+    {
+      "pair": [
+        "CWE-120",
+        "CWE-787"
+      ],
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "rule": "凡向定长栈/堆缓冲区发生任意越界写入（含无界 strcpy/strcat/sprintf/gets、scanf(\"%s\")、越界 memcpy 或索引越界），统一主选 MITRE Top-25 Base 级 CWE-787，并将 CWE-120/CWE-121/CWE-122 置于 related_cwe_chain。"
+    },
+    {
+      "pair": [
+        "CWE-193",
+        "CWE-787"
+      ],
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "rule": "若根本原因是边界判断相差 1（如 i <= len 或未留 1 字节 NUL 位）且题目强调算术差一逻辑用 CWE-193；若直接造成缓冲区写越界后果，主 CWE 可选 CWE-787 并在链中保留 CWE-193。"
+    },
+    {
+      "pair": [
+        "CWE-190",
+        "CWE-787"
+      ],
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "rule": "根因是算术乘法/加法溢出导致分配空间过小（如 malloc(n * sz)），随后 memcpy 写越界：主根因 CWE 为 CWE-190，因果链标注 CWE-190 -> CWE-787。"
+    },
+    {
+      "pair": [
+        "CWE-190",
+        "CWE-191"
+      ],
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "rule": "加法/乘法超过类型最大值选 CWE-190（Overflow）；减法小于类型最小值或无符号减法回绕选 CWE-191（Underflow）。"
+    },
+    {
+      "pair": [
+        "CWE-195",
+        "CWE-681"
+      ],
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "rule": "明确是负数/有符号整型隐式或显式转为无符号（如 int len 传入 size_t）导致超大长度，选更精准的 CWE-195；一般位宽截断/精度丢失选 CWE-681。"
+    },
+    {
+      "pair": [
+        "CWE-416",
+        "CWE-415"
+      ],
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "rule": "释放后再次解引用/读写其内容是 CWE-416（UAF）；对同一指针再次调用 free/delete 是 CWE-415（Double Free）。"
+    },
+    {
+      "pair": [
+        "CWE-416",
+        "CWE-825"
+      ],
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "rule": "堆内存已释放后再使用选 CWE-416；返回局部变量地址或作用域结束导致栈指针失效后的解引用选 CWE-825。"
+    },
+    {
+      "pair": [
+        "CWE-401",
+        "CWE-772"
+      ],
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "rule": "heap 内存（malloc/new）忘记 free/delete 是 CWE-401；文件描述符/Socket/流/数据库连接/锁等非纯堆内存资源未释放用 CWE-772（文件句柄具体可用 CWE-775）。"
+    },
+    {
+      "pair": [
+        "CWE-772",
+        "CWE-775"
+      ],
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "rule": "明确是文件描述符、FILE*、Socket、FileInputStream 等文件/句柄未关闭选 CWE-775；锁、数据库连接、通用流/对象句柄未释放选 CWE-772。"
+    },
+    {
+      "pair": [
+        "CWE-772",
+        "CWE-404"
+      ],
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "rule": "CWE-404 是 Class 级父节点，完全遗漏关闭/释放操作优先选 Base 级 CWE-772（或 CWE-775）；仅在关闭方式/顺序不当但并非遗漏释放时考虑 CWE-404。"
+    },
+    {
+      "pair": [
+        "CWE-457",
+        "CWE-908"
+      ],
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "rule": "栈/局部变量未初始化直接读取选 CWE-457；结构体/堆分配缓冲区或系统资源未初始化选 CWE-908（未初始化指针解引用选 CWE-824）。"
+    },
+    {
+      "pair": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "rule": "本应限制在某个基准目录内但未防 ../ 或符号链接越出目录选 CWE-22（Path Traversal）；根本没有基准目录限制、用户直接决定完整路径选 CWE-73。"
+    },
+    {
+      "pair": [
+        "CWE-22",
+        "CWE-23"
+      ],
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "rule": "日常代码评审优先使用 Base 级 CWE-22；仅在明确强调纯相对路径 '..' 穿越时可标注 Variant 级 CWE-23（parent 为 CWE-22）。"
+    },
+    {
+      "pair": [
+        "CWE-78",
+        "CWE-77"
+      ],
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "rule": "调用操作系统 Shell/进程执行外部命令的注入优先选 Base 级 CWE-78，不要停留在 Class 级 CWE-77。"
+    },
+    {
+      "pair": [
+        "CWE-89",
+        "CWE-943"
+      ],
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "rule": "关系型 SQL 拼接注入必选 Base 级 CWE-89；NoSQL/XPath 等非 SQL 查询注入选 CWE-943。"
+    },
+    {
+      "pair": [
+        "CWE-917",
+        "CWE-94"
+      ],
+      "languages": [
+        "java"
+      ],
+      "rule": "当不可信输入进入默认 StandardEvaluationContext 下的 SpEL、OGNL、MVEL、EL 或 ScriptEngine/GroovyShell 且可触发任意方法/代码执行时，优先选 MITRE Top-25 Base 级 CWE-94，并在表达式引擎载体场景将 CWE-917 记录在 related_cwe_chain。"
+    },
+    {
+      "pair": [
+        "CWE-306",
+        "CWE-862"
+      ],
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "rule": "接口/功能完全没有要求登录认证（匿名可调）选 CWE-306；已登录但未检查角色/权限选 CWE-862。"
+    },
+    {
+      "pair": [
+        "CWE-862",
+        "CWE-863"
+      ],
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "rule": "完全没有权限校验逻辑选 CWE-862（Missing）；写了权限校验但条件有误或被绕过选 CWE-863（Incorrect）；按用户可控 ID 越权访问他人数据选 CWE-639（IDOR）。"
+    },
+    {
+      "pair": [
+        "CWE-327",
+        "CWE-328"
+      ],
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "rule": "对称/非对称加密算法或模式过弱（DES/RC4/AES-ECB）选 CWE-327；散列/摘要算法过弱（MD5/SHA-1）选 CWE-328。"
+    },
+    {
+      "pair": [
+        "CWE-209",
+        "CWE-532"
+      ],
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "rule": "向外部用户/HTTP 响应返回堆栈或内部错误详情选 CWE-209；把密码/密钥/Token 写入服务端日志文件选 CWE-532。"
+    },
+    {
+      "pair": [
+        "CWE-362",
+        "CWE-367"
+      ],
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "rule": "普通多线程共享状态竞争选 CWE-362；先检查文件/状态再使用（check-then-use，如 access 后 open 或 exists 后创建）选 CWE-367（TOCTOU）。"
+    },
+    {
+      "pair": [
+        "CWE-252",
+        "CWE-253"
+      ],
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "rule": "完全忽略返回值不检查选 CWE-252；检查了返回值但判断条件错误（如无符号接收返回 -1 再判 < 0）选 CWE-253。"
+    },
+    {
+      "pair": [
+        "CWE-20",
+        "CWE-770"
+      ],
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "rule": "当缺乏上界校验直接导致超大内存/线程/文件分配引发 DoS/OOM 时，选更具体的 CWE-770 而非宽泛的 CWE-20。"
+    },
+    {
+      "pair": [
+        "CWE-667",
+        "CWE-833"
+      ],
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "rule": "加锁顺序成环或嵌套等待必然引起互锁选 CWE-833（Deadlock）；漏加锁或异常路径漏解锁选 CWE-667 或 CWE-772。"
+    },
+    {
+      "pair": [
+        "CWE-501",
+        "CWE-915"
+      ],
+      "languages": [
+        "java"
+      ],
+      "rule": "将不可信用户输入直接写入服务端可信存储（尤其是 HttpSession.setAttribute 的键或值未做校验）选 CWE-501（Trust Boundary Violation）；仅当外部参数批量绑定修改对象/Bean 字段（如 BeanUtils.copyProperties / @ModelAttribute）时选 CWE-915。"
+    },
+    {
+      "pair": [
+        "CWE-761",
+        "CWE-404"
+      ],
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "rule": "当指针在堆分配后被递增/偏移（如 ptr++ / ptr += k），随后对偏移后的指针调用 free(ptr) 导致非法释放，必选 Base 级 CWE-761，不要停留在父级 CWE-404。"
+    },
+    {
+      "pair": [
+        "CWE-617",
+        "CWE-20"
+      ],
+      "languages": [
+        "c",
+        "cpp",
+        "java"
+      ],
+      "rule": "若外部/可达输入可直接触发 assert(...) 导致进程直接 abort/崩溃拒绝服务，必选更精确的 Base 级 CWE-617（Reachable Assertion）。"
+    },
+    {
+      "pair": [
+        "CWE-643",
+        "CWE-943"
+      ],
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "rule": "XPath.evaluate / XPath.compile 字符串拼接注入必选 Base 级 CWE-643，不要停留在 Class 级 CWE-943。"
+    },
+    {
+      "pair": [
+        "CWE-787",
+        "CWE-121"
+      ],
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "rule": "遵循 Base 级优先原则：除非评测明确要求区分栈与堆，栈/堆缓冲越界写入（含 scanf(\"%s\", buf) / memcpy / 索引写越界）统一主选 Base 级 CWE-787，并在 related_cwe_chain 中附带 Variant 级 CWE-121/CWE-122。"
+    },
+    {
+      "pair": [
+        "CWE-787",
+        "CWE-122"
+      ],
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "rule": "遵循 Base 级优先原则：堆缓冲区越界写统一主选 Base 级 CWE-787，并在 related_cwe_chain 中保留 CWE-122。"
+    },
+    {
+      "pair": [
+        "CWE-79",
+        "CWE-1333"
+      ],
+      "languages": [
+        "java"
+      ],
+      "rule": "在 HTML/XML/XSS 清洗器、过滤器或输出渲染代码中，若因正则/规则校验遗漏使恶意脚本或事件处理器逃逸到输出，应主选 Base 级 CWE-79（XSS）；仅当确认的唯一实质漏洞为正则表达式灾难性回溯 ReDoS 而非 XSS 绕过时才选 CWE-1333。"
+    },
+    {
+      "pair": [
+        "CWE-416",
+        "CWE-628"
+      ],
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "rule": "CWE-628 仅用于函数实参顺序颠倒或明显参数语义传错（如 memset(buf, len, 0)）；一旦已确认对象/内存释放后在回调、API 参数或后续路径中存在可达解引用/使用，必选 CWE-416（UAF）。"
+    },
+    {
+      "pair": [
+        "CWE-835",
+        "CWE-252"
+      ],
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "rule": "当循环内未校验流读取/跳过返回值（如 0 或 -1）导致游标不推进、循环退出条件不可达引发无限循环 DoS 时，主选 CWE-835 并把 CWE-252 记入因果链。"
+    }
+  ]
+}

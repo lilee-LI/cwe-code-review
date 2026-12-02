@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "hazard_rules",
+  "description": "Deterministic zero-dependency static prefilter rules for Java and C/C++. Hints feed Stage 1 Track B and post-patch verification; never treated as confirmed findings without Falsifier verification.",
+  "rules": [
+    {
+      "rule_id": "JAVA_SQLI_CONCAT",
+      "languages": [
+        "java"
+      ],
+      "pattern": "\\b(?:executeQuery|executeUpdate|execute|createQuery|createNativeQuery|prepareStatement)\\s*\\([^;\\)]*(?:\\+|String\\.format\\(|StringBuilder)",
+      "negative_patterns": [
+        "\"\\s*\\+\\s*\"",
+        "PreparedStatement.*\\?"
+      ],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-89"
+      ],
+      "card_ids": [
+        "SQL_INJECTION"
+      ],
+      "message": "Potential SQL/HQL string concatenation or formatting passed into query execution API."
+    },
+    {
+      "rule_id": "JAVA_MYBATIS_DOLLAR",
+      "languages": [
+        "java"
+      ],
+      "pattern": "\\$\\{[a-zA-Z0-9_.]+\\}",
+      "negative_patterns": [
+        "#\\{"
+      ],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-89"
+      ],
+      "card_ids": [
+        "SQL_INJECTION"
+      ],
+      "message": "MyBatis ${} direct interpolation detected in annotation/query string (risk of SQL injection)."
+    },
+    {
+      "rule_id": "JAVA_CMD_EXEC",
+      "languages": [
+        "java"
+      ],
+      "pattern": "(?:Runtime\\.getRuntime\\(\\)\\.exec\\s*\\(|new\\s+ProcessBuilder\\s*\\()",
+      "negative_patterns": [
+        "matches\\(.*\\).*ProcessBuilder",
+        "SAFE_.*PATTERN"
+      ],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-78"
+      ],
+      "card_ids": [
+        "CMD_LDAP_EL_INJECTION"
+      ],
+      "message": "OS command execution sink detected; verify command arguments are not externally controlled or invoke shell."
+    },
+    {
+      "rule_id": "JAVA_PATH_FILE_JOIN",
+      "languages": [
+        "java"
+      ],
+      "pattern": "(?:new\\s+File\\s*\\(|Paths\\.get\\s*\\(|Path\\.of\\s*\\(|\\.resolve\\s*\\()",
+      "negative_patterns": [
+        "normalize\\(\\)\\.startsWith",
+        "normalize\\(.*\\.startsWith\\(",
+        "toRealPath\\("
+      ],
+      "severity": "MEDIUM",
+      "cwe_hints": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "card_ids": [
+        "PATH_TRAVERSAL_ZIP_SLIP"
+      ],
+      "message": "Filesystem path construction detected; verify canonical/normalized containment check against base directory."
+    },
+    {
+      "rule_id": "JAVA_ZIP_ENTRY_NAME",
+      "languages": [
+        "java"
+      ],
+      "pattern": "\\b(?:[Zz]ipEntry|[Jj]arEntry|[Aa]rchiveEntry|entry)\\b[^\\n;]*\\.getName\\s*\\(\\s*\\)",
+      "negative_patterns": [
+        "normalize\\(\\)\\.startsWith"
+      ],
+      "severity": "MEDIUM",
+      "cwe_hints": [
+        "CWE-22"
+      ],
+      "card_ids": [
+        "PATH_TRAVERSAL_ZIP_SLIP"
+      ],
+      "message": "Archive entry getName() usage detected; check for Zip Slip path traversal when extracting."
+    },
+    {
+      "rule_id": "JAVA_DESER_SINK",
+      "languages": [
+        "java"
+      ],
+      "pattern": "(?:new\\s+ObjectInputStream\\s*\\(|new\\s+XMLDecoder\\s*\\(|new\\s+Yaml\\s*\\(\\s*\\)|enableDefaultTyping\\s*\\(|activateDefaultTyping\\s*\\(|JSON\\.parseObject\\s*\\()",
+      "negative_patterns": [
+        "SafeConstructor",
+        "ObjectInputFilter"
+      ],
+      "severity": "CRITICAL",
+      "cwe_hints": [
+        "CWE-502"
+      ],
+      "card_ids": [
+        "DESERIALIZATION_UNSAFE"
+      ],
+      "message": "Unsafe or polymorphic deserialization API detected; verify type allowlist or SafeConstructor."
+    },
+    {
+      "rule_id": "JAVA_XXE_FACTORY",
+      "languages": [
+        "java"
+      ],
+      "pattern": "(?:DocumentBuilderFactory|SAXParserFactory|XMLInputFactory|TransformerFactory|SchemaFactory)\\.newInstance\\s*\\(|new\\s+SAXReader\\s*\\(",
+      "negative_patterns": [
+        "disallow-doctype-decl",
+        "ACCESS_EXTERNAL_DTD",
+        "SUPPORT_DTD"
+      ],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-611"
+      ],
+      "card_ids": [
+        "XXE_XML_PARSER"
+      ],
+      "message": "XML parser factory instantiated; verify DOCTYPE and external entities are disabled across surrounding lines."
+    },
+    {
+      "rule_id": "JAVA_SSRF_SINK",
+      "languages": [
+        "java"
+      ],
+      "pattern": "(?:new\\s+URL\\s*\\([^\\)]+\\)\\.(?:openConnection|openStream)|RestTemplate\\s*\\(|HttpClients?\\.|sendRedirect\\s*\\()",
+      "negative_patterns": [],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-918",
+        "CWE-601"
+      ],
+      "card_ids": [
+        "SSRF_AND_REDIRECT"
+      ],
+      "message": "Server-side URL fetch or HTTP redirect sink detected; verify protocol/host allowlist and private-IP blocking."
+    },
+    {
+      "rule_id": "JAVA_SPEL_OGNL_EL",
+      "languages": [
+        "java"
+      ],
+      "pattern": "(?:parseExpression\\s*\\(|Ognl\\.getValue\\s*\\(|ScriptEngineManager|GroovyShell)",
+      "negative_patterns": [
+        "SimpleEvaluationContext"
+      ],
+      "severity": "CRITICAL",
+      "cwe_hints": [
+        "CWE-94",
+        "CWE-917"
+      ],
+      "card_ids": [
+        "CMD_LDAP_EL_INJECTION"
+      ],
+      "message": "Expression language or dynamic script evaluation sink detected."
+    },
+    {
+      "rule_id": "JAVA_WEAK_TLS",
+      "languages": [
+        "java"
+      ],
+      "pattern": "(?:X509TrustManager|NoopHostnameVerifier|ALLOW_ALL_HOSTNAME_VERIFIER|setHostnameVerifier\\s*\\(\\s*\\([^\\)]*\\)\\s*->\\s*true)",
+      "negative_patterns": [],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-295"
+      ],
+      "card_ids": [
+        "CRYPTO_TLS_SECRETS"
+      ],
+      "message": "Potentially permissive TLS trust manager or hostname verifier detected."
+    },
+    {
+      "rule_id": "JAVA_WEAK_CRYPTO_HASH_PRNG",
+      "languages": [
+        "java"
+      ],
+      "pattern": "(?:Cipher\\.getInstance\\s*\\(\\s*\"(?:AES/ECB|DES|DESede|RC4|Blowfish)[^\"]*\"|MessageDigest\\.getInstance\\s*\\(\\s*\"(?:MD5|SHA-?1)\"\\s*\\)|new\\s+java\\.util\\.Random\\s*\\(|new\\s+Random\\s*\\()",
+      "negative_patterns": [
+        "SecureRandom"
+      ],
+      "severity": "MEDIUM",
+      "cwe_hints": [
+        "CWE-327",
+        "CWE-328",
+        "CWE-330"
+      ],
+      "card_ids": [
+        "CRYPTO_TLS_SECRETS"
+      ],
+      "message": "Weak cryptographic cipher/mode, weak hash, or non-cryptographic Random detected."
+    },
+    {
+      "rule_id": "JAVA_HARDCODED_SECRET",
+      "languages": [
+        "java"
+      ],
+      "pattern": "(?:password|passwd|secretKey|apiKey|privateKey|jwtSecret)\\s*=\\s*\"[^\"]{4,}\"",
+      "negative_patterns": [
+        "System\\.getenv",
+        "getProperty",
+        "placeholder",
+        "\\$\\{"
+      ],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-798"
+      ],
+      "card_ids": [
+        "CRYPTO_TLS_SECRETS"
+      ],
+      "message": "Potential hard-coded credential or secret string literal."
+    },
+    {
+      "rule_id": "JAVA_EMPTY_CATCH_OR_STACKTRACE",
+      "languages": [
+        "java"
+      ],
+      "pattern": "(?:catch\\s*\\([^\\)]+\\)\\s*\\{\\s*\\}|\\.printStackTrace\\s*\\(\\s*\\))",
+      "negative_patterns": [],
+      "severity": "LOW",
+      "cwe_hints": [
+        "CWE-391",
+        "CWE-209"
+      ],
+      "card_ids": [
+        "EXCEPTION_AND_INFO_EXPOSURE"
+      ],
+      "message": "Empty catch block or direct printStackTrace() detected."
+    },
+    {
+      "rule_id": "JAVA_LOG_SENSITIVE",
+      "languages": [
+        "java"
+      ],
+      "pattern": "\\b(?:log|logger|LOG|LOGGER)\\.(?:info|debug|warn|error|trace)\\s*\\([^\\)]*(?:password|passwd|secret|token|credential|apiKey)",
+      "negative_patterns": [
+        "mask",
+        "\\*\\*\\*"
+      ],
+      "severity": "MEDIUM",
+      "cwe_hints": [
+        "CWE-532"
+      ],
+      "card_ids": [
+        "EXCEPTION_AND_INFO_EXPOSURE"
+      ],
+      "message": "Potential sensitive credential/token logged."
+    },
+    {
+      "rule_id": "JAVA_UNBOUNDED_ALLOC",
+      "languages": [
+        "java"
+      ],
+      "pattern": "new\\s+byte\\s*\\[\\s*[a-zA-Z_][a-zA-Z0-9_]*\\s*\\]",
+      "negative_patterns": [
+        "sizeof",
+        "MAX_"
+      ],
+      "severity": "MEDIUM",
+      "cwe_hints": [
+        "CWE-770",
+        "CWE-190"
+      ],
+      "card_ids": [
+        "UNBOUNDED_ALLOC_REDOS",
+        "NULL_AND_BOUNDS_CONTRACT"
+      ],
+      "message": "Variable-sized byte array allocation; verify upper bound and non-negative validation."
+    },
+    {
+      "rule_id": "CPP_UNSAFE_STR_COPY",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b(?:strcpy|strcat|sprintf|vsprintf|gets)\\s*\\(",
+      "negative_patterns": [],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-787",
+        "CWE-120"
+      ],
+      "card_ids": [
+        "BOUNDS_OFFSET"
+      ],
+      "message": "Unbounded C string copy/format function used; risk of buffer overflow."
+    },
+    {
+      "rule_id": "CPP_STRNCPY_STRNCAT",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b(?:strncpy|strncat)\\s*\\(",
+      "negative_patterns": [],
+      "severity": "MEDIUM",
+      "cwe_hints": [
+        "CWE-170",
+        "CWE-193",
+        "CWE-787"
+      ],
+      "card_ids": [
+        "BOUNDS_OFFSET"
+      ],
+      "message": "strncpy/strncat usage detected; verify NUL termination and remaining buffer size calculation."
+    },
+    {
+      "rule_id": "CPP_MEMCPY_SIZE_RISK",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b(?:memcpy|memmove|memset)\\s*\\([^;]+\\)",
+      "negative_patterns": [
+        "sizeof\\s*\\(\\s*[a-zA-Z_][a-zA-Z0-9_]*\\s*\\)"
+      ],
+      "severity": "MEDIUM",
+      "cwe_hints": [
+        "CWE-787",
+        "CWE-125",
+        "CWE-195",
+        "CWE-191"
+      ],
+      "card_ids": [
+        "BOUNDS_OFFSET",
+        "ARITHMETIC_DOMAIN"
+      ],
+      "message": "Memory copy/set operation; verify destination capacity >= length, non-negative length, and no integer wraparound."
+    },
+    {
+      "rule_id": "CPP_ALLOC_ARITHMETIC",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b(?:malloc|calloc|realloc)\\s*\\([^\\)]*[\\*\\+\\-][^\\)]*\\)",
+      "negative_patterns": [
+        "__builtin_mul_overflow",
+        "__builtin_add_overflow"
+      ],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-190",
+        "CWE-787",
+        "CWE-770"
+      ],
+      "card_ids": [
+        "ARITHMETIC_DOMAIN"
+      ],
+      "message": "Arithmetic expression inside heap allocation size; check for integer overflow/underflow before allocation."
+    },
+    {
+      "rule_id": "CPP_REALLOC_DIRECT_ASSIGN",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*(?:\\([^\\)]+\\)\\s*)?realloc\\s*\\(\\s*\\1\\s*,",
+      "negative_patterns": [],
+      "severity": "MEDIUM",
+      "cwe_hints": [
+        "CWE-401",
+        "CWE-476"
+      ],
+      "card_ids": [
+        "RESOURCE_PAIRING",
+        "NULL_POINTER"
+      ],
+      "message": "realloc() result assigned directly back to original pointer; leaks original block on OOM NULL return."
+    },
+    {
+      "rule_id": "CPP_FORMAT_STRING",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b(?:printf|fprintf|dprintf|syslog)\\s*\\((?:[^,\"\\)]+,\\s*)?[a-zA-Z_][a-zA-Z0-9_\\->\\.]*\\s*\\)",
+      "negative_patterns": [
+        "\"%"
+      ],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-134"
+      ],
+      "card_ids": [
+        "COMMAND_PATH_FORMAT_INPUT"
+      ],
+      "message": "Potential non-literal format string argument passed to printf-family/syslog function."
+    },
+    {
+      "rule_id": "CPP_CMD_INJECTION",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b(?:system|popen|execl|execlp)\\s*\\(",
+      "negative_patterns": [
+        "\\(\\s*\"[^\"]+\"\\s*\\)"
+      ],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-78"
+      ],
+      "card_ids": [
+        "COMMAND_PATH_FORMAT_INPUT"
+      ],
+      "message": "OS command execution via system/popen/execl with non-constant argument."
+    },
+    {
+      "rule_id": "CPP_FREE_DANGLING_UAF",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b(?:free|delete(?:\\[\\])?)\\s*[\\(\\s]+[a-zA-Z_][a-zA-Z0-9_\\->\\.]*",
+      "negative_patterns": [
+        "=\\s*(?:NULL|nullptr)"
+      ],
+      "severity": "MEDIUM",
+      "cwe_hints": [
+        "CWE-416",
+        "CWE-415"
+      ],
+      "card_ids": [
+        "OWNERSHIP_LIFETIME"
+      ],
+      "message": "Manual deallocation detected; verify pointer is not reused or double-freed on error/cleanup paths."
+    },
+    {
+      "rule_id": "CPP_TOCTOU_ACCESS_STAT",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b(?:access|stat|lstat)\\s*\\(",
+      "negative_patterns": [
+        "fstat"
+      ],
+      "severity": "MEDIUM",
+      "cwe_hints": [
+        "CWE-367"
+      ],
+      "card_ids": [
+        "LOCK_RACE_PROTOCOL"
+      ],
+      "message": "Path-based check (access/stat) detected; inspect subsequent open/unlink for TOCTOU race condition."
+    },
+    {
+      "rule_id": "CPP_RETURN_LOCAL_ADDR",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\breturn\\s+&[a-zA-Z_][a-zA-Z0-9_]*\\s*;",
+      "negative_patterns": [
+        "static\\s+"
+      ],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-825"
+      ],
+      "card_ids": [
+        "OWNERSHIP_LIFETIME"
+      ],
+      "message": "Returning address of variable; verify it is not a stack-allocated local variable."
+    },
+    {
+      "rule_id": "CPP_WEAK_RAND_CRYPTO",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b(?:rand\\s*\\(\\s*\\)|srand\\s*\\(|EVP_des_|EVP_rc4|EVP_aes_\\d+_ecb)",
+      "negative_patterns": [],
+      "severity": "MEDIUM",
+      "cwe_hints": [
+        "CWE-330",
+        "CWE-327"
+      ],
+      "card_ids": [
+        "SENSITIVE_DATA_AND_CRYPTO"
+      ],
+      "message": "Insecure PRNG (rand/srand) or weak cryptographic cipher/ECB mode detected."
+    },
+    {
+      "rule_id": "CPP_SNPRINTF_RET_AS_LEN",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\s*\\+=\\s*snprintf\\s*\\(",
+      "negative_patterns": [],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-253",
+        "CWE-787"
+      ],
+      "card_ids": [
+        "RETURN_AND_ERROR_CONTRACT",
+        "BOUNDS_OFFSET"
+      ],
+      "message": "snprintf return value added directly to offset; if truncated, snprintf returns required length >= bufsize causing OOB/underflow."
+    },
+    {
+      "rule_id": "CPP_PLAINTEXT_PASSWORD_AUTH",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b(?:strcmp|strncmp|memcmp)\\s*\\([^;\\)]*(?:password|passwd|pwd)[^;\\)]*\\)",
+      "negative_patterns": [
+        "hash",
+        "sha256",
+        "sha512",
+        "bcrypt",
+        "argon2",
+        "pbkdf2",
+        "hmac"
+      ],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-522"
+      ],
+      "card_ids": [
+        "SENSITIVE_DATA_AND_CRYPTO"
+      ],
+      "message": "Direct string comparison on password variable detected; verify credentials are not stored/compared in plaintext (CWE-522)."
+    },
+    {
+      "rule_id": "CPP_MEMSET_ARG_SWAP",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\bmemset\\s*\\([^,]+,\\s*(?:sizeof\\s*\\([^\\)]+\\)|[A-Za-z_][A-Za-z0-9_]*_?(?:len|size|count))\\s*,\\s*0\\s*\\)",
+      "negative_patterns": [],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-628"
+      ],
+      "card_ids": [
+        "ARGUMENT_CONTRACT_AND_ORDER"
+      ],
+      "message": "memset() called with size/length as 2nd argument and 0 as 3rd argument (swapped arguments -> no-op zeroing)."
+    },
+    {
+      "rule_id": "CPP_UNBOUNDED_FORK_OR_THREAD",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b(?:fork|pthread_create)\\s*\\(",
+      "negative_patterns": [
+        "waitpid",
+        "MAX_CLIENTS",
+        "MAX_CONN",
+        "MAX_WORKERS",
+        "pthread_join",
+        "sem_wait"
+      ],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-770",
+        "CWE-400"
+      ],
+      "card_ids": [
+        "CONTROL_LOGIC_AND_LOOP",
+        "RESOURCE_PAIRING"
+      ],
+      "message": "Process/thread creation (fork/pthread_create) without visible concurrency cap or waitpid/join reaping; check accept/service loops for unbounded resource exhaustion (CWE-770)."
+    },
+    {
+      "rule_id": "CPP_WRONG_ERROR_RETURN_CHECK",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b(?:snprintf|vsnprintf|socket|open|accept)\\s*\\([^;\\n]+\\)\\s*==\\s*0\\b",
+      "negative_patterns": [],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-253"
+      ],
+      "card_ids": [
+        "RETURN_AND_ERROR_CONTRACT"
+      ],
+      "message": "libc/POSIX call that signals failure with < 0 (-1) is checked against == 0; likely CWE-253 incorrect error check (e.g., snprintf returns < 0 on error or >= bufsize on truncation)."
+    },
+    {
+      "rule_id": "CPP_PTR_ADD_BOUNDS_WRAP",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "(?:\\*\\s*[A-Za-z_]\\w*|[A-Za-z_]\\w*)\\s*\\+\\s*(?:[A-Za-z_]\\w*|\\d+)\\s*(?:>=?|>)\\s*(?:end|limit|buf_end|p_end|data_end|pkt_end)\\b",
+      "negative_patterns": [],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-190",
+        "CWE-125",
+        "CWE-787"
+      ],
+      "card_ids": [
+        "ARITHMETIC_DOMAIN",
+        "BOUNDS_OFFSET"
+      ],
+      "message": "Pointer-addition bounds check (ptr + n > end) may wrap around or form invalid UB pointer; prefer safe difference check (end - ptr < n)."
+    },
+    {
+      "rule_id": "C_PATH_CONCAT_HELPER",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "pattern": "\\b(?:concat_path[A-Za-z0-9_]*|build_path[A-Za-z0-9_]*|join_path[A-Za-z0-9_]*|path_join)\\s*\\(",
+      "negative_patterns": [
+        "realpath",
+        "canonical",
+        "is_correct_filename",
+        "str_is_correct"
+      ],
+      "severity": "HIGH",
+      "cwe_hints": [
+        "CWE-22"
+      ],
+      "card_ids": [
+        "COMMAND_PATH_FORMAT_INPUT"
+      ],
+      "message": "Path composition helper called; verify untrusted filename parameter cannot escape base directory via '../' or '/' (CWE-22)."
+    }
+  ]
+}

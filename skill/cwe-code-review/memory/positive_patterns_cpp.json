@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "ace_positive_patterns",
+  "language": "cpp",
+  "entries": [
+    {
+      "pattern_id": "MEM-CPP-POS-001",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-195",
+        "CWE-787"
+      ],
+      "tags": [
+        "signed-unsigned",
+        "memcpy",
+        "size_t",
+        "underflow",
+        "oob"
+      ],
+      "summary": "有符号长度仅检查上界未检查 < 0，传入 memcpy/malloc 时隐式转为超大 size_t",
+      "trigger_shape": "int len = ...; if (len <= MAX_BUF) { memcpy(dst, src, len); } 当 len 为负数时通过 <= 校验，转为 size_t 后变为极大正数导致堆/栈溢出或越界读。",
+      "verification_hint": "检查 len 来源及分支是否遗漏 len < 0 判断。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-002",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-190",
+        "CWE-787"
+      ],
+      "tags": [
+        "integer-overflow",
+        "malloc",
+        "calloc",
+        "multiplication",
+        "heap-overflow"
+      ],
+      "summary": "堆分配大小乘法/加法溢出导致分配过小缓冲区，后续按原数量写入堆溢出",
+      "trigger_shape": "buf = malloc(count * sizeof(Item)); 当 count 来自外部且足够大时乘法回绕为极小值，malloc 成功返回小块内存，后续循环写入 count 个元素触发堆写越界。",
+      "verification_hint": "检查 count * elem_size 之前是否存在 count > SIZE_MAX / sizeof(Item) 或溢出内置函数校验。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-003",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-193",
+        "CWE-170",
+        "CWE-787"
+      ],
+      "tags": [
+        "off-by-one",
+        "nul",
+        "strncpy",
+        "snprintf",
+        "buffer"
+      ],
+      "summary": "Off-by-one 索引越界或 snprintf 返回值直接累加导致剩余空间下溢",
+      "trigger_shape": "1) for (i = 0; i <= len; i++) 写 buf[i]；2) strncpy(dst, src, sizeof(dst)) 未手动置 dst[sizeof(dst)-1] = '\\0'；3) pos += snprintf(buf + pos, sizeof(buf) - pos, ...) 未处理截断返回值 >= rem。",
+      "verification_hint": "核对缓冲区容量、循环终止条件及 snprintf 返回语义。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-004",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-416"
+      ],
+      "tags": [
+        "uaf",
+        "use-after-free",
+        "realloc",
+        "iterator",
+        "dangling"
+      ],
+      "summary": "释放/扩容/容器重分配后通过别名指针或失效迭代器继续访问（UAF）",
+      "trigger_shape": "1) 错误路径释放 obj 但指针仍在结构体/链表中，后续或外层清理再次解引用；2) ptr2 指向 realloc 前旧缓冲区内偏移；3) 遍历 vector 时 push_back/erase 使已有引用/迭代器失效。",
+      "verification_hint": "跟踪指向同一堆块的所有别名与作用域生命周期。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-005",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-415"
+      ],
+      "tags": [
+        "double-free",
+        "cleanup",
+        "goto",
+        "error-path"
+      ],
+      "summary": "错误分支与统一 goto cleanup 路径对同一未置空指针重复 free/delete",
+      "trigger_shape": "内层错误分支已执行 free(p); 后仍跳转到 cleanup: 标签或由调用方再次 free(p)，且中间未将 p 置为 NULL。",
+      "verification_hint": "核对每条 goto/return 路径上的释放次数是否严格为 1。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-006",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-476",
+        "CWE-252"
+      ],
+      "tags": [
+        "null-deref",
+        "malloc",
+        "realloc",
+        "strdup",
+        "fopen"
+      ],
+      "summary": "未校验 malloc/calloc/strdup/fopen/dynamic_cast 返回 NULL 即解引用",
+      "trigger_shape": "分配或查找 API 返回值未判空直接解引用 p->field 或 memcpy(p, ...)，或在 realloc 失败返回 NULL 时覆盖原指针造成泄漏与空解引用。",
+      "verification_hint": "确认非仓库自定义保证不返回 NULL 的 xmalloc 封装。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-007",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-457",
+        "CWE-908",
+        "CWE-200"
+      ],
+      "tags": [
+        "uninitialized",
+        "struct",
+        "padding",
+        "stack",
+        "memcpy"
+      ],
+      "summary": "未初始化局部结构体/变量直接分支判断或拷贝发送导致未定义行为/栈信息泄露",
+      "trigger_shape": "局部结构体仅部分字段赋值（或存在结构体对齐填充字节），未 memset 清零即直接序列化拷贝或发送；或局部变量在某些条件分支未赋值就被读取。",
+      "verification_hint": "遍历进入读点前的所有分支覆盖。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-008",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-401",
+        "CWE-772",
+        "CWE-775",
+        "CWE-667"
+      ],
+      "tags": [
+        "leak",
+        "early-return",
+        "fd-leak",
+        "lock-leak",
+        "mutex"
+      ],
+      "summary": "异常/提前 return 路径遗漏释放内存、文件描述符或互斥锁",
+      "trigger_shape": "函数开头获取堆内存/fd/pthread_mutex_lock，后续校验失败直接 return -1，未经过对应 free/close/unlock 清理。",
+      "verification_hint": "如使用 std::unique_ptr / std::lock_guard RAII 托管则豁免。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-009",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-134"
+      ],
+      "tags": [
+        "format-string",
+        "printf",
+        "snprintf",
+        "syslog"
+      ],
+      "summary": "外部可控字符串直接作为 printf/fprintf/snprintf/syslog 格式化串参数",
+      "trigger_shape": "snprintf(out, sizeof(out), user_msg) 或 syslog(LOG_ERR, err_buf)，当输入含 %n / %s / %x 时引发信息泄露或写越界崩溃。",
+      "verification_hint": "确认 user_msg 并非编译期字符串字面量。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-010",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-78",
+        "CWE-22"
+      ],
+      "tags": [
+        "command-injection",
+        "system",
+        "popen",
+        "path-traversal"
+      ],
+      "summary": "外部输入拼接进 system()/popen() 命令或 fopen()/open() 路径未限制穿越",
+      "trigger_shape": "snprintf(cmd, sizeof(cmd), \"tar -xf %s\", filename); system(cmd); 或直接拼接用户输入路径打开文件未校验 '..'。",
+      "verification_hint": "确认参数未经过严格字符白名单或安全 execve 数组。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-011",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-825"
+      ],
+      "tags": [
+        "stack-return",
+        "dangling",
+        "reference",
+        "string_view"
+      ],
+      "summary": "返回局部栈变量地址、局部对象引用或指向临时 std::string 的 string_view/c_str()",
+      "trigger_shape": "return &local_var; 或 const char* f() { std::string s = ...; return s.c_str(); } 或返回指向临时局部 string 的 std::string_view。",
+      "verification_hint": "检查被返回指针/视图所依托对象的存储期。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-012",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-367",
+        "CWE-833",
+        "CWE-362"
+      ],
+      "tags": [
+        "toctou",
+        "access",
+        "stat",
+        "deadlock",
+        "race"
+      ],
+      "summary": "基于路径的 access/stat 后再 open 的 TOCTOU 竞态，或双锁顺序相反致死锁",
+      "trigger_shape": "if (access(path, W_OK) == 0) { fd = open(path, ...); } 攻击者可在两步间替换为符号链接；或线程 1 先锁 A 再锁 B，线程 2 先锁 B 再锁 A。",
+      "verification_hint": "应使用 open 后 fstat 替代路径预检查。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-013",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-191",
+        "CWE-125"
+      ],
+      "tags": [
+        "underflow",
+        "packet-length",
+        "header-len",
+        "over-read"
+      ],
+      "summary": "网络包/协议解析中 total_len - hdr_len 无下溢检查引发超大拷贝或越界读",
+      "trigger_shape": "从字节流读取 packet_len 后未校验 packet_len >= HEADER_SIZE 直接计算 payload_len = packet_len - HEADER_SIZE 传入 memcpy。",
+      "verification_hint": "检查是否对所有头部声明长度与实际剩余可读字节数做了双边界校验。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-014",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-522"
+      ],
+      "tags": [
+        "credentials",
+        "password",
+        "plaintext",
+        "strcmp",
+        "config",
+        "auth"
+      ],
+      "summary": "从配置文件加载明文口令或使用 strcmp/memcmp 直接明文比对密码",
+      "trigger_shape": "auth()/login() 函数从明文配置文件读取 PASSWORD/passwd 字段后，直接使用 strcmp(stored_password, input_password) 验证身份，未采用加盐单向密码哈希（如 Argon2/PBKDF2/bcrypt）存储与校验。",
+      "verification_hint": "确认该逻辑属于身份认证口令校验且仓库内未对配置口令做加盐哈希。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-015",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-628"
+      ],
+      "tags": [
+        "arguments",
+        "swapped",
+        "callback",
+        "signature",
+        "memset"
+      ],
+      "summary": "多参数函数调用实参顺序与形参签名错位或回调参数对调",
+      "trigger_shape": "1) 调用带同类型回调或同类型参数的函数时将实参顺序写反（如 httpGet(url, onError, onSuccess) 对应形参 (url, onSuccess, onError)）；2) memset(buf, sizeof(buf), 0) 把长度与填充值写反。",
+      "verification_hint": "逐一比对每个调用点的实参名与被调函数形参声明顺序。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-016",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-401"
+      ],
+      "tags": [
+        "memory-leak",
+        "double-pointer",
+        "pointer-swap",
+        "wrapper-free",
+        "aliasing"
+      ],
+      "summary": "双重指针交换/重赋值与释放包装函数组合调用导致堆内存块悄然泄漏",
+      "trigger_shape": "函数对两个指针分别 malloc 后，先调用 safeFree(&a) 将 a 置 NULL，再调用接受 T** 的指针交换或输出参数改写函数（如 swap(&a, &b)）把 b 置为 NULL、把原 b 堆块转存到 a，随后仅调用 safeFree(&b) 实际释放 NULL 而泄漏原 b 堆块。",
+      "verification_hint": "对每个堆分配块赋予符号 ID（如 H1, H2），逐行追踪经过 &ptr 包装释放和 T** 函数后的最新指针归属。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-017",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-770",
+        "CWE-400"
+      ],
+      "tags": [
+        "unbounded-allocation",
+        "fork",
+        "accept",
+        "dos",
+        "process-exhaustion"
+      ],
+      "summary": "网络服务端无限 accept() 循环内无限制 fork()/pthread_create() 引发进程/线程耗尽（CWE-770）",
+      "trigger_shape": "while(1) 循环持续 accept() 外部连接并对每个连接直接 fork() 或创建线程处理，既无最大并发数上限限制也未在父进程回收（waitpid/SIGCHLD/join）或限流。",
+      "verification_hint": "即使同一文件还存在其他返回值判断缺陷（如 socket() 判断），也必须同时报告循环内的无界派生缺陷。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-018",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-401"
+      ],
+      "tags": [
+        "memory-leak",
+        "missing-free",
+        "allocator-wrapper",
+        "main-exit"
+      ],
+      "summary": "通过 malloc 或堆分配包装函数申请的内存块在函数/main() 退出前始终未调用 free() 释放",
+      "trigger_shape": "函数或 main() 直接调用 malloc/calloc/realloc（或经自定义分配包装函数 xmalloc/allocBuf 获取堆指针）使用后，直至 return 均未调用 free()，且未将该指针移交给持久全局结构或智能指针。",
+      "verification_hint": "不要因为是在 main() 末尾退出时会被操作系统回收进程内存就豁免该缺失释放缺陷，应如实判定为 CWE-401 内存泄漏。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-019",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-253"
+      ],
+      "tags": [
+        "return-value",
+        "snprintf",
+        "socket",
+        "wrong-sentinel"
+      ],
+      "summary": "对返回负值或正长度的 libc/POSIX 函数（如 snprintf/socket/open/accept）错误使用 == 0 判断失败",
+      "trigger_shape": "if (snprintf(buf, n, ...) == 0) 或 if (socket(...) == 0) 试图捕获错误，却漏判负值（< 0 表示错误）以及 snprintf 返回值 >= n 的截断条件。",
+      "verification_hint": "只要调用点用 == 0 代替了真实的错误/截断哨兵判断（即使入参本身看似不报错），也必须按 CWE-253 缺陷上报。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-020",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-770",
+        "CWE-400"
+      ],
+      "tags": [
+        "unbounded-allocation",
+        "scanf",
+        "malloc",
+        "dos",
+        "memory-exhaustion"
+      ],
+      "summary": "用户可控整数未经合理上限校验直接驱动循环内大额 malloc() 导致内存耗尽（CWE-770）",
+      "trigger_shape": "从 scanf(\"%9u\", &input)/atoi/strtoul 读取整数后，仅做防溢出或 == UINT_MAX 判断便直接在循环内调用 malloc(input + 1) 并缓存在大指针数组中，单次或累计内存占用可达 GB/TB 级造成 OOM。",
+      "verification_hint": "检查对用户输入的分配大小是否有与业务容量相匹配的显式上限（如 <= 4096），不能仅凭有 %9u 宽度或事后循环末尾 free() 就认为安全。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-CPP-POS-021",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-190",
+        "CWE-125"
+      ],
+      "tags": [
+        "pointer-arithmetic",
+        "wraparound",
+        "bounds-check",
+        "undefined-behavior"
+      ],
+      "summary": "使用 ptr + n > end 检查剩余缓冲区长度可能导致指针加法溢出回绕并绕过越界检查（CWE-190/CWE-125）",
+      "trigger_shape": "解析变长协议或数据时采用 if (*p + n > end) 校验可用字节数：指针与大偏移量相加构成指向对象末尾之外的未定义指针（在 32 位或编译器激进优化下可能回绕变小），导致后续按 n 字节读取时发生越界读。正确写法为先校验 end >= *p 且 (size_t)(end - *p) >= n。",
+      "verification_hint": "确认循环/解析点未通过指针减法 (end - ptr) 判断剩余容量，且 n 来自外部报文或可大范围变动。",
+      "status": "promoted"
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "invariant_cards",
+  "language": "cpp",
+  "note": "Generalized C/C++ invariant cards distilled from check_cards.json (database-kernel specifics stripped). Cards state concrete invariants to verify, common safe exceptions, and mapped candidate CWEs.",
+  "cards": [
+    {
+      "card_id": "NULL_POINTER",
+      "family": "memory",
+      "scope": "segment",
+      "question": "每个指针解引用点或函数指针调用点，在所有到达路径上都由对同一对象的非空检查支配吗？",
+      "applies_when": "存在指针解引用、函数指针调用、malloc/calloc/realloc/strdup/fopen/dlsym 或可返回 NULL 的 API 返回值消费",
+      "assertion": "每个解引用点必须由非空证明或显式判空分支支配，且判空对象与解引用对象一致。",
+      "exceptions": [
+        {
+          "pattern": "构造或自定义非空分配器（如 xmalloc）保证永不返回 NULL",
+          "verify": "分配器/契约定义位置"
+        },
+        {
+          "pattern": "所有已知调用方已在入口断言非空",
+          "verify": "全仓 callers 列表"
+        }
+      ],
+      "required_evidence": [
+        "deref_span",
+        "guard_span_or_absence",
+        "producer_span"
+      ],
+      "candidate_cwes": [
+        "CWE-476",
+        "CWE-252"
+      ]
+    },
+    {
+      "card_id": "BOUNDS_OFFSET",
+      "family": "memory",
+      "scope": "segment",
+      "question": "每次缓冲区/数组读写的起点与跨度是否严格落在同一对象真实容量之内？是否预留 NUL 终止符空间？",
+      "applies_when": "存在数组下标访问、指针偏移算术、memcpy/memmove/memset/strcpy/strncpy/sprintf/snprintf/recv/read",
+      "assertion": "对每次读写：index >= 0 且 offset + width <= capacity（若写入 C 字符串则含末尾 '\\0'），容量取自目标缓冲区而非源字符串。",
+      "exceptions": [
+        {
+          "pattern": "上游已证明 length < sizeof(dst) 且两者无隐式截断",
+          "verify": "边界检查 span"
+        }
+      ],
+      "required_evidence": [
+        "access_span",
+        "capacity_span",
+        "bound_proof_span"
+      ],
+      "candidate_cwes": [
+        "CWE-787",
+        "CWE-125",
+        "CWE-120",
+        "CWE-121",
+        "CWE-122",
+        "CWE-193",
+        "CWE-170"
+      ]
+    },
+    {
+      "card_id": "ARITHMETIC_DOMAIN",
+      "family": "memory",
+      "scope": "segment",
+      "question": "尺寸/长度/索引的加减乘、移位、有符号到无符号转换或窄化转型，是否存在溢出、下溢、回绕或除零？指针边界校验是否错误使用了 ptr + len > end 导致指针加法回绕或未定义行为（应改用 (size_t)(end - ptr) < len）？",
+      "applies_when": "存在 +-*/%、移位、int/long 到 size_t/uint32_t 转换、malloc(n * sz)、len - hdr_len 或 ptr + n > end / *p + n > end 指针比较",
+      "assertion": "所有算术及转换结果均在目标类型有效值域内，且在发生 UB 或回绕前完成上界/下界/非零校验。",
+      "exceptions": [
+        {
+          "pattern": "使用 __builtin_mul_overflow / 无符号前置除法比较且覆盖全输入域",
+          "verify": "溢出检查 span"
+        }
+      ],
+      "required_evidence": [
+        "operation_span",
+        "input_domain",
+        "boundary_example"
+      ],
+      "candidate_cwes": [
+        "CWE-190",
+        "CWE-191",
+        "CWE-195",
+        "CWE-681",
+        "CWE-369"
+      ]
+    },
+    {
+      "card_id": "UNINITIALIZED_READ",
+      "family": "memory",
+      "scope": "segment",
+      "question": "每个局部变量、结构体成员或 malloc 缓冲区的读取，在所有到达路径上都已被显式初始化吗？",
+      "applies_when": "存在未带初始值的局部变量/结构体/数组、条件分支部分赋值、或将局部结构体 memcpy/发送给外部",
+      "assertion": "每个读点或对外拷贝点必须被所有前置路径上的写点或零初始化支配。",
+      "exceptions": [
+        {
+          "pattern": "结构体声明处已聚合零初始化（= {0} / {}）或 memset 清零",
+          "verify": "初始化 span"
+        }
+      ],
+      "required_evidence": [
+        "read_span",
+        "def_span_or_absence",
+        "path_condition"
+      ],
+      "candidate_cwes": [
+        "CWE-457",
+        "CWE-908",
+        "CWE-824",
+        "CWE-200"
+      ]
+    },
+    {
+      "card_id": "OWNERSHIP_LIFETIME",
+      "family": "resource",
+      "scope": "segment",
+      "question": "堆内存或容器元素释放、realloc 扩容或栈帧退出后，是否仍有悬垂指针被解引用或被二次释放？",
+      "applies_when": "存在 free/delete/realloc、返回局部指针、容器迭代器/引用在修改后复用、多路径 cleanup",
+      "assertion": "释放后的指针不可再解引用或再次释放；绝不返回指向栈局部变量的指针或引用。",
+      "exceptions": [
+        {
+          "pattern": "使用 std::unique_ptr / std::shared_ptr 独占所有权且释放后作用域终结",
+          "verify": "智能指针声明 span"
+        },
+        {
+          "pattern": "free/delete 后立即置 NULL/nullptr 且无别名指针",
+          "verify": "置空 span"
+        },
+        {
+          "pattern": "仅将指针值按值传入空实现或永不解引用/永不释放该参数的辅助函数（callee 内无 *p / p-> / p[] / free / delete）",
+          "verify": "被调函数体 span"
+        }
+      ],
+      "required_evidence": [
+        "alloc_span",
+        "free_span",
+        "use_or_second_free_span"
+      ],
+      "candidate_cwes": [
+        "CWE-416",
+        "CWE-415",
+        "CWE-825"
+      ]
+    },
+    {
+      "card_id": "RESOURCE_PAIRING",
+      "family": "resource",
+      "scope": "segment",
+      "question": "每次内存/文件描述符/Socket/锁的获取，在所有提前 return、continue、break、异常抛出或 goto 错误路径上（以及 main() 正常返回前）都配对释放了吗？经由 ** 双重指针包装/交换函数（如 swap(&a, &b) / safeFree(&p)）或自定义分配器包装函数申请的堆块，最终都有对应的 free()/delete 释放吗？",
+      "applies_when": "存在 malloc/calloc/realloc/new、自定义堆分配包装函数、open/fopen/socket、pthread_mutex_lock/lock()、引用计数加减，或接收 ptr**/&ptr 的释放/指针交换包装函数",
+      "assertion": "每条退出路径（含错误分支、异常路径与 main() 正常结束路径）及指针交换/别名改写之后，必须确保每个已分配堆对象（无论直接 malloc 还是经由辅助函数返回）与句柄都恰好被配对释放一次，不可遗漏释放或因指针覆盖/交换导致某个块无人释放。",
+      "exceptions": [
+        {
+          "pattern": "由 RAII 对象（std::unique_ptr/std::lock_guard/std::ifstream）接管且无裸指针逃逸",
+          "verify": "RAII 对象 span"
+        },
+        {
+          "pattern": "成功路径所有权明确移交调用方或存入输出参数",
+          "verify": "所有权移交 span"
+        }
+      ],
+      "required_evidence": [
+        "acquire_span",
+        "early_exit_span",
+        "release_span_or_absence"
+      ],
+      "candidate_cwes": [
+        "CWE-401",
+        "CWE-772",
+        "CWE-775",
+        "CWE-667"
+      ]
+    },
+    {
+      "card_id": "LOCK_RACE_PROTOCOL",
+      "family": "concurrency",
+      "scope": "segment",
+      "question": "共享可变状态访问是否受一致锁保护？跨路径加锁顺序是否会形成 AB-BA 死锁？检查与使用之间是否存在 TOCTOU 窗口？",
+      "applies_when": "存在全局/静态/共享字段并发读写、多把锁嵌套、access/stat 后 open/unlink",
+      "assertion": "共享可变状态须有同步保护；多锁获取顺序全路径一致；文件操作避免基于路径的检查-使用分离。",
+      "exceptions": [
+        {
+          "pattern": "受 std::lock / std::scoped_lock 同时加锁，或状态只读不可变",
+          "verify": "锁声明或不可变证据"
+        }
+      ],
+      "required_evidence": [
+        "shared_or_check_span",
+        "use_or_second_lock_span",
+        "sync_gap"
+      ],
+      "candidate_cwes": [
+        "CWE-362",
+        "CWE-367",
+        "CWE-833",
+        "CWE-667"
+      ]
+    },
+    {
+      "card_id": "RETURN_AND_ERROR_CONTRACT",
+      "family": "control_flow",
+      "scope": "segment",
+      "question": "可失败调用的返回值、错误码或局部读取长度（如 read/snprintf/realloc）是否被正确检查？是否存在无符号接收负值？",
+      "applies_when": "存在 read/recv/snprintf/realloc/malloc/system/权限检查等返回状态的函数调用",
+      "assertion": "调用方必须检查所有失败/截断/短读返回值，且接收类型能够表达错误哨兵值（如不用 size_t 接 -1）。",
+      "exceptions": [
+        {
+          "pattern": "void 明确忽略且不影响后续状态不变量",
+          "verify": "后续无依赖 span"
+        }
+      ],
+      "required_evidence": [
+        "call_span",
+        "check_span_or_absence",
+        "downstream_use_span"
+      ],
+      "candidate_cwes": [
+        "CWE-252",
+        "CWE-253",
+        "CWE-754",
+        "CWE-755"
+      ]
+    },
+    {
+      "card_id": "COMMAND_PATH_FORMAT_INPUT",
+      "family": "control_flow",
+      "scope": "segment",
+      "question": "外部输入进入 OS 命令、文件路径、文件系统探测（open/stat/lstat/access/opendir/unlink）、格式化字符串或 SQL 查询前，是否已彻底校验或参数化？",
+      "applies_when": "存在 system/popen/exec*、fopen/open/stat/lstat/access/opendir/unlink、路径拼接 helper、printf/snprintf/syslog、SQL 字符串拼接",
+      "assertion": "格式化字符串必须为编译期常量；外部输入不得拼接进 shell 命令或未经规范化边界校验的文件路径（包含仅执行 lstat/stat/access 查询文件存在性或大小的元数据探测路径，均属有效 CWE-22 路径穿越汇点）。",
+      "exceptions": [
+        {
+          "pattern": "使用 execve 参数数组且未经过 shell、或已做 canonicalize + 前缀校验",
+          "verify": "安全调用或校验 span"
+        }
+      ],
+      "required_evidence": [
+        "source_span",
+        "validation_or_absence",
+        "sink_span"
+      ],
+      "candidate_cwes": [
+        "CWE-78",
+        "CWE-22",
+        "CWE-73",
+        "CWE-134",
+        "CWE-89",
+        "CWE-770"
+      ]
+    },
+    {
+      "card_id": "TYPE_CAST_AND_UB",
+      "family": "memory",
+      "scope": "segment",
+      "question": "union 读取、类型强转或指针别名是否与实际对象类型匹配？是否存在 C/C++ 未定义行为（严格别名/移位越界/有符号溢出）？",
+      "applies_when": "存在 union、reinterpret_cast、C 风格指针强转、位移运算",
+      "assertion": "类型转换必须与活跃类型/tag 匹配，不得通过不兼容指针别名解引用或执行负数/超宽移位。",
+      "exceptions": [
+        {
+          "pattern": "使用 memcpy 做字节级表示拷贝或先校验 tag 判别器",
+          "verify": "tag 校验 span"
+        }
+      ],
+      "required_evidence": [
+        "cast_or_ub_span",
+        "actual_type_span"
+      ],
+      "candidate_cwes": [
+        "CWE-843",
+        "CWE-704",
+        "CWE-190"
+      ]
+    },
+    {
+      "card_id": "CONTROL_LOGIC_AND_LOOP",
+      "family": "control_flow",
+      "scope": "segment",
+      "question": "布尔判断、位运算掩码、switch case（是否漏 break）、循环/递归终止条件是否存在反转、恒真恒假或无界风险？服务端 accept() 循环内每次连接是否无上限地 fork()/pthread_create() 且无并发配额或回收机制？",
+      "applies_when": "存在复杂布尔表达式、& vs && / | vs || / == vs =、unsigned 循环倒数、递归调用，或 while(1)/for(;;) 循环中调用 accept()/fork()/pthread_create()",
+      "assertion": "条件语义须与业务意图一致，循环与递归在任何合法或外部输入下均可有限步终止；服务循环中派生子进程/线程必须有显式并发上限与回收（waitpid/SIGCHLD/join），防止无限制资源耗尽。",
+      "exceptions": [
+        {
+          "pattern": "有意 fallthrough 标注 [[fallthrough]]、显式递归深度上限、或存在并发上限计数 + waitpid/pthread_join 回收",
+          "verify": "深度/并发上限与回收 span"
+        }
+      ],
+      "required_evidence": [
+        "logic_or_loop_span",
+        "trigger_input"
+      ],
+      "candidate_cwes": [
+        "CWE-670",
+        "CWE-570",
+        "CWE-571",
+        "CWE-835",
+        "CWE-674",
+        "CWE-770",
+        "CWE-400"
+      ]
+    },
+    {
+      "card_id": "SENSITIVE_DATA_AND_CRYPTO",
+      "family": "control_flow",
+      "scope": "segment",
+      "question": "密码/密钥/Token 是否硬编码、以明文存储在配置文件中或直接用 strcmp 明文比对口令（无加盐哈希）、打入日志/错误响应、使用弱加密/弱哈希/非安全随机数、或释放前未清零？",
+      "applies_when": "存在密码/密钥/Token/auth 变量、配置文件凭据读取、口令比对、日志输出、加解密/随机数/TLS 校验证书",
+      "assertion": "禁止硬编码密钥、明文存储或明文比对用户密码（应加盐单向哈希 + 恒定时间比对）、禁止弱算法与不安全随机数；TLS 须校验主机与证书。",
+      "exceptions": [
+        {
+          "pattern": "MD5/SHA1 仅用于非安全校验（如缓存 key）且非签名/口令用途",
+          "verify": "用途上下文"
+        }
+      ],
+      "required_evidence": [
+        "sensitive_or_crypto_span",
+        "exposure_or_weakness_evidence"
+      ],
+      "candidate_cwes": [
+        "CWE-798",
+        "CWE-532",
+        "CWE-327",
+        "CWE-328",
+        "CWE-330",
+        "CWE-295",
+        "CWE-200",
+        "CWE-522"
+      ]
+    },
+    {
+      "card_id": "SIBLING_PATH_COMPLETENESS",
+      "family": "sweep",
+      "scope": "file",
+      "question": "在同一文件或相邻调用路径中，是否存在承担相同职责但漏掉校验/释放/修复的兄弟分支或兄弟函数？",
+      "applies_when": "在某处发现缺陷后，文件内存在同族分支、编解码对或相似函数",
+      "assertion": "同族兄弟实现必须一致满足同一安全/资源不变量。",
+      "exceptions": [
+        {
+          "pattern": "兄弟路径共享同一底层 helper 已保护",
+          "verify": "helper 调用 span"
+        }
+      ],
+      "required_evidence": [
+        "primary_span",
+        "sibling_spans"
+      ],
+      "candidate_cwes": [
+        "CWE-754",
+        "CWE-787",
+        "CWE-476",
+        "CWE-772"
+      ]
+    },
+    {
+      "card_id": "ARGUMENT_CONTRACT_AND_ORDER",
+      "family": "control_flow",
+      "scope": "segment",
+      "question": "函数调用点传入的实参顺序、语义角色（如回调 onSuccess/onError、dst/src、buf/val/size、width/height）是否与被调函数形参签名严格匹配？",
+      "applies_when": "存在多参数函数调用、函数指针回调参数、memset/memcpy/memmove/strncpy 等标准库调用",
+      "assertion": "每个调用点的实参顺序、类型与语义含义必须与被调函数形参声明一一对应，不得发生参数对调或错位。",
+      "exceptions": [],
+      "required_evidence": [
+        "call_site_span",
+        "callee_signature_span"
+      ],
+      "candidate_cwes": [
+        "CWE-628"
+      ]
+    }
+  ]
+}

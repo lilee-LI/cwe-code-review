@@ -1,0 +1,58 @@
+[
+  {
+    "case_id": "HOLD_C_01",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite/repos/HOLD_C_01",
+    "file": "src/mod_01.c"
+  },
+  {
+    "case_id": "HOLD_C_02",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite/repos/HOLD_C_02",
+    "file": "src/mod_02.c"
+  },
+  {
+    "case_id": "HOLD_C_03",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite/repos/HOLD_C_03",
+    "file": "src/mod_03.c"
+  },
+  {
+    "case_id": "HOLD_C_04",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite/repos/HOLD_C_04",
+    "file": "src/mod_04.c"
+  },
+  {
+    "case_id": "HOLD_JAVA_01",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite/repos/HOLD_JAVA_01",
+    "file": "src/main/java/com/acme/app/Handler01.java"
+  },
+  {
+    "case_id": "HOLD_JAVA_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite/repos/HOLD_JAVA_02",
+    "file": "src/main/java/com/acme/app/Handler02.java"
+  },
+  {
+    "case_id": "HOLD_JAVA_03",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite/repos/HOLD_JAVA_03",
+    "file": "src/main/java/com/acme/app/Handler03.java"
+  },
+  {
+    "case_id": "HOLD_JAVA_04",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite/repos/HOLD_JAVA_04",
+    "file": "src/main/java/com/acme/app/Handler04.java"
+  }
+]

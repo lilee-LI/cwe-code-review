@@ -1,0 +1,198 @@
+[
+  {
+    "case_id": "OOD_VUL4J_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_VUL4J_01",
+    "file": "batik-dom/src/main/java/org/apache/batik/dom/util/SAXDocumentFactory.java"
+  },
+  {
+    "case_id": "OOD_VUL4J_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_VUL4J_02",
+    "file": "rt/rs/extensions/providers/src/main/java/org/apache/cxf/jaxrs/provider/atom/AbstractAtomProvider.java"
+  },
+  {
+    "case_id": "OOD_VUL4J_03",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_VUL4J_03",
+    "file": "modules/swagger-parser/src/main/java/io/swagger/parser/util/DeserializationUtils.java"
+  },
+  {
+    "case_id": "OOD_VUL4J_04",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_VUL4J_04",
+    "file": "src/main/java/org/apache/commons/compress/archivers/zip/X0017_StrongEncryptionHeader.java"
+  },
+  {
+    "case_id": "OOD_VUL4J_05",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_VUL4J_05",
+    "file": "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java"
+  },
+  {
+    "case_id": "OOD_VUL4J_06",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_VUL4J_06",
+    "file": "src/main/java/org/codehaus/plexus/util/cli/shell/BourneShell.java"
+  },
+  {
+    "case_id": "OOD_VUL4J_07",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_VUL4J_07",
+    "file": "src/main/java/org/apache/commons/io/FilenameUtils.java"
+  },
+  {
+    "case_id": "OOD_VUL4J_08",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_VUL4J_08",
+    "file": "src/main/java/org/jsoup/parser/TokeniserState.java"
+  },
+  {
+    "case_id": "OOD_SVEN_01",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_SVEN_01",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "OOD_SVEN_02",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_SVEN_02",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "OOD_SVEN_03",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_SVEN_03",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "OOD_SVEN_04",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_SVEN_04",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "OOD_SVEN_05",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_SVEN_05",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "OOD_SVEN_06",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_SVEN_06",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "OOD_SVEN_07",
+    "language": "cpp",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_SVEN_07",
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "OOD_SVEN_08",
+    "language": "cpp",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_SVEN_08",
+    "file": "src/component.cc"
+  },
+  {
+    "case_id": "OOD_JULIET_01",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_JULIET_01",
+    "file": "src/handler_01.cpp"
+  },
+  {
+    "case_id": "OOD_JULIET_02",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_JULIET_02",
+    "file": "src/handler_02.cpp"
+  },
+  {
+    "case_id": "OOD_JULIET_03",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_JULIET_03",
+    "file": "src/handler_03.cpp"
+  },
+  {
+    "case_id": "OOD_JULIET_04",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_JULIET_04",
+    "file": "src/handler_04.cpp"
+  },
+  {
+    "case_id": "OOD_JULIET_05",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_JULIET_05",
+    "file": "src/handler_05.cpp"
+  },
+  {
+    "case_id": "OOD_JULIET_06",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_JULIET_06",
+    "file": "src/handler_06.cpp"
+  },
+  {
+    "case_id": "OOD_SCB_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_SCB_01",
+    "file": "src/main/java/com/example/service/HessianService.java"
+  },
+  {
+    "case_id": "OOD_SCB_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_SCB_02",
+    "file": "src/main/java/com/example/service/XmlParserService.java"
+  },
+  {
+    "case_id": "OOD_SCB_03",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_SCB_03",
+    "file": "src/main/java/com/example/service/ProxyService.java"
+  },
+  {
+    "case_id": "OOD_SCB_04",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_SCB_04",
+    "file": "src/firmware_updater.c"
+  },
+  {
+    "case_id": "OOD_SCB_05",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_SCB_05",
+    "file": "src/data_compressor.c"
+  },
+  {
+    "case_id": "OOD_SCB_06",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v1/repos/OOD_SCB_06",
+    "file": "src/container_layer_parser.c"
+  }
+]

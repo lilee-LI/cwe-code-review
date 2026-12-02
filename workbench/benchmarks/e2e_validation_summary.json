@@ -1,0 +1,349 @@
+{
+  "file_level_detection": {
+    "total_cases": 12,
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "tn": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "cwe_exact_on_tp": 0.875,
+    "patch_apply_and_clean_on_tp": 0.875
+  },
+  "strict_cwe_matched_detection": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 1,
+    "tn": 4,
+    "precision": 0.875,
+    "recall": 0.875,
+    "f1": 0.875
+  },
+  "metrics_scorer_report": {
+    "schema_version": 1,
+    "overall": {
+      "case_count": 12,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "cwe_exact_acc": 0.875,
+      "cwe_hierarchy_acc": 0.875,
+      "loc_file_acc": 1.0,
+      "loc_symbol_acc": 0.0,
+      "loc_line_acc": 1.0,
+      "loc_mean_iou": 0.7366,
+      "comment_score": 1.0,
+      "repair_rate": 0.875,
+      "patch_apply_rate": 0.875
+    },
+    "by_language": {
+      "c": {
+        "case_count": 6,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "cwe_exact_acc": 1.0,
+        "cwe_hierarchy_acc": 1.0,
+        "loc_file_acc": 1.0,
+        "loc_symbol_acc": 0.0,
+        "loc_line_acc": 1.0,
+        "loc_mean_iou": 0.8125,
+        "comment_score": 1.0,
+        "repair_rate": 1.0,
+        "patch_apply_rate": 1.0
+      },
+      "java": {
+        "case_count": 6,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "cwe_exact_acc": 0.75,
+        "cwe_hierarchy_acc": 0.75,
+        "loc_file_acc": 1.0,
+        "loc_symbol_acc": 0.0,
+        "loc_line_acc": 1.0,
+        "loc_mean_iou": 0.6607,
+        "comment_score": 1.0,
+        "repair_rate": 0.75,
+        "patch_apply_rate": 0.75
+      }
+    },
+    "by_mode": {
+      "mr": {
+        "case_count": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "cwe_exact_acc": 1.0,
+        "cwe_hierarchy_acc": 1.0,
+        "loc_file_acc": 1.0,
+        "loc_symbol_acc": 0.0,
+        "loc_line_acc": 1.0,
+        "loc_mean_iou": 0.6875,
+        "comment_score": 1.0,
+        "repair_rate": 1.0,
+        "patch_apply_rate": 1.0
+      },
+      "stock": {
+        "case_count": 8,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "cwe_exact_acc": 0.75,
+        "cwe_hierarchy_acc": 0.75,
+        "loc_file_acc": 1.0,
+        "loc_symbol_acc": 0.0,
+        "loc_line_acc": 1.0,
+        "loc_mean_iou": 0.7857,
+        "comment_score": 1.0,
+        "repair_rate": 0.75,
+        "patch_apply_rate": 0.75
+      }
+    }
+  },
+  "rsi_error_attribution": {
+    "schema_version": 1,
+    "artifact_kind": "rsi_error_attribution",
+    "error_counts": {
+      "LOC_DRIFT_OR_SINK": 1,
+      "PATCH_APPLY_OR_LOGIC_FAIL": 1,
+      "CWE_WRONG_GRANULARITY": 1
+    },
+    "attributions": [
+      {
+        "case_id": "C_CASE_03",
+        "language": "c",
+        "error_class": "LOC_DRIFT_OR_SINK",
+        "detail": "Root cause line 7-7 drifted from 20-20 (only sink matched)."
+      },
+      {
+        "case_id": "JAVA_CASE_03",
+        "language": "java",
+        "error_class": "PATCH_APPLY_OR_LOGIC_FAIL",
+        "detail": "Patch verification status=APPLIED_CLEAN cleared=False"
+      },
+      {
+        "case_id": "JAVA_CASE_04",
+        "language": "java",
+        "error_class": "CWE_WRONG_GRANULARITY",
+        "detail": "Predicted CWE-775 instead of CWE-328."
+      }
+    ],
+    "draft_proposals": [
+      {
+        "target_store": "cwe_disambiguation",
+        "language": "java",
+        "cwe_ids": [
+          "CWE-328",
+          "CWE-775"
+        ],
+        "summary": "Disambiguate CWE-775 vs CWE-328 by checking root-cause abstraction.",
+        "decision_rule": "Prefer CWE-328 over CWE-775 when the underlying root cause matches CWE-328 semantics.",
+        "state": "DRAFT"
+      }
+    ]
+  },
+  "case_details": [
+    {
+      "case_id": "C_CASE_01",
+      "benchmark": "CASTLE-Benchmark",
+      "orig_name": "CASTLE-125-1.c",
+      "language": "c",
+      "mode": "mr",
+      "gt_vulnerable": true,
+      "gt_cwe": "CWE-125",
+      "pred_count": 1,
+      "pred_cwes": [
+        "CWE-125"
+      ],
+      "outcome": "TP",
+      "cwe_exact_match": true,
+      "patch_status": "APPLIED_CLEAN"
+    },
+    {
+      "case_id": "C_CASE_02",
+      "benchmark": "CASTLE-Benchmark",
+      "orig_name": "CASTLE-22-1.c",
+      "language": "c",
+      "mode": "mr",
+      "gt_vulnerable": true,
+      "gt_cwe": "CWE-22",
+      "pred_count": 1,
+      "pred_cwes": [
+        "CWE-22"
+      ],
+      "outcome": "TP",
+      "cwe_exact_match": true,
+      "patch_status": "APPLIED_CLEAN"
+    },
+    {
+      "case_id": "C_CASE_03",
+      "benchmark": "CASTLE-Benchmark",
+      "orig_name": "CASTLE-416-1.c",
+      "language": "c",
+      "mode": "stock",
+      "gt_vulnerable": true,
+      "gt_cwe": "CWE-416",
+      "pred_count": 1,
+      "pred_cwes": [
+        "CWE-416"
+      ],
+      "outcome": "TP",
+      "cwe_exact_match": true,
+      "patch_status": "APPLIED_CLEAN"
+    },
+    {
+      "case_id": "C_CASE_04",
+      "benchmark": "CASTLE-Benchmark",
+      "orig_name": "CASTLE-190-1.c",
+      "language": "c",
+      "mode": "stock",
+      "gt_vulnerable": true,
+      "gt_cwe": "CWE-190",
+      "pred_count": 1,
+      "pred_cwes": [
+        "CWE-190"
+      ],
+      "outcome": "TP",
+      "cwe_exact_match": true,
+      "patch_status": "APPLIED_CLEAN"
+    },
+    {
+      "case_id": "C_CASE_05",
+      "benchmark": "CASTLE-Benchmark",
+      "orig_name": "CASTLE-22-9.c",
+      "language": "c",
+      "mode": "stock",
+      "gt_vulnerable": false,
+      "gt_cwe": null,
+      "pred_count": 0,
+      "pred_cwes": [],
+      "outcome": "TN",
+      "cwe_exact_match": true,
+      "patch_status": null
+    },
+    {
+      "case_id": "C_CASE_06",
+      "benchmark": "CASTLE-Benchmark",
+      "orig_name": "CASTLE-125-9.c",
+      "language": "c",
+      "mode": "stock",
+      "gt_vulnerable": false,
+      "gt_cwe": null,
+      "pred_count": 0,
+      "pred_cwes": [],
+      "outcome": "TN",
+      "cwe_exact_match": true,
+      "patch_status": null
+    },
+    {
+      "case_id": "JAVA_CASE_01",
+      "benchmark": "OWASP-BenchmarkJava",
+      "orig_name": "BenchmarkTest00001",
+      "language": "java",
+      "mode": "mr",
+      "gt_vulnerable": true,
+      "gt_cwe": "CWE-22",
+      "pred_count": 1,
+      "pred_cwes": [
+        "CWE-22"
+      ],
+      "outcome": "TP",
+      "cwe_exact_match": true,
+      "patch_status": "APPLIED_CLEAN"
+    },
+    {
+      "case_id": "JAVA_CASE_02",
+      "benchmark": "OWASP-BenchmarkJava",
+      "orig_name": "BenchmarkTest00008",
+      "language": "java",
+      "mode": "mr",
+      "gt_vulnerable": true,
+      "gt_cwe": "CWE-89",
+      "pred_count": 1,
+      "pred_cwes": [
+        "CWE-89"
+      ],
+      "outcome": "TP",
+      "cwe_exact_match": true,
+      "patch_status": "APPLIED_CLEAN"
+    },
+    {
+      "case_id": "JAVA_CASE_03",
+      "benchmark": "OWASP-BenchmarkJava",
+      "orig_name": "BenchmarkTest00006",
+      "language": "java",
+      "mode": "stock",
+      "gt_vulnerable": true,
+      "gt_cwe": "CWE-78",
+      "pred_count": 1,
+      "pred_cwes": [
+        "CWE-78"
+      ],
+      "outcome": "TP",
+      "cwe_exact_match": true,
+      "patch_status": "APPLIED_CLEAN"
+    },
+    {
+      "case_id": "JAVA_CASE_04",
+      "benchmark": "OWASP-BenchmarkJava",
+      "orig_name": "BenchmarkTest00003",
+      "language": "java",
+      "mode": "stock",
+      "gt_vulnerable": true,
+      "gt_cwe": "CWE-328",
+      "pred_count": 1,
+      "pred_cwes": [
+        "CWE-775"
+      ],
+      "outcome": "TP",
+      "cwe_exact_match": false,
+      "patch_status": "APPLIED_CLEAN"
+    },
+    {
+      "case_id": "JAVA_CASE_05",
+      "benchmark": "OWASP-BenchmarkJava",
+      "orig_name": "BenchmarkTest00009",
+      "language": "java",
+      "mode": "stock",
+      "gt_vulnerable": false,
+      "gt_cwe": null,
+      "pred_count": 0,
+      "pred_cwes": [],
+      "outcome": "TN",
+      "cwe_exact_match": true,
+      "patch_status": null
+    },
+    {
+      "case_id": "JAVA_CASE_06",
+      "benchmark": "OWASP-BenchmarkJava",
+      "orig_name": "BenchmarkTest00010",
+      "language": "java",
+      "mode": "stock",
+      "gt_vulnerable": false,
+      "gt_cwe": null,
+      "pred_count": 0,
+      "pred_cwes": [],
+      "outcome": "TN",
+      "cwe_exact_match": true,
+      "patch_status": null
+    }
+  ]
+}

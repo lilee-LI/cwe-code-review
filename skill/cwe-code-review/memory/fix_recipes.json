@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "ace_fix_recipes",
+  "entries": [
+    {
+      "recipe_id": "FIX-JAVA-001",
+      "language": "java",
+      "cwe_ids": ["CWE-22"],
+      "tags": ["path-traversal", "zip-slip", "nio"],
+      "summary": "使用 java.nio.file.Path 规范化并严格校验前缀边界",
+      "required_imports": ["java.nio.file.Path", "java.nio.file.Paths"],
+      "fix_template": "Path basePath = baseDir.toPath().toAbsolutePath().normalize();\nPath targetPath = basePath.resolve(userInput).normalize();\nif (!targetPath.startsWith(basePath)) {\n    throw new IllegalArgumentException(\"Invalid path outside base directory\");\n}",
+      "pitfalls": ["不要用 String.startsWith(baseDirStr)，若 baseDirStr 末尾无分隔符会被兄弟目录绕过", "避免直接新增 throws IOException 破坏接口签名，可抛 IllegalArgumentException 或 SecurityException"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-JAVA-002",
+      "language": "java",
+      "cwe_ids": ["CWE-89"],
+      "tags": ["sqli", "jdbc", "mybatis"],
+      "summary": "将拼接 SQL 改为 PreparedStatement 参数绑定或 MyBatis #{} / 列名白名单",
+      "required_imports": ["java.sql.PreparedStatement"],
+      "fix_template": "String sql = \"SELECT id, name FROM users WHERE username = ?\";\ntry (PreparedStatement ps = conn.prepareStatement(sql)) {\n    ps.setString(1, username);\n    ...\n}",
+      "pitfalls": ["若动态排序列名无法使用 ? 绑定，必须通过 Map<String, String> 白名单映射到固定安全列名"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-JAVA-003",
+      "language": "java",
+      "cwe_ids": ["CWE-611"],
+      "tags": ["xxe", "xml", "documentbuilderfactory"],
+      "summary": "在 DocumentBuilderFactory/SAXParserFactory/XMLInputFactory 上禁用 DOCTYPE 与外部实体",
+      "required_imports": ["javax.xml.XMLConstants"],
+      "fix_template": "DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();\ndbf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\ndbf.setFeature(\"http://xml.org/sax/features/external-general-entities\", false);\ndbf.setFeature(\"http://xml.org/sax/features/external-parameter-entities\", false);\ndbf.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, \"\");\ndbf.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, \"\");\ndbf.setXIncludeAware(false);\ndbf.setExpandEntityReferences(false);",
+      "pitfalls": ["注意 setFeature 会抛 ParserConfigurationException，确认当前方法是否已声明或妥善包装异常"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-JAVA-004",
+      "language": "java",
+      "cwe_ids": ["CWE-502"],
+      "tags": ["deserialization", "snakeyaml", "objectinputstream"],
+      "summary": "SnakeYAML 改用 SafeConstructor，ObjectInputStream 配置白名单 ObjectInputFilter",
+      "required_imports": ["org.yaml.snakeyaml.constructor.SafeConstructor", "org.yaml.snakeyaml.LoaderOptions"],
+      "fix_template": "// SnakeYAML: new Yaml(new SafeConstructor(new LoaderOptions()))\n// ObjectInputStream: ois.setObjectInputFilter(info -> info.serialClass() != null && ALLOWED.contains(info.serialClass().getName()) ? ObjectInputFilter.Status.ALLOWED : ObjectInputFilter.Status.REJECTED);",
+      "pitfalls": ["旧版 SnakeYAML <2.0 支持 new SafeConstructor() 无参构造，新版需要 LoaderOptions，先检查 pom.xml 依赖版本再选签名"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-JAVA-005",
+      "language": "java",
+      "cwe_ids": ["CWE-78"],
+      "tags": ["command-injection", "processbuilder"],
+      "summary": "移除 shell -c 包装并改用独立参数数组与严格字符白名单",
+      "required_imports": ["java.util.regex.Pattern"],
+      "fix_template": "if (!SAFE_ARG_PATTERN.matcher(arg).matches()) {\n    throw new IllegalArgumentException(\"Illegal command argument\");\n}\nProcessBuilder pb = new ProcessBuilder(\"/usr/bin/tool\", \"--arg\", arg);",
+      "pitfalls": ["确保不要调用 sh -c 或 cmd.exe /c，否则参数数组仍会被 shell 二次解析"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-JAVA-006",
+      "language": "java",
+      "cwe_ids": ["CWE-772", "CWE-775"],
+      "tags": ["resource-leak", "try-with-resources", "lock"],
+      "summary": "使用 try-with-resources 管理 AutoCloseable，使用 try-finally 释放 Lock",
+      "required_imports": [],
+      "fix_template": "try (InputStream is = Files.newInputStream(path)) {\n    ...\n}\n// Lock:\nlock.lock();\ntry {\n    ...\n} finally {\n    lock.unlock();\n}",
+      "pitfalls": ["try-with-resources 的变量不能在 try 块外部先赋值再复用；lock.lock() 放在 try 块外紧贴 try 之前"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-JAVA-007",
+      "language": "java",
+      "cwe_ids": ["CWE-918"],
+      "tags": ["ssrf", "url", "inetaddress"],
+      "summary": "限制 http/https 协议并校验解析后 IP 非内网/环回/链路本地",
+      "required_imports": ["java.net.InetAddress", "java.net.URI"],
+      "fix_template": "URI uri = URI.create(rawUrl);\nString scheme = uri.getScheme();\nif (!\"http\".equalsIgnoreCase(scheme) && !\"https\".equalsIgnoreCase(scheme)) {\n    throw new IllegalArgumentException(\"Unsupported scheme\");\n}\nInetAddress[] addrs = InetAddress.getAllByName(uri.getHost());\nfor (InetAddress addr : addrs) {\n    if (addr.isAnyLocalAddress() || addr.isLoopbackAddress() || addr.isLinkLocalAddress() || addr.isSiteLocalAddress()) {\n        throw new SecurityException(\"Blocked private/local address\");\n    }\n}",
+      "pitfalls": ["注意检查 HttpURLConnection.setInstanceFollowRedirects(false) 防止 302 重定向绕过"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-JAVA-008",
+      "language": "java",
+      "cwe_ids": ["CWE-327", "CWE-328", "CWE-330"],
+      "tags": ["crypto", "gcm", "sha256", "securerandom"],
+      "summary": "替换 AES/ECB 为 AES/GCM/NoPadding，MD5 为 SHA-256，Random 为 SecureRandom",
+      "required_imports": ["java.security.SecureRandom", "javax.crypto.spec.GCMParameterSpec"],
+      "fix_template": "Cipher cipher = Cipher.getInstance(\"AES/GCM/NoPadding\");\nbyte[] iv = new byte[12];\nnew SecureRandom().nextBytes(iv);\ncipher.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(128, iv));",
+      "pitfalls": ["GCM 必须每次加密使用随机唯一 12 字节 IV 并随密文保存，不可硬编码全零 IV"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-CPP-001",
+      "language": "cpp",
+      "cwe_ids": ["CWE-195", "CWE-787", "CWE-125"],
+      "tags": ["signed-unsigned", "bounds-check", "memcpy"],
+      "summary": "在有符号长度转 size_t 之前增加负值及容量双重校验",
+      "required_includes": ["<stddef.h>"],
+      "fix_template": "if (len < 0 || (size_t)len > dst_cap) {\n    return -1;\n}\nmemcpy(dst, src, (size_t)len);",
+      "pitfalls": ["注意当 dst 为指针而非数组时不能写 sizeof(dst)，必须用真实的 dst_cap"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-CPP-002",
+      "language": "cpp",
+      "cwe_ids": ["CWE-190", "CWE-787"],
+      "tags": ["integer-overflow", "malloc", "calloc"],
+      "summary": "乘法前使用除法上界或 __builtin_mul_overflow 防止分配大小回绕",
+      "required_includes": ["<stdint.h>", "<stdlib.h>"],
+      "fix_template": "if (count == 0 || count > SIZE_MAX / sizeof(*items)) {\n    return NULL;\n}\nitems = malloc(count * sizeof(*items));\nif (items == NULL) {\n    return NULL;\n}",
+      "pitfalls": ["不要用 `if (a * b < a)` 检测无符号或有符号溢出（有符号溢出属 UB，编译器可能优化掉检查）"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-CPP-003",
+      "language": "cpp",
+      "cwe_ids": ["CWE-120", "CWE-170", "CWE-193"],
+      "tags": ["strcpy", "snprintf", "nul-termination"],
+      "summary": "使用 snprintf 替代 strcpy/sprintf，并检查截断返回值",
+      "required_includes": ["<stdio.h>"],
+      "fix_template": "int written = snprintf(dst, dst_size, \"%s\", src);\nif (written < 0 || (size_t)written >= dst_size) {\n    return -1;\n}",
+      "pitfalls": ["若 dst 为函数参数指针，必须传入显式 dst_size 参数而非 sizeof(dst)"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-CPP-004",
+      "language": "cpp",
+      "cwe_ids": ["CWE-416", "CWE-415"],
+      "tags": ["uaf", "double-free", "null-after-free"],
+      "summary": "调整释放顺序使消费在释放之前完成，并在释放后立即置 NULL/nullptr",
+      "required_includes": [],
+      "fix_template": "// 先完成消费或记录返回值，再统一释放并置空：\nint status = obj->status;\nfree(obj->buf);\nobj->buf = NULL;\nfree(obj);\nobj = NULL;\nreturn status;",
+      "pitfalls": ["若存在多个别名指针或结构体内嵌指针，需一并置空或改为 RAII std::unique_ptr"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-CPP-005",
+      "language": "cpp",
+      "cwe_ids": ["CWE-401", "CWE-772", "CWE-775"],
+      "tags": ["leak", "goto-cleanup", "raii", "realloc"],
+      "summary": "使用临时指针接 realloc，并使用统一 cleanup 或 RAII 保证早退全释放",
+      "required_includes": ["<stdlib.h>"],
+      "fix_template": "void *tmp = realloc(buf, new_size);\nif (tmp == NULL) {\n    free(buf);\n    return -1;\n}\nbuf = tmp;",
+      "pitfalls": ["早退标签 cleanup: 释放前需确认变量在函数开头已初始化为 NULL/-1"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-CPP-006",
+      "language": "cpp",
+      "cwe_ids": ["CWE-476"],
+      "tags": ["null-deref", "malloc", "nullptr"],
+      "summary": "对可空指针或分配返回增加显式判空及错误清理返回",
+      "required_includes": [],
+      "fix_template": "if (ptr == NULL) {\n    return -1;\n}",
+      "pitfalls": ["如果此前已持有锁或打开了文件描述符，判空失败返回前必须先释放锁和资源"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-CPP-007",
+      "language": "cpp",
+      "cwe_ids": ["CWE-457", "CWE-908"],
+      "tags": ["uninitialized", "memset", "struct"],
+      "summary": "声明处零初始化或使用 memset 清零包含填充字节的结构体",
+      "required_includes": ["<string.h>"],
+      "fix_template": "struct PacketHdr hdr;\nmemset(&hdr, 0, sizeof(hdr));",
+      "pitfalls": ["对 C++ 非 POD 类对象禁止使用 memset，应使用默认成员初始化或构造函数"],
+      "status": "promoted"
+    },
+    {
+      "recipe_id": "FIX-CPP-008",
+      "language": "cpp",
+      "cwe_ids": ["CWE-134"],
+      "tags": ["format-string", "printf", "snprintf"],
+      "summary": "将非常量格式串改为显式 \"%s\" 格式占位符",
+      "required_includes": ["<stdio.h>"],
+      "fix_template": "snprintf(out, out_size, \"%s\", user_msg);",
+      "pitfalls": ["检查所有同类日志封装函数（如 log_err(msg) 内部直接传给 vsnprintf）"],
+      "status": "promoted"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "ace_fp_suppression",
+  "language": "java",
+  "entries": [
+    {
+      "pattern_id": "MEM-JAVA-FP-001",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "tags": [
+        "preparedstatement",
+        "mybatis",
+        "sqli",
+        "parameterized"
+      ],
+      "summary": "PreparedStatement ? 占位符与 MyBatis #{} 预编译绑定不是 SQL 注入",
+      "safe_idiom": "SQL 字符串中使用 ? 参数占位并通过 setString/setInt 绑定，或 MyBatis 使用 #{param}，或动态 ORDER BY 字段已通过固定枚举/ImmutableMap 白名单转换（非用户输入直拼）。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-FP-002",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "tags": [
+        "path-traversal",
+        "normalize",
+        "canonical",
+        "startswith"
+      ],
+      "summary": "Path.normalize().startsWith(baseNormalized) 或带分隔符的 CanonicalPath 校验安全",
+      "safe_idiom": "已执行 Path target = base.resolve(name).normalize(); 并校验 target.startsWith(base.normalize())（java.nio.file.Path.startsWith 按路径组件比较，不受字符串前缀漏洞影响）；或 getCanonicalPath().startsWith(base.getCanonicalPath() + File.separator)。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-FP-003",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-611"
+      ],
+      "tags": [
+        "xxe",
+        "xml",
+        "disallow-doctype-decl"
+      ],
+      "summary": "已正确设置 disallow-doctype-decl=true 或完整禁用外部实体特性",
+      "safe_idiom": "Factory 已调用 setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true)，或同时设置 ACCESS_EXTERNAL_DTD=\"\" 与 ACCESS_EXTERNAL_SCHEMA=\"\" / SUPPORT_DTD=false。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-FP-004",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-772",
+        "CWE-775"
+      ],
+      "tags": [
+        "try-with-resources",
+        "closeable",
+        "spring-jdbc"
+      ],
+      "summary": "try-with-resources 语句及 Spring JdbcTemplate 托管连接不构成泄漏",
+      "safe_idiom": "资源在 try (Resource r = ...) 中声明并由编译器自动生成 finally close()；或者通过 Spring JdbcTemplate/HibernateTemplate 托管的内部连接，或明确通过方法返回值将打开的流所有权移交调用方。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-FP-005",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-78"
+      ],
+      "tags": [
+        "command-injection",
+        "processbuilder",
+        "constant"
+      ],
+      "summary": "ProcessBuilder 直接传定长常量命令数组且不经过 shell 解释器",
+      "safe_idiom": "new ProcessBuilder(\"/usr/bin/tool\", \"--flag\", validatedEnumOrId) 直接执行二进制且未调用 sh -c / cmd /c，且参数不触发参数注入（或已有严格正则 ^[a-zA-Z0-9_-]+$ 校验）。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-FP-006",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-502"
+      ],
+      "tags": [
+        "deserialization",
+        "safeconstructor",
+        "objectinputfilter",
+        "jackson"
+      ],
+      "summary": "SnakeYAML SafeConstructor、配置白名单 ObjectInputFilter 及无 DefaultTyping 的 Jackson",
+      "safe_idiom": "new Yaml(new SafeConstructor(...))、ObjectInputStream 设置了白名单 ObjectInputFilter/resolveClass 仅允许安全 DTO、或标准 Jackson ObjectMapper 未启用 enableDefaultTyping/activateDefaultTyping 且未反序列化 java.lang.Object。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-FP-007",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-476"
+      ],
+      "tags": [
+        "null",
+        "requirenonnull",
+        "validated",
+        "optional"
+      ],
+      "summary": "Objects.requireNonNull、Spring @NonNull/@NotNull 验证或分支已前置判空",
+      "safe_idiom": "上游参数已通过 Spring @Validated + @NotNull 校验、或入口调用 Assert.notNull / Objects.requireNonNull、或同路径前序 if (x == null) return/throw 支配当前解引用。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-FP-008",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-79"
+      ],
+      "tags": [
+        "xss",
+        "restcontroller",
+        "application-json",
+        "html-escape"
+      ],
+      "summary": "@RestController 返回 application/json 数据或经 HtmlUtils.htmlEscape 转义",
+      "safe_idiom": "Spring @RestController 默认通过 Jackson 序列化为 application/json（而非 text/html 页面直出），或输出前已调用 HtmlUtils.htmlEscape / Encode.forHtml。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-FP-009",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-328",
+        "CWE-330"
+      ],
+      "tags": [
+        "md5",
+        "etag",
+        "random",
+        "non-security"
+      ],
+      "summary": "MD5/SHA1/Random 仅用于非安全场景（去重缓存键、进度采样、测试数据）",
+      "safe_idiom": "MD5 仅用于本地文件去重或非防篡改 ETag，Random 仅用于非安全随机抽样/退避抖动而非密钥/Token/会话 ID 生成。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-FP-010",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-362"
+      ],
+      "tags": [
+        "concurrency",
+        "concurrenthashmap",
+        "immutable",
+        "threadlocal"
+      ],
+      "summary": "使用 ConcurrentHashMap、Collections.unmodifiable* 不可变发布或 ThreadLocal",
+      "safe_idiom": "静态查找表在类初始化阶段构建完成后即用 List.of / Map.of / unmodifiableMap 包装只读访问，或使用 ThreadLocal 隔离线程状态。",
+      "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-FP-011",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-772",
+        "CWE-775"
+      ],
+      "tags": [
+        "filewriter",
+        "close",
+        "nitpick",
+        "try-with-resources"
+      ],
+      "summary": "同一方法体内单次同步打开并显式 close() 的有界文件写入不应误报为高危泄漏",
+      "safe_idiom": "单次同步打开 FileWriter 并紧跟固定写入与显式 close()，无循环分配、无多分支早退跳过、无不可信路径控制时，属于风格现代化建议（可提示使用 try-with-resources），不应升格为高置信度 CWE 缺陷。",
+      "status": "promoted"
+    }
+  ]
+}

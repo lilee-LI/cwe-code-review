@@ -1,0 +1,9 @@
+[
+  {
+    "case_id": "R5_EXTRA_CWEBENCH_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r5/repos/R5_EXTRA_CWEBENCH_01",
+    "file": "one-java-agent-plugin/src/main/java/com/alibaba/oneagent/utils/IOUtils.java"
+  }
+]

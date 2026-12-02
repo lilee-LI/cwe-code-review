@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "invariant_cards",
+  "language": "java",
+  "note": "Java security and correctness invariant cards covering injection, deserialization, XXE, SSRF, path traversal, authz, concurrency, resource lifecycle, null/bounds, and info exposure.",
+  "cards": [
+    {
+      "card_id": "SQL_INJECTION",
+      "family": "injection",
+      "scope": "segment",
+      "question": "所有 SQL/JPQL/HQL/MyBatis 查询中的外部参数，是否都通过参数绑定（? 或 #{}）传递，而无字符串拼接或 ${} 插值？",
+      "applies_when": "存在 JDBC Statement/Connection、JdbcTemplate、EntityManager、MyBatis XML/注解、字符串拼接 SQL",
+      "assertion": "不可信输入绝不能直接拼接到 SQL 语句或 MyBatis ${} 占位符；动态列名/排序字段必须经过严格白名单映射。",
+      "exceptions": [
+        {
+          "pattern": "使用 PreparedStatement.setXxx 参数占位符 ? 或 MyBatis #{}，或列名经枚举/固定白名单映射",
+          "verify": "参数绑定或白名单 span"
+        }
+      ],
+      "required_evidence": [
+        "source_span",
+        "sql_construction_span",
+        "exec_sink_span"
+      ],
+      "candidate_cwes": [
+        "CWE-89",
+        "CWE-943"
+      ]
+    },
+    {
+      "card_id": "CMD_LDAP_EL_INJECTION",
+      "family": "injection",
+      "scope": "segment",
+      "question": "外部输入是否未经严格校验/转义就传入 OS 命令、LDAP 过滤器、SpEL/OGNL/JEXL 表达式或脚本引擎？",
+      "applies_when": "存在 Runtime.exec、ProcessBuilder、DirContext.search、SpelExpressionParser、Ognl、ScriptEngine",
+      "assertion": "禁止把未净化输入拼入 shell -c 或脚本/表达式求值器；LDAP 过滤参数需严格 RFC 转义。",
+      "exceptions": [
+        {
+          "pattern": "SpEL 使用 SimpleEvaluationContext 且表达式本身为硬编码常量",
+          "verify": "context 与表达式来源 span"
+        }
+      ],
+      "required_evidence": [
+        "source_span",
+        "sink_span",
+        "sanitizer_absence"
+      ],
+      "candidate_cwes": [
+        "CWE-78",
+        "CWE-90",
+        "CWE-917",
+        "CWE-94"
+      ]
+    },
+    {
+      "card_id": "PATH_TRAVERSAL_ZIP_SLIP",
+      "family": "filesystem",
+      "scope": "segment",
+      "question": "由外部文件名/ZipEntry 构造文件路径时，是否先规范化并校验最终路径严格位于基准目录之内？",
+      "applies_when": "存在 new File(base, name)、Paths.get / Path.of、ZipInputStream/ZipFile、MultipartFile.getOriginalFilename",
+      "assertion": "目标路径必须在 normalize().toAbsolutePath()（或 toRealPath()）后校验 startsWith(baseNormalized)（注意末尾分隔符前缀绕过问题）。",
+      "exceptions": [
+        {
+          "pattern": "已执行 target.normalize().startsWith(base.normalize()) 且 base 以分隔符或 Path.startsWith(Path) 校验",
+          "verify": "路径校验 span"
+        }
+      ],
+      "required_evidence": [
+        "filename_source_span",
+        "path_join_span",
+        "prefix_guard_or_absence"
+      ],
+      "candidate_cwes": [
+        "CWE-22",
+        "CWE-73",
+        "CWE-434"
+      ]
+    },
+    {
+      "card_id": "DESERIALIZATION_UNSAFE",
+      "family": "deserialization",
+      "scope": "segment",
+      "question": "是否对不可信字节流/JSON/YAML 使用了无类型白名单限制的多态反序列化？",
+      "applies_when": "存在 ObjectInputStream.readObject、XMLDecoder、SnakeYAML new Yaml().load、Jackson enableDefaultTyping/activateDefaultTyping、Fastjson parseObject/AutoType",
+      "assertion": "严禁对不可信输入直接反序列化任意类；ObjectInputStream 须 override resolveClass 或设置 ObjectInputFilter 白名单，YAML 用 SafeConstructor，禁用不安全的全局 AutoType。",
+      "exceptions": [
+        {
+          "pattern": "SnakeYAML 使用 SafeConstructor，或 ObjectInputFilter 严格白名单，或 Jackson 使用封闭 PolymorphicTypeValidator",
+          "verify": "白名单/SafeConstructor span"
+        }
+      ],
+      "required_evidence": [
+        "input_source_span",
+        "deserialize_call_span",
+        "type_filter_or_absence"
+      ],
+      "candidate_cwes": [
+        "CWE-502"
+      ]
+    },
+    {
+      "card_id": "XXE_XML_PARSER",
+      "family": "xml",
+      "scope": "segment",
+      "question": "XML 解析器/转换器在解析外部 XML 前，是否已禁用了 DOCTYPE 与外部通用/参数实体？",
+      "applies_when": "存在 DocumentBuilderFactory、SAXParserFactory、XMLInputFactory、TransformerFactory、SchemaFactory、SAXReader、Unmarshaller",
+      "assertion": "解析不可信 XML 必须设置 disallow-doctype-decl=true 或同时禁用 external-general-entities、external-parameter-entities 及 ACCESS_EXTERNAL_DTD/SCHEMA。",
+      "exceptions": [
+        {
+          "pattern": "已显式设置 disallow-doctype-decl=true 或 SUPPORT_DTD=false + IS_SUPPORTING_EXTERNAL_ENTITIES=false",
+          "verify": "setFeature/setProperty span"
+        }
+      ],
+      "required_evidence": [
+        "factory_init_span",
+        "feature_config_or_absence",
+        "parse_call_span"
+      ],
+      "candidate_cwes": [
+        "CWE-611"
+      ]
+    },
+    {
+      "card_id": "SSRF_AND_REDIRECT",
+      "family": "network",
+      "scope": "segment",
+      "question": "服务端发起 HTTP 请求或返回 HTTP 重定向时，目标 URL/Host/端口是否校验了协议与内网/环回/元数据 IP？",
+      "applies_when": "存在 URL.openConnection/openStream、HttpClient、RestTemplate、WebClient、OkHttp、sendRedirect",
+      "assertion": "不可信 URL 必须限制协议为 http/https、解析 DNS 后校验非内网/环回/链路本地地址（并警惕重定向绕过和 DNS Rebinding）。",
+      "exceptions": [
+        {
+          "pattern": "Host 由固定白名单域名校验且禁用自动重定向或二次校验跳点",
+          "verify": "白名单校验 span"
+        }
+      ],
+      "required_evidence": [
+        "url_source_span",
+        "host_check_or_absence",
+        "request_or_redirect_span"
+      ],
+      "candidate_cwes": [
+        "CWE-918",
+        "CWE-601"
+      ]
+    },
+    {
+      "card_id": "XSS_AND_CRLF",
+      "family": "web",
+      "scope": "segment",
+      "question": "用户输入直接输出到 HTML 响应或 HTTP 响应头时，是否进行了上下文相关的编码或 CRLF 过滤？",
+      "applies_when": "存在 HttpServletResponse getWriter().write / PrintWriter、setHeader / addHeader、非转义模板渲染",
+      "assertion": "HTML 输出必须经过 HTML 实体编码且 Content-Type 明确；HTTP 头值不得包含 CR/LF 字符。",
+      "exceptions": [
+        {
+          "pattern": "使用 HtmlUtils.htmlEscape / OWASP Encoder 或返回纯 JSON application/json 且经序列化器输出",
+          "verify": "编码或 Content-Type span"
+        }
+      ],
+      "required_evidence": [
+        "source_span",
+        "encoding_or_absence",
+        "response_sink_span"
+      ],
+      "candidate_cwes": [
+        "CWE-79",
+        "CWE-113"
+      ]
+    },
+    {
+      "card_id": "AUTH_AUTHZ_BYPASS",
+      "family": "auth",
+      "scope": "segment",
+      "question": "敏感接口或管理操作是否具有正确的身份认证、角色权限校验及对象归属权（防 IDOR）校验？",
+      "applies_when": "存在 Controller/Servlet 接口、SecurityFilterChain/permitAll、JWT 解析、按客户端传入 ID 读写删除资源",
+      "assertion": "所有非公开端点须受认证保护；业务操作须校验调用主体与目标资源所有权（不可仅信前端传来的 userId/role），JWT 须验证签名而非 parseClaimsJwt。",
+      "exceptions": [
+        {
+          "pattern": "类/方法有 @PreAuthorize / @Secured 且 DAO 查询绑定了当前认证主体 ID",
+          "verify": "注解与查询绑定 span"
+        }
+      ],
+      "required_evidence": [
+        "endpoint_span",
+        "auth_or_ownership_gap",
+        "resource_op_span"
+      ],
+      "candidate_cwes": [
+        "CWE-306",
+        "CWE-862",
+        "CWE-863",
+        "CWE-639",
+        "CWE-287",
+        "CWE-915"
+      ]
+    },
+    {
+      "card_id": "CRYPTO_TLS_SECRETS",
+      "family": "crypto",
+      "scope": "segment",
+      "question": "加解密、签名、TLS 校验、随机数与凭据管理是否存在硬编码密钥、弱算法、空 TrustManager 或普通 Random？",
+      "applies_when": "存在 Cipher、MessageDigest、X509TrustManager、HostnameVerifier、Random/SecureRandom、密码/密钥常量",
+      "assertion": "禁止硬编码密钥、AES/ECB、DES/RC4、MD5/SHA-1 用于安全场景、空 checkServerTrusted、NoopHostnameVerifier 与 java.util.Random 生成安全令牌。",
+      "exceptions": [
+        {
+          "pattern": "MD5 仅用于非安全场景文件去重或非安全 ETag",
+          "verify": "调用用途 span"
+        }
+      ],
+      "required_evidence": [
+        "crypto_or_secret_span",
+        "weakness_evidence"
+      ],
+      "candidate_cwes": [
+        "CWE-798",
+        "CWE-295",
+        "CWE-327",
+        "CWE-328",
+        "CWE-330"
+      ]
+    },
+    {
+      "card_id": "NULL_AND_BOUNDS_CONTRACT",
+      "family": "correctness",
+      "scope": "segment",
+      "question": "可空返回值（Map.get/Optional/findFirst/外部入参）解引用前是否判空？数组/List/String 切片索引是否校验范围？算术是否可能溢出或除零？",
+      "applies_when": "存在可空返回消费、数组/List/substring/charAt 访问、int/long 长度计算与除法",
+      "assertion": "每次解引用可空结果前须有判空或 Objects.requireNonNull 支配；下标与切片范围须校验 0 <= idx < size；长度累加/乘法注意 int 溢出。",
+      "exceptions": [
+        {
+          "pattern": "上游 @NonNull / Optional.orElse / 显式判空支配当前路径",
+          "verify": "判空 span"
+        }
+      ],
+      "required_evidence": [
+        "deref_or_index_span",
+        "guard_absence",
+        "trigger_case"
+      ],
+      "candidate_cwes": [
+        "CWE-476",
+        "CWE-125",
+        "CWE-787",
+        "CWE-190",
+        "CWE-369"
+      ]
+    },
+    {
+      "card_id": "RESOURCE_STREAM_LEAK",
+      "family": "resource",
+      "scope": "segment",
+      "question": "IO 流、Zip/Jar、数据库连接、Statement/ResultSet、Socket 或 Lock 在正常和异常退出路径上都保证关闭/解锁了吗？",
+      "applies_when": "存在 Closeable/AutoCloseable 资源打开或 Lock.lock()",
+      "assertion": "资源创建必须置于 try-with-resources 或 try-finally 中保证关闭；ReentrantLock 须在 lock() 后紧跟 try { ... } finally { lock.unlock(); }。",
+      "exceptions": [
+        {
+          "pattern": "使用 try (Resource r = ...) 语法且无未包装嵌套流泄漏",
+          "verify": "try-with-resources span"
+        }
+      ],
+      "required_evidence": [
+        "open_span",
+        "exception_path",
+        "close_absence"
+      ],
+      "candidate_cwes": [
+        "CWE-772",
+        "CWE-775",
+        "CWE-667"
+      ]
+    },
+    {
+      "card_id": "CONCURRENCY_RACE_DEADLOCK",
+      "family": "concurrency",
+      "scope": "segment",
+      "question": "多线程共享的 HashMap/ArrayList/单例状态是否存在竞态？double-checked locking 是否缺少 volatile？多锁顺序是否成环？",
+      "applies_when": "存在 static/实例可变集合、单例延迟初始化、synchronized 嵌套、check-then-act（map.containsKey 后 map.put）",
+      "assertion": "共享集合应使用 ConcurrentHashMap 或正确加锁；DCL 字段须 volatile；复合检查-更新须原子化；嵌套锁全局顺序一致。",
+      "exceptions": [
+        {
+          "pattern": "字段被不可变集合包装或类仅单线程/ThreadLocal 使用",
+          "verify": "线程封闭证据"
+        }
+      ],
+      "required_evidence": [
+        "shared_state_span",
+        "unsync_or_order_span"
+      ],
+      "candidate_cwes": [
+        "CWE-362",
+        "CWE-367",
+        "CWE-833",
+        "CWE-667"
+      ]
+    },
+    {
+      "card_id": "UNBOUNDED_ALLOC_REDOS",
+      "family": "availability",
+      "scope": "segment",
+      "question": "是否存在受外部控制的超大内存分配（new byte[len]/Zip 炸弹/无上限递归）或具有回溯爆炸风险的正则表达式（ReDoS）？",
+      "applies_when": "存在外部长度直接 new byte[len]/ArrayList(len)、ZipInputStream 解压无总大小限制、递归解析外部树、嵌套量词正则",
+      "assertion": "外部输入驱动的分配/循环/解压字节数/递归深度必须设显式上限；正则避免嵌套量词回溯。",
+      "exceptions": [
+        {
+          "pattern": "分配或循环前有明确 MAX_SIZE 常量上限校验",
+          "verify": "上限校验 span"
+        }
+      ],
+      "required_evidence": [
+        "untrusted_bound_span",
+        "alloc_or_regex_span"
+      ],
+      "candidate_cwes": [
+        "CWE-770",
+        "CWE-400",
+        "CWE-674",
+        "CWE-1333"
+      ]
+    },
+    {
+      "card_id": "EXCEPTION_AND_INFO_EXPOSURE",
+      "family": "error_handling",
+      "scope": "segment",
+      "question": "是否存在空 catch 块吞掉异常、忽略 File.delete/InputStream.read 返回值、向前端暴露堆栈或向日志输出敏感凭据？",
+      "applies_when": "存在 try-catch、InputStream.read/skip、File.delete/mkdirs、日志打印、错误响应",
+      "assertion": "异常不得静默吞没；部分读返回值必须用于切片或循环读满；禁止把密码/密钥/Token 写入日志，禁止对外返回完整堆栈。",
+      "exceptions": [
+        {
+          "pattern": "已脱敏掩码或明确注释为什么忽略非关键清理异常",
+          "verify": "脱敏或注释上下文"
+        }
+      ],
+      "required_evidence": [
+        "catch_or_log_or_call_span",
+        "impact_evidence"
+      ],
+      "candidate_cwes": [
+        "CWE-391",
+        "CWE-252",
+        "CWE-209",
+        "CWE-532",
+        "CWE-755"
+      ]
+    },
+    {
+      "card_id": "SIBLING_PATH_COMPLETENESS",
+      "family": "sweep",
+      "scope": "file",
+      "question": "同一 Controller/Service/Util 类中的其他端点或兄弟方法是否也存在相同的漏校验、漏鉴权或资源泄漏模式？",
+      "applies_when": "在类或包内发现任一安全或资源缺陷时",
+      "assertion": "所有承担相似职责的兄弟方法必须满足同一不变量。",
+      "exceptions": [
+        {
+          "pattern": "统一通过 Filter/AOP/公共基类校验",
+          "verify": "Filter/AOP 配置 span"
+        }
+      ],
+      "required_evidence": [
+        "primary_span",
+        "sibling_spans"
+      ],
+      "candidate_cwes": [
+        "CWE-862",
+        "CWE-89",
+        "CWE-22",
+        "CWE-772"
+      ]
+    },
+    {
+      "card_id": "ARGUMENT_CONTRACT_AND_ORDER",
+      "family": "correctness",
+      "scope": "segment",
+      "question": "方法调用点传入的同类型实参（如 successHandler/errorHandler、src/dst、min/max、offset/length）顺序是否与目标方法签名一致？",
+      "applies_when": "存在同类型相邻参数的函数或回调接口调用",
+      "assertion": "调用点的实参语义角色必须与被调方法形参顺序严格一致。",
+      "exceptions": [],
+      "required_evidence": [
+        "call_site_span",
+        "callee_signature_span"
+      ],
+      "candidate_cwes": [
+        "CWE-628"
+      ]
+    }
+  ]
+}

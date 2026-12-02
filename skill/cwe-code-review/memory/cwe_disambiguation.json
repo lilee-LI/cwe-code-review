@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "ace_cwe_disambiguation",
+  "entries": [
+    {
+      "rule_id": "CWE-DIS-001",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-787",
+        "CWE-119",
+        "CWE-125"
+      ],
+      "summary": "缓冲区越界优先选 Base 级 CWE-787（写）或 CWE-125（读），不选笼统 CWE-119",
+      "decision_rule": "确认越界访问写操作用 CWE-787（若明确强调栈/堆位置且评分偏 Variant，可在链中保留 CWE-121/CWE-122）；确认越界读操作用 CWE-125。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-002",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-787",
+        "CWE-120",
+        "CWE-121",
+        "CWE-122"
+      ],
+      "summary": "向固定栈/堆缓冲无界写入（strcpy/strcat/sprintf/gets/scanf/memcpy/下标越界）统一主选 Base 级 CWE-787",
+      "decision_rule": "所有可写入目标固定或堆缓冲区边界之外的缺陷均以 MITRE Top-25 Base 级 CWE-787 为 primary_cwe，并将 CWE-120/CWE-121/CWE-122 记录在 related_cwe_chain 中。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-003",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-190",
+        "CWE-191",
+        "CWE-787"
+      ],
+      "summary": "算术溢出/下溢引起后续分配过小或超大拷贝：主选根因 CWE-190/CWE-191 并附带因果链",
+      "decision_rule": "若根因是 count * sz 上溢选 CWE-190；若是 len - hdr 下溢选 CWE-191；并在 related_cwe_chain 中记录 -> CWE-787。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-004",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-195",
+        "CWE-681",
+        "CWE-787"
+      ],
+      "summary": "有符号负数转无符号 size_t 引起的越界或超大分配优先选 CWE-195",
+      "decision_rule": "明确由 signed int 负值隐式/显式转换为 size_t/uint32_t 触发的，主选 CWE-195（父级 CWE-681），链中附带下游 CWE-787。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-005",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-416",
+        "CWE-415",
+        "CWE-825"
+      ],
+      "summary": "区分释放后解引用(416)、重复释放(415)与返回栈地址失效(825)",
+      "decision_rule": "堆内存 free/delete 后再读写成员选 CWE-416；对同一指针再次 free/delete 选 CWE-415；返回局部栈变量指针或局部临时 string 指针选 CWE-825。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-006",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-401",
+        "CWE-772",
+        "CWE-775",
+        "CWE-404"
+      ],
+      "summary": "精确区分内存泄漏(401)、文件句柄泄漏(775)与通用资源/锁泄漏(772)",
+      "decision_rule": "malloc/new 内存未释放选 CWE-401；fd/FILE*/Socket/FileInputStream 未关选 CWE-775；DB Connection/Lock/其他流资源未释放选 CWE-772；避免停留在父级 CWE-404。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-007",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-457",
+        "CWE-908",
+        "CWE-824"
+      ],
+      "summary": "局部标量未初始化(457) vs 结构体/堆缓冲未初始化(908) vs 未初始化指针解引用(824)",
+      "decision_rule": "未初始化指针直接解引用优先 CWE-824；未初始化局部栈变量读取选 CWE-457；结构体/堆缓冲未清零包含填充数据读取或泄露选 CWE-908。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-008",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-23",
+        "CWE-73"
+      ],
+      "summary": "限定根目录下的越权路径拼接统一主选 Base 级 CWE-22",
+      "decision_rule": "存在 baseDir 基准目录但未防 ../ 或符号链接逃逸，主选 CWE-22；完全没有任何基目录限制、外部输入直接充当完整路径选 CWE-73。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-009",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-89",
+        "CWE-943"
+      ],
+      "summary": "SQL/HQL/MyBatis ${} 选 CWE-89，NoSQL/XPath 等非关系型查询选 CWE-943",
+      "decision_rule": "JDBC/MyBatis/JPA SQL 注入一律选 CWE-89；Mongo/LDAP/XPath 分别选 CWE-943 或 CWE-90。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-010",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-78",
+        "CWE-77"
+      ],
+      "summary": "OS 命令执行注入一律选 Base 级 CWE-78，不选 Class 级 CWE-77",
+      "decision_rule": "Runtime.exec / ProcessBuilder / system / popen 全部主标 CWE-78。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-011",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-94",
+        "CWE-917"
+      ],
+      "summary": "不可信输入进入可执行任意代码/方法调用的表达式或脚本引擎时主选 CWE-94",
+      "decision_rule": "当可控字符串被送入默认 StandardEvaluationContext 下的 SpEL、OGNL、MVEL、EL 或 ScriptEngine/GroovyShell 并具备任意方法调用或代码执行能力时，主选 MITRE Top-25 Base 级 CWE-94，并在使用表达式语言载体时将 CWE-917 记录在 related_cwe_chain 中。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-012",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-306",
+        "CWE-862",
+        "CWE-863",
+        "CWE-639"
+      ],
+      "summary": "认证缺失(306) vs 授权缺失(862) vs 授权逻辑错(863) vs 水平越权IDOR(639)",
+      "decision_rule": "匿名可访问关键功能选 CWE-306；已登录但未检查权限选 CWE-862；有权限检查但被绕过选 CWE-863；按客户端 ID 操作他人资源未校验归属选 CWE-639。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-013",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-209",
+        "CWE-532",
+        "CWE-200"
+      ],
+      "summary": "对外报错含堆栈(209) vs 写敏感信息进日志(532) vs 其他敏感数据暴露(200)",
+      "decision_rule": "向客户端响应输出 printStackTrace/内部异常选 CWE-209；向服务端日志文件输出密码/密钥/Token 选 CWE-532。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-014",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-327",
+        "CWE-328",
+        "CWE-330",
+        "CWE-798"
+      ],
+      "summary": "弱加密(327) vs 弱哈希(328) vs 弱随机数(330) vs 硬编码密钥(798)",
+      "decision_rule": "DES/RC4/AES-ECB 选 CWE-327；MD5/SHA-1 用于签名口令选 CWE-328；Random() 代替 SecureRandom 选 CWE-330；源码硬编码密码/密钥选 CWE-798。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-015",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-252",
+        "CWE-253"
+      ],
+      "summary": "完全未查返回值(252) vs 查了但条件错(253)",
+      "decision_rule": "未对返回值做任何判断直接继续选 CWE-252；判断条件错（如用 size_t 接 ssize_t 返回值后判 < 0）选 CWE-253。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-016",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-362",
+        "CWE-367"
+      ],
+      "summary": "多线程并发数据竞态(362) vs 文件状态检查-使用时间窗(367)",
+      "decision_rule": "access/stat/Files.exists 与后续 open/create 分离造成的时间窗竞态主选 CWE-367；共享内存/集合缺少同步主选 CWE-362。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-017",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-770",
+        "CWE-400",
+        "CWE-1333"
+      ],
+      "summary": "无上限分配/线程池选 CWE-770；回溯型正则 DoS 选 CWE-1333",
+      "decision_rule": "有具体 DoS 机理时避免停留在宽泛的 CWE-400：内存/数量无上限选 CWE-770，正则回溯选 CWE-1333，无限递归选 CWE-674。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-018",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-391",
+        "CWE-755"
+      ],
+      "summary": "空 catch 块忽略异常选 Base 级 CWE-391，而非 Class 级 CWE-755",
+      "decision_rule": "catch 块为空或仅注释忽略导致无效状态延续，主选 CWE-391。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-019",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-193",
+        "CWE-170"
+      ],
+      "summary": "差一写越界(193) vs 字符串缺少 NUL 终止符(170)",
+      "decision_rule": "循环多写一字节或索引 == cap 选 CWE-193；strncpy/readlink/recv 写入定长缓冲未保证末尾置 '\\0' 导致后续 strlen 越界选 CWE-170。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-020",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-601",
+        "CWE-918"
+      ],
+      "summary": "客户端浏览器重定向(601) vs 服务端主动发起 HTTP 请求(918)",
+      "decision_rule": "通过 sendRedirect/Location 让用户浏览器跳转选 CWE-601；服务端代码自己连接访问目标 URL 选 CWE-918。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-021",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-501",
+        "CWE-915"
+      ],
+      "summary": "不可信输入直接写入 HttpSession 属性选 CWE-501；Bean/DTO 批量属性绑定选 CWE-915",
+      "decision_rule": "当用户可控字符串直接作为 HttpSession.setAttribute(key, val) 的键或值越过信任边界存入会话时，必选 CWE-501（Trust Boundary Violation）；仅当外部参数自动绑定到对象字段时选 CWE-915。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-022",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-761",
+        "CWE-590",
+        "CWE-404"
+      ],
+      "summary": "堆指针自增/偏移后再 free() 必选 CWE-761（释放非缓冲起始指针）",
+      "decision_rule": "当 malloc/calloc 返回的指针在循环或算术中被移动（如 str++ / str + 1），随后对非起始位置调用 free(str) 时，主选 Base 级 CWE-761，不要退回到 CWE-404。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-023",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-787",
+        "CWE-120",
+        "CWE-121",
+        "CWE-122"
+      ],
+      "summary": "定长栈/堆缓冲区越界写入（含 strcpy/strcat/sprintf/gets/scanf/memcpy/循环写）统一主选 Base 级 CWE-787",
+      "decision_rule": "对固定容量栈/堆缓冲区执行无界 strcpy/strcat/sprintf/gets、无宽度限制的 scanf(\"%s\", buf)、越界 memcpy 或数组下标越界写入时，primary_cwe 统一主选 Base 级 CWE-787，并将 CWE-120/CWE-121/CWE-122 保存在 related_cwe_chain 中。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-024",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-787",
+        "CWE-121",
+        "CWE-122"
+      ],
+      "summary": "遵循 Base 级优先：缓冲区越界写入优先选 CWE-787，CWE-121/122 置于因果链",
+      "decision_rule": "无论溢出发生在栈数组（如 scanf(\"%s\", buf)）还是堆缓冲区，主 CWE 一律优先选 Base 级 CWE-787（Out-of-bounds Write），并将 Variant 级 CWE-121/CWE-122 保存在 related_cwe_chain 中。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-025",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-835",
+        "CWE-252",
+        "CWE-400"
+      ],
+      "summary": "循环内未校验 read/EOF 返回或游标未推进导致死循环拒绝服务时主选 CWE-835",
+      "decision_rule": "当未检查流读取返回值（如 0 或 -1）或解析游标未前进使循环退出条件不可达、引发无限循环 DoS 时，primary_cwe 必须选 CWE-835，并将 CWE-252/CWE-400 记录在 related_cwe_chain 中。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-026",
+      "language": "cpp",
+      "cwe_ids": [
+        "CWE-416",
+        "CWE-628",
+        "CWE-415"
+      ],
+      "summary": "仅在已确认释放后存在可达显式解引用时主选 CWE-416，而非宽泛的 CWE-628",
+      "decision_rule": "仅用于标签消歧（不可放宽阶段2反证门禁）：当且仅当同一指针释放后、在早退 return/goto 之前确实存在显式使用/解引用该已释放指针（或确认别名）的可达语句时，primary_cwe 选 CWE-416 而非 CWE-628。",
+      "status": "promoted"
+    },
+    {
+      "rule_id": "CWE-DIS-027",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-79",
+        "CWE-1333"
+      ],
+      "summary": "HTML/XSS 清洗或输出渲染代码存在规则绕过注入时主选 CWE-79，而非正则回溯 CWE-1333",
+      "decision_rule": "当富文本/HTML 消毒器、属性过滤或网页输出编码因正则匹配不全、协议黑名单遗漏或标签解析差异导致脚本载荷注入时，primary_cwe 选 Base 级 CWE-79；仅当确认的主要威胁是长输入下的指数级回溯 ReDoS 而非 XSS 绕过时才选 CWE-1333。",
+      "status": "promoted"
+    }
+  ]
+}

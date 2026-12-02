@@ -1,0 +1,170 @@
+[
+  {
+    "case_id": "R3_DEV_C_01",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_C_01",
+    "file": "src/mod_01.c"
+  },
+  {
+    "case_id": "R3_DEV_C_02",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_C_02",
+    "file": "src/mod_02.c"
+  },
+  {
+    "case_id": "R3_DEV_C_03",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_C_03",
+    "file": "src/mod_03.c"
+  },
+  {
+    "case_id": "R3_DEV_C_04",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_C_04",
+    "file": "src/mod_04.c"
+  },
+  {
+    "case_id": "R3_DEV_C_05",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_C_05",
+    "file": "src/mod_05.c"
+  },
+  {
+    "case_id": "R3_DEV_C_06",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_C_06",
+    "file": "src/mod_06.c"
+  },
+  {
+    "case_id": "R3_DEV_C_07",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_C_07",
+    "file": "src/mod_07.c"
+  },
+  {
+    "case_id": "R3_DEV_C_08",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_C_08",
+    "file": "src/mod_08.c"
+  },
+  {
+    "case_id": "R3_DEV_C_09",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_C_09",
+    "file": "src/mod_09.c"
+  },
+  {
+    "case_id": "R3_DEV_C_10",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_C_10",
+    "file": "src/mod_10.c"
+  },
+  {
+    "case_id": "R3_DEV_JAVA_01",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_JAVA_01",
+    "file": "src/main/java/com/acme/app/Handler01.java"
+  },
+  {
+    "case_id": "R3_DEV_JAVA_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_JAVA_02",
+    "file": "src/main/java/com/acme/app/Handler02.java"
+  },
+  {
+    "case_id": "R3_DEV_JAVA_03",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_JAVA_03",
+    "file": "src/main/java/com/acme/app/Handler03.java"
+  },
+  {
+    "case_id": "R3_DEV_JAVA_04",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_JAVA_04",
+    "file": "src/main/java/com/acme/app/Handler04.java"
+  },
+  {
+    "case_id": "R3_DEV_JAVA_05",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_JAVA_05",
+    "file": "src/main/java/com/acme/app/Handler05.java"
+  },
+  {
+    "case_id": "R3_DEV_JAVA_06",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_JAVA_06",
+    "file": "src/main/java/com/acme/app/Handler06.java"
+  },
+  {
+    "case_id": "R3_DEV_JAVA_07",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_JAVA_07",
+    "file": "src/main/java/com/acme/app/Handler07.java"
+  },
+  {
+    "case_id": "R3_DEV_JAVA_08",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_JAVA_08",
+    "file": "src/main/java/com/acme/app/Handler08.java"
+  },
+  {
+    "case_id": "R3_DEV_JAVA_09",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_JAVA_09",
+    "file": "src/main/java/com/acme/app/Handler09.java"
+  },
+  {
+    "case_id": "R3_DEV_JAVA_10",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_JAVA_10",
+    "file": "src/main/java/com/acme/app/Handler10.java"
+  },
+  {
+    "case_id": "R3_DEV_JAVA_11",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_JAVA_11",
+    "file": "src/main/java/com/acme/app/Handler11.java"
+  },
+  {
+    "case_id": "R3_DEV_REAL_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_REAL_01",
+    "file": "src/main/java/org/jenkinsci/plugins/docker/commons/credentials/DockerRegistryEndpoint.java"
+  },
+  {
+    "case_id": "R3_DEV_REAL_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_REAL_02",
+    "file": "src/main/java/spark/resource/ClassPathResource.java"
+  },
+  {
+    "case_id": "R3_DEV_REAL_03",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r3/repos/R3_DEV_REAL_03",
+    "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java"
+  }
+]
