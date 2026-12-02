@@ -36,27 +36,37 @@ CPP_CLEANUP_GOTO_RE = re.compile(r"\bgoto\s+(cleanup|err|fail|out|error)\s*;")
 def _collect_files(repo: Path, intake_path: Path | None, max_files: int) -> list[tuple[str, str]]:
     files: list[tuple[str, str]] = []
     seen: set[str] = set()
+    target_paths: set[str] = set()
     if intake_path and intake_path.is_file():
         intake = json.loads(intake_path.read_text(encoding="utf-8"))
+        for tf in intake.get("target_files", []):
+            p = tf.get("path")
+            if p:
+                target_paths.add(p)
         for p in intake.get("all_source_files", []):
             lang = LANG_EXTENSIONS.get(Path(p).suffix.lower())
             if lang and p not in seen:
                 seen.add(p)
                 files.append((p, lang))
-    if not files:
-        for dirpath, dirnames, filenames in os.walk(repo):
-            dirnames[:] = sorted(d for d in dirnames if d not in IGNORED_DIRS and not d.startswith("."))
-            for fname in sorted(filenames):
-                ext = Path(fname).suffix.lower()
-                if ext in LANG_EXTENSIONS:
-                    rel = (Path(dirpath) / fname).resolve().relative_to(repo.resolve()).as_posix()
-                    if rel not in seen:
-                        seen.add(rel)
-                        files.append((rel, LANG_EXTENSIONS[ext]))
 
-    # Prioritize utility/security/common helpers first so they aren't truncated on huge repos
+    # Always also walk the repository so Stock mode with narrowed --targets still captures cross-file guards/filters
+    for dirpath, dirnames, filenames in os.walk(repo):
+        dirnames[:] = sorted(d for d in dirnames if d not in IGNORED_DIRS and not d.startswith("."))
+        for fname in sorted(filenames):
+            ext = Path(fname).suffix.lower()
+            if ext in LANG_EXTENSIONS:
+                rel = (Path(dirpath) / fname).resolve().relative_to(repo.resolve()).as_posix()
+                if rel not in seen:
+                    seen.add(rel)
+                    files.append((rel, LANG_EXTENSIONS[ext]))
+
+    # Prioritize target files and utility/security/common helpers first so they aren't truncated on huge repos
     priority_keywords = ("util", "security", "sanitize", "valid", "auth", "filter", "guard", "common", "alloc", "memory")
-    files.sort(key=lambda item: (0 if any(k in item[0].lower() for k in priority_keywords) else 1, item[0]))
+    files.sort(key=lambda item: (
+        0 if item[0] in target_paths else 1,
+        0 if any(k in item[0].lower() for k in priority_keywords) else 1,
+        item[0],
+    ))
     return files[:max_files]
 
 

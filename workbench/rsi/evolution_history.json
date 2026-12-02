@@ -4080,6 +4080,218 @@
         "patch_cleared_on_tp": 1.0,
         "md_completeness_rate": 1.0
       }
+    },
+    {
+      "round": "V5d -> V6 / V6b",
+      "status": "completed_engineering_v6b",
+      "decision_reason": "Shipped V6/V6b engineering upgrades: Git repo initialization (tagged v5d-promoted), stage0_prepare.py one-shot orchestrator (with routing_tier & timings_ms), callee body inlining in build_context_slice.py, repo-wide cross-file build_repo_memory.py in Stock mode, CJK 2-gram BM25 in memory_retrieve.py, SARIF 2.1.0 + .cwe-review-ignore.json/inline suppression + SHA256 fingerprints in reduce_and_render.py, and metrics_scorer loc_symbol_acc=None when GT omits symbol (10/10 unit tests passing). Initial V6 probe cut Holdout_R5 mean latency -16.4% (196.46s -> 164.17s) but dropped F1 to 0.8000 due to fp_suppression leaking into 02c_memory_priors.json and placeholder rule IDs in verify_grounding.py path_rules. After V6b fixes (removing fp_suppression from Stage 0 priors and fixing path_rules to JAVA_PATH_FILE_JOIN/JAVA_ZIP_ENTRY_NAME), Holdout_R5 achieved 16/16 OK (0 timeouts, mean 192.57s), TP=11, FP=0, FN=0, TN=5 -> Precision=1.0000, Recall=1.0000, F1=1.0000, FPR=0.0000, cwe_exact_acc=0.8182 (9/11), repair_rate=1.0000, with 16/16 valid SARIF outputs; and R5_EXTRA_CWEBENCH_01 hit TP CWE-22 exact in 68.19s with patch_cleared=1.0000. V6b PASSED Pareto Gate cleanly vs V4b (0 regressions; +0.1429 F1, +0.0404 cwe_exact_acc, +0.1818 repair_rate); vs V5d (9/9 exact, 2 FN, 1 FP), V6b retained the exact same 9 exact CWEs while recovering the 2 FN cases (strict denominator moved cwe_exact_acc 1.0000 -> 0.8182), so V6b is committed cleanly without a v6b-promoted tag per plan policy.",
+      "engineering_upgrades": [
+        "Initialized Git with .gitignore and baseline tag v5d-promoted",
+        "Added skill/cwe-code-review/scripts/stage0_prepare.py (one-shot orchestrator + routing_tier + telemetry + 02c_memory_priors.json)",
+        "Updated build_context_slice.py (_collect_inline_callees across MR and Stock slices)",
+        "Updated build_repo_memory.py (repo-wide walk even with narrowed Stock --targets)",
+        "Updated memory_retrieve.py (CJK 2-gram BM25 tokenization)",
+        "Updated reduce_and_render.py (SARIF 2.1.0 --out-sarif, .cwe-review-ignore.json & inline cwe-ignore suppression, fingerprints, Stage 0 telemetry)",
+        "Fixed verify_grounding.py Java path_rules IDs (JAVA_PATH_FILE_JOIN, JAVA_ZIP_ENTRY_NAME) and workbench/eval/metrics_scorer.py loc_symbol_acc=None",
+        "Expanded tests/test_end_to_end.py from 5 to 10 unit tests"
+      ],
+      "v6_probe_holdout_overall": {
+        "case_count": 16,
+        "tp": 8,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.8889,
+        "recall": 0.7273,
+        "f1": 0.8,
+        "cwe_exact_acc": 1.0,
+        "cwe_hierarchy_acc": 1.0,
+        "loc_file_acc": 1.0,
+        "loc_symbol_acc": null,
+        "loc_line_acc": 1.0,
+        "loc_mean_iou": 0.5104,
+        "comment_score": 1.0,
+        "repair_rate": 0.7273,
+        "patch_apply_rate": 1.0,
+        "file_f1": 0.8,
+        "strict_cwe_f1": 0.8
+      },
+      "v6_probe_extra_overall": {
+        "case_count": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "cwe_exact_acc": 1.0,
+        "cwe_hierarchy_acc": 1.0,
+        "loc_file_acc": 1.0,
+        "loc_symbol_acc": null,
+        "loc_line_acc": 1.0,
+        "loc_mean_iou": 0.3333,
+        "comment_score": 1.0,
+        "repair_rate": 0.0,
+        "patch_apply_rate": 0.0,
+        "file_f1": 1.0,
+        "strict_cwe_f1": 1.0
+      },
+      "holdout_r5_after_v6b": {
+        "case_count": 16,
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "cwe_exact_acc": 0.8182,
+        "cwe_hierarchy_acc": 0.8182,
+        "loc_file_acc": 1.0,
+        "loc_symbol_acc": null,
+        "loc_line_acc": 1.0,
+        "loc_mean_iou": 0.5736,
+        "comment_score": 1.0,
+        "repair_rate": 1.0,
+        "patch_apply_rate": 1.0,
+        "file_f1": 1.0,
+        "strict_cwe_f1": 0.8182
+      },
+      "holdout_r5_file_level_after_v6b": {
+        "total": 16,
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "cwe_exact_on_tp": 0.8182,
+        "cwe_hier_on_tp": 0.8182,
+        "md_completeness_rate": 1.0,
+        "patch_applied_on_tp": 1.0,
+        "patch_cleared_on_tp": 1.0
+      },
+      "holdout_r5_strict_cwe_after_v6b": {
+        "tp": 9,
+        "fp": 2,
+        "fn": 2,
+        "tn": 5,
+        "precision": 0.8182,
+        "recall": 0.8182,
+        "f1": 0.8182
+      },
+      "extra_cwebench_after_v6b": {
+        "overall": {
+          "case_count": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "cwe_exact_acc": 1.0,
+          "cwe_hierarchy_acc": 1.0,
+          "loc_file_acc": 1.0,
+          "loc_symbol_acc": null,
+          "loc_line_acc": 1.0,
+          "loc_mean_iou": 1.0,
+          "comment_score": 1.0,
+          "repair_rate": 1.0,
+          "patch_apply_rate": 1.0,
+          "file_f1": 1.0,
+          "strict_cwe_f1": 1.0
+        },
+        "file_level": {
+          "total": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "cwe_exact_on_tp": 1.0,
+          "cwe_hier_on_tp": 1.0,
+          "md_completeness_rate": 1.0,
+          "patch_applied_on_tp": 1.0,
+          "patch_cleared_on_tp": 1.0
+        },
+        "elapsed_s": 68.19
+      },
+      "latency_comparison_holdout_r5": {
+        "v5d": {
+          "count": 16,
+          "mean_s": 196.46,
+          "max_s": 528.64,
+          "total_s": 3143.31
+        },
+        "v6_probe": {
+          "count": 16,
+          "mean_s": 164.17,
+          "max_s": 572.62,
+          "total_s": 2626.65
+        },
+        "v6b": {
+          "count": 16,
+          "mean_s": 192.57,
+          "max_s": 575.55,
+          "total_s": 3081.06
+        }
+      },
+      "sarif_validation": {
+        "holdout_count": 16,
+        "extra_present": true
+      },
+      "holdout_r5_pareto_gate_vs_v4b": {
+        "gate_passed": true,
+        "deltas": {
+          "f1": 0.1429,
+          "cwe_exact_acc": 0.0404,
+          "loc_line_acc": 0.0,
+          "comment_score": 0.0,
+          "repair_rate": 0.1818
+        },
+        "improvements": [
+          "f1: 0.8571 -> 1.0000 (+0.1429)",
+          "cwe_exact_acc: 0.7778 -> 0.8182 (+0.0404)",
+          "repair_rate: 0.8182 -> 1.0000 (+0.1818)"
+        ],
+        "regressions": []
+      },
+      "holdout_r5_pareto_gate_vs_v5d": {
+        "gate_passed": false,
+        "deltas": {
+          "f1": 0.1429,
+          "cwe_exact_acc": -0.1818,
+          "loc_line_acc": 0.0,
+          "comment_score": 0.0,
+          "repair_rate": 0.1818
+        },
+        "improvements": [
+          "f1: 0.8571 -> 1.0000 (+0.1429)",
+          "repair_rate: 0.8182 -> 1.0000 (+0.1818)"
+        ],
+        "regressions": [
+          "cwe_exact_acc: 1.0000 -> 0.8182 (-0.1818)"
+        ]
+      },
+      "pooled_9split_blind_summary": {
+        "splits": 9,
+        "total_cases": 128,
+        "tp": 89,
+        "fp": 4,
+        "fn": 5,
+        "tn": 30,
+        "precision": 0.957,
+        "recall": 0.9468,
+        "f1": 0.9519,
+        "fpr": 0.1176,
+        "cwe_exact_acc": 0.8989,
+        "cwe_hierarchy_acc": 0.9663,
+        "patch_cleared_on_tp": 1.0,
+        "md_completeness_rate": 1.0
+      }
     }
   ]
 }

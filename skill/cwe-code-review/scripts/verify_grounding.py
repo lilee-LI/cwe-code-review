@@ -268,7 +268,7 @@ def verify_candidate(
                         bool(re.search(r"strchr\s*\([^)]*['\"]/['\"]|strstr\s*\([^)]*\"\.\.\"|strcmp\s*\([^)]*\"\.\.\"|getCanonicalPath|normalize\s*\(\)|startsWith\s*\(|realpath\s*\(", added_blob))
                         and bool(re.search(r"\b(?:return|throw|continue|goto)\b", added_blob))
                     )
-                    path_rules = {"C_PATH_CONCAT_HELPER", "JAVA_PATH_TRAVERSAL", "JAVA_ZIP_SLIP"}
+                    path_rules = {"C_PATH_CONCAT_HELPER", "JAVA_PATH_FILE_JOIN", "JAVA_ZIP_ENTRY_NAME"}
                     if (
                         (added_bounds_guard and all(h.get("rule_id") in copy_rules for h in after_near))
                         or (added_path_guard and all(h.get("rule_id") in path_rules for h in after_near))

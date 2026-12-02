@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -29,6 +30,18 @@ RISK_KEYWORDS_RE = re.compile(
 
 CALL_EXPR_RE = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(")
 CONFIG_REF_RE = re.compile(r"\"([A-Za-z0-9_./-]+\.(?:properties|yml|yaml|xml|conf|ini))\"")
+
+COMMON_STDLIB_CALLEES = {
+    "println", "print", "format", "equals", "toString", "valueOf", "length", "size",
+    "get", "set", "add", "put", "remove", "append", "contains", "startsWith", "endsWith",
+    "substring", "trim", "split", "isEmpty", "hashCode", "getClass", "getName", "getMessage",
+    "flush", "exists", "normalize", "resolve", "toPath", "toFile", "toAbsolutePath",
+    "matcher", "matches", "find", "group", "printf", "fprintf", "snprintf", "sprintf",
+    "memcpy", "memmove", "memset", "malloc", "calloc", "realloc", "free", "strlen",
+    "strcmp", "strncmp", "strchr", "strstr", "strcpy", "strncpy", "open", "close",
+    "read", "write", "stat", "lstat", "sizeof", "assert",
+}
+IGNORED_WALK_DIRS = {".git", ".review_work", "node_modules", "target", "build", "out", "dist", "__pycache__"}
 
 
 def _collect_referenced_configs(repo: Path, slice_text: str, max_lines: int = 60) -> list[str]:
@@ -293,6 +306,157 @@ def _find_repo_callers(
     return callers
 
 
+def _is_test_source(rel_path: str) -> bool:
+    norm = rel_path.replace("\\", "/")
+    return (
+        "/test/" in norm
+        or norm.startswith("test/")
+        or norm.endswith(("Test.java", "Tests.java", "_test.c", "_test.cpp"))
+    )
+
+
+def _walk_repo_sources(repo: Path, lang: str, seed_sources: list[str], max_files: int = 400) -> list[str]:
+    exts = {".java"} if lang == "java" else {".c", ".h", ".cpp", ".cc", ".cxx", ".hpp"}
+    seen = {s for s in seed_sources if Path(s).suffix.lower() in exts}
+    collected = list(seen)
+    if len(collected) >= max_files:
+        return collected[:max_files]
+    for dirpath, dirnames, filenames in os.walk(repo):
+        dirnames[:] = sorted(d for d in dirnames if d not in IGNORED_WALK_DIRS and not d.startswith("."))
+        for fname in sorted(filenames):
+            if Path(fname).suffix.lower() not in exts:
+                continue
+            rel = (Path(dirpath) / fname).resolve().relative_to(repo).as_posix()
+            if rel not in seen:
+                seen.add(rel)
+                collected.append(rel)
+                if len(collected) >= max_files:
+                    return collected
+    return collected
+
+
+def _collect_inline_callees(
+    repo: Path,
+    slice_text: str,
+    exclude_file: str,
+    exclude_start: int,
+    exclude_end: int,
+    lang: str,
+    all_source_files: list[str],
+    spans_cache: dict[str, tuple[list[str], list[dict[str, Any]]]],
+    max_callees: int = 4,
+    max_lines_per_callee: int = 45,
+) -> tuple[list[str], list[dict[str, Any]]]:
+    """Resolve and format numbered implementations of same-repo helper callees referenced in a slice."""
+    exts = {".java"} if lang == "java" else {".c", ".h", ".cpp", ".cc", ".cxx", ".hpp"}
+    candidate_syms: list[str] = []
+    seen_syms: set[str] = set()
+    for m in CALL_EXPR_RE.finditer(slice_text):
+        sym = m.group(1)
+        if (
+            len(sym) < 3
+            or sym in CONTROL_KEYWORDS
+            or sym in COMMON_STDLIB_CALLEES
+            or sym in seen_syms
+        ):
+            continue
+        seen_syms.add(sym)
+        candidate_syms.append(sym)
+        if len(candidate_syms) >= 24:
+            break
+
+    if not candidate_syms:
+        return [], []
+
+    use_git_grep = (repo / ".git").exists()
+    repo_sources = _walk_repo_sources(repo, lang, all_source_files)
+
+    def get_file_spans(rel_path: str) -> tuple[list[str], list[dict[str, Any]]]:
+        if rel_path in spans_cache:
+            return spans_cache[rel_path]
+        fpath = repo / rel_path
+        if not fpath.is_file():
+            spans_cache[rel_path] = ([], [])
+            return [], []
+        txt = fpath.read_text(encoding="utf-8", errors="replace")
+        flines = txt.splitlines()
+        flang = "java" if Path(rel_path).suffix.lower() == ".java" else "cpp"
+        fspans = extract_function_spans(txt, flang)
+        spans_cache[rel_path] = (flines, fspans)
+        return flines, fspans
+
+    blocks: list[str] = []
+    meta: list[dict[str, Any]] = []
+    seen_defs: set[tuple[str, int, int]] = set()
+
+    for sym in candidate_syms:
+        if len(meta) >= max_callees:
+            break
+        cand_files: list[str] = [exclude_file]
+        if use_git_grep:
+            try:
+                res = subprocess.run(
+                    ["git", "-C", str(repo), "grep", "-l", "-w", sym],
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    timeout=8,
+                )
+                if res.returncode == 0:
+                    for rel in res.stdout.splitlines():
+                        rel = rel.strip()
+                        if (
+                            rel
+                            and Path(rel).suffix.lower() in exts
+                            and not _is_test_source(rel)
+                            and rel not in cand_files
+                        ):
+                            cand_files.append(rel)
+            except (OSError, subprocess.SubprocessError):
+                pass
+        else:
+            sym_re = re.compile(rf"\b{re.escape(sym)}\s*\(")
+            for rel in repo_sources:
+                if rel in cand_files or _is_test_source(rel):
+                    continue
+                try:
+                    txt = (repo / rel).read_text(encoding="utf-8", errors="replace")
+                except OSError:
+                    continue
+                if sym_re.search(txt):
+                    cand_files.append(rel)
+                    if len(cand_files) >= 12:
+                        break
+
+        found_for_sym = False
+        for rel in cand_files:
+            flines, fspans = get_file_spans(rel)
+            for sp in fspans:
+                if sp["name"] != sym:
+                    continue
+                s_ln = sp["start_line"]
+                e_ln = sp["end_line"]
+                if rel == exclude_file and not (e_ln < exclude_start or s_ln > exclude_end):
+                    continue
+                key = (rel, s_ln, e_ln)
+                if key in seen_defs:
+                    continue
+                seen_defs.add(key)
+                render_end = min(e_ln, s_ln + max_lines_per_callee - 1)
+                numbered = format_numbered_lines(flines, s_ln, render_end)
+                if render_end < e_ln:
+                    numbered += "\n# ... truncated"
+                blocks.append(f"--- Inlined Callee: {rel}:{s_ln}-{e_ln} ({sym}) ---\n{numbered}")
+                meta.append({"symbol": sym, "file": rel, "start_line": s_ln, "end_line": e_ln})
+                found_for_sym = True
+                break
+            if found_for_sym:
+                break
+
+    return blocks, meta
+
+
 def build_context_slices(
     repo: Path,
     intake: dict[str, Any],
@@ -310,6 +474,7 @@ def build_context_slices(
     slices: list[dict[str, Any]] = []
     coverage_files: list[dict[str, Any]] = []
     omitted_low_risk: list[dict[str, Any]] = []
+    spans_cache: dict[str, tuple[list[str], list[dict[str, Any]]]] = {}
     slice_idx = 0
 
     for entry in intake.get("target_files", []):
@@ -322,6 +487,7 @@ def build_context_slices(
         lines = text.splitlines()
         total_lines = len(lines)
         functions = extract_function_spans(text, lang)
+        spans_cache[rel] = (lines, functions)
         coverage_files.append({
             "file": rel,
             "language": lang,
@@ -397,6 +563,9 @@ def build_context_slices(
                 callers = _find_repo_callers(repo, win["symbol"], rel, all_sources, max_callers)
                 slice_file = slices_dir / f"{slice_id}.txt"
                 cfg_blocks = _collect_referenced_configs(repo, fn_code)
+                callee_blocks, inlined_callees = _collect_inline_callees(
+                    repo, fn_code, rel, win["start_line"], win["end_line"], lang, all_sources, spans_cache
+                )
                 header_info = [
                     f"=== {slice_id} | {rel} ({lang}) | symbol={win['symbol']} | lines={win['start_line']}-{win['end_line']} ===",
                     f"MR changed lines: {win['changed_lines_in_slice']}",
@@ -406,6 +575,8 @@ def build_context_slices(
                     "",
                     numbered,
                 ]
+                if callee_blocks:
+                    header_info.extend(["", *callee_blocks])
                 if cfg_blocks:
                     header_info.extend(["", *cfg_blocks])
                 slice_file.write_text("\n".join(header_info) + "\n", encoding="utf-8")
@@ -420,6 +591,7 @@ def build_context_slices(
                     "changed_lines": win["changed_lines_in_slice"],
                     "callers": callers,
                     "callees": callees,
+                    "inlined_callees": inlined_callees,
                     "slice_path": slice_file.relative_to(work_dir).as_posix(),
                 })
         else:
@@ -483,7 +655,12 @@ def build_context_slices(
                 slice_file = slices_dir / f"{slice_id}.txt"
                 raw_chunk = "\n".join(lines[win["start_line"] - 1 : win["end_line"]])
                 cfg_blocks = _collect_referenced_configs(repo, raw_chunk)
+                callee_blocks, inlined_callees = _collect_inline_callees(
+                    repo, raw_chunk, rel, win["start_line"], win["end_line"], lang, all_sources, spans_cache
+                )
                 chunk_text = f"=== {slice_id} | {rel} ({lang}) | symbols=[{win['symbol']}] | lines={win['start_line']}-{win['end_line']} | risk={win['risk_score']} ===\n\n{numbered}\n"
+                if callee_blocks:
+                    chunk_text += "\n" + "\n\n".join(callee_blocks) + "\n"
                 if cfg_blocks:
                     chunk_text += "\n" + "\n\n".join(cfg_blocks) + "\n"
                 slice_file.write_text(chunk_text, encoding="utf-8")
@@ -496,6 +673,7 @@ def build_context_slices(
                     "start_line": win["start_line"],
                     "end_line": win["end_line"],
                     "risk_score": win["risk_score"],
+                    "inlined_callees": inlined_callees,
                     "slice_path": slice_file.relative_to(work_dir).as_posix(),
                 })
 

@@ -27,6 +27,7 @@ import memory_retrieve
 import cwe_lookup
 import verify_grounding
 import reduce_and_render
+import stage0_prepare
 import metrics_scorer
 import error_attribution
 import playbook_promoter
@@ -481,6 +482,284 @@ class TestEndToEndPipelines(unittest.TestCase):
             {"overall": {"f1": 0.84, "cwe_exact_acc": 0.82, "loc_line_acc": 0.80, "comment_score": 0.90, "repair_rate": 0.75}},
         )
         self.assertTrue(pass_gate["gate_passed"])
+
+        # GT without symbol should yield loc_symbol_acc == None rather than 0.0
+        no_sym_cases = [
+            {
+                "case_id": "NS1",
+                "language": "java",
+                "mode": "stock",
+                "predicted": cases[0]["predicted"],
+                "ground_truth": [{"primary_cwe": "CWE-22", "root_cause_location": {"file": "A.java", "start_line": 10, "end_line": 11}}],
+            }
+        ]
+        ns_metrics = metrics_scorer.score_cases(no_sym_cases)
+        self.assertIsNone(ns_metrics["overall"]["loc_symbol_acc"])
+
+    def test_stage0_prepare_cross_file_memory_and_routing(self) -> None:
+        repo = self._init_git_repo("stage0_repo")
+        sec_dir = repo / "src" / "main" / "java" / "com" / "acme" / "security"
+        app_dir = repo / "src" / "main" / "java" / "com" / "acme" / "app"
+        sec_dir.mkdir(parents=True)
+        app_dir.mkdir(parents=True)
+        (sec_dir / "PathGuard.java").write_text(
+            "package com.acme.security;\n"
+            "public class PathGuard {\n"
+            "    public static String sanitizePath(String raw) {\n"
+            "        return raw.replace(\"..\", \"\");\n"
+            "    }\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        (app_dir / "Runner.java").write_text(
+            "package com.acme.app;\n"
+            "import com.acme.security.PathGuard;\n"
+            "public class Runner {\n"
+            "    public void run(String userArg) throws Exception {\n"
+            "        String cleaned = PathGuard.sanitizePath(userArg);\n"
+            "        Runtime.getRuntime().exec(cleaned);\n"
+            "    }\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        _git(repo, "add", ".")
+        _git(repo, "-c", "user.name=t", "-c", "user.email=t@e.com", "commit", "-m", "init")
+
+        work = repo / ".review_work"
+        summary = stage0_prepare.run_stage0(
+            repo=repo,
+            mode="stock",
+            targets=["src/main/java/com/acme/app/Runner.java"],
+            work_dir=work,
+        )
+        self.assertEqual(summary["routing_tier"], "deep_audit")
+        self.assertGreaterEqual(summary["inlined_callee_count"], 1)
+        self.assertTrue((work / "00_stage0_summary.json").is_file())
+        self.assertTrue((work / "02c_memory_priors.json").is_file())
+
+        # Single-target stock mode must still capture cross-file sanitizer in 01_repo_memory.json
+        mem = json.loads((work / "01_repo_memory.json").read_text(encoding="utf-8"))
+        self.assertIn("sanitizePath", {v["symbol"] for v in mem["sanitizers_and_validators"]})
+
+        # Callee body should be inlined in slice file
+        slices_doc = json.loads((work / "02_context_slices.json").read_text(encoding="utf-8"))
+        slice_txt = (work / slices_doc["slices"][0]["slice_path"]).read_text(encoding="utf-8")
+        self.assertIn("--- Inlined Callee: src/main/java/com/acme/security/PathGuard.java:", slice_txt)
+        self.assertIn("sanitizePath", slice_txt)
+
+        # Pure benign utility file should route to fast_low_risk
+        benign = repo / "src" / "main" / "java" / "com" / "acme" / "app" / "MathHelper.java"
+        benign.write_text("package com.acme.app;\npublic class MathHelper { public int add(int a, int b) { return a + b; } }\n", encoding="utf-8")
+        work2 = repo / ".review_work_fast"
+        fast_sum = stage0_prepare.run_stage0(
+            repo=repo,
+            mode="stock",
+            targets=["src/main/java/com/acme/app/MathHelper.java"],
+            work_dir=work2,
+        )
+        self.assertEqual(fast_sum["routing_tier"], "fast_low_risk")
+
+    def test_macro_cpp_and_large_stock_dynamic_slicing(self) -> None:
+        cpp_sample = (
+            "MY_EXPORT(int)\n"
+            "copyData(char *dst, const char *src, size_t n) noexcept(true) {\n"
+            "    memcpy(dst, src, n);\n"
+            "    return 0;\n"
+            "}\n"
+        )
+        spans = build_context_slice.extract_function_spans(cpp_sample, "cpp")
+        self.assertEqual(len(spans), 1)
+        self.assertEqual(spans[0]["name"], "copyData")
+
+        # Build >800 line C file with 5 risky functions + 4 zero-risk functions -> keep 5 risky (<=6), omit 4 zero-risk
+        repo = self._init_git_repo("large_c_repo")
+        parts: list[str] = []
+        for idx in range(1, 6):
+            body = "\n".join([f"    int v{k} = {k};" for k in range(100)])
+            parts.append(f"void risky_{idx}(char *d, char *s) {{\n    strcpy(d, s);\n{body}\n}}\n")
+        for idx in range(1, 5):
+            body = "\n".join([f"    int z{k} = {k};" for k in range(100)])
+            parts.append(f"int benign_{idx}(int x) {{\n{body}\n    return x + 1;\n}}\n")
+        (repo / "big.c").write_text("\n".join(parts), encoding="utf-8")
+        work = repo / ".review_work"
+        intake = inspect_repo.inspect_repository(repo, mode="stock", targets=["big.c"], work_dir=work)
+        manifest = build_context_slice.build_context_slices(repo, intake, work, max_slice_lines=120, max_stock_slices=6)
+        self.assertEqual(manifest["slice_count"], 5)
+        self.assertEqual(len(manifest["omitted_low_risk_slices"]), 4)
+        self.assertTrue(all(s["risk_score"] > 0 for s in manifest["slices"]))
+
+    def test_chinese_bm25_and_cwe_disambig_lookup(self) -> None:
+        mem_hits = memory_retrieve.retrieve_memory("cpp", query="缓冲区越界写入 释放后解引用", top_k=5)
+        dis_ids = [d["rule_id"] for d in mem_hits["cwe_disambiguation"]]
+        self.assertTrue(len(dis_ids) >= 1)
+
+        res_xss = cwe_lookup.lookup_cwe("java", query="HTML sanitizer regex XSS bypass")
+        self.assertEqual(res_xss["candidates"][0]["cwe_id"], "CWE-79")
+        self.assertIn("CWE-DIS-027", [d["rule_id"] for d in res_xss["disambiguation_rules"]])
+
+    def test_verify_grounding_path_and_bounds_clearance(self) -> None:
+        repo = self._init_git_repo("guard_clear_repo")
+        c_file = repo / "path_and_copy.c"
+        c_file.write_text(
+            "#include <string.h>\n"
+            "int open_item(const char *base, const char *name, char *out, const char *src, size_t n) {\n"
+            "    char *p = concat_path_file(base, name);\n"
+            "    memcpy(out, src, n);\n"
+            "    return p != NULL ? 0 : -1;\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        catalog = json.loads((CONFIGS_DIR / "cwe_catalog.json").read_text(encoding="utf-8"))
+        cwe_by_id = {c["cwe_id"].upper(): c for c in catalog["cwes"]}
+        rules = json.loads((CONFIGS_DIR / "hazard_rules.json").read_text(encoding="utf-8"))["rules"]
+
+        cand_path = {
+            "candidate_id": "G-PATH",
+            "primary_cwe": "CWE-22",
+            "related_cwe_chain": ["CWE-22"],
+            "root_cause_location": {"file": "path_and_copy.c", "symbol": "open_item", "start_line": 3, "end_line": 3},
+            "reason": {"mechanism": "concat_path_file 直接拼接未校验 name 参数的斜杠或上级目录穿越。", "trigger_example": "../x", "impact": "路径穿越"},
+            "solution": {
+                "fix_guidance": "在 concat_path_file 前拦截 '/' 与 '..'。",
+                "patch_diff": "--- a/path_and_copy.c\n+++ b/path_and_copy.c\n@@ -2,3 +2,5 @@\n int open_item(const char *base, const char *name, char *out, const char *src, size_t n) {\n+    if (!name || strchr(name, '/') != NULL || strcmp(name, \"..\") == 0) {\n+        return -1;\n+    }\n     char *p = concat_path_file(base, name);\n",
+            },
+        }
+        res_path = verify_grounding.verify_candidate(cand_path, repo, cwe_by_id, rules)
+        self.assertTrue(res_path["grounding_passed"])
+        self.assertTrue(res_path["patch_hazards_cleared"])
+
+        cand_copy = {
+            "candidate_id": "G-COPY",
+            "primary_cwe": "CWE-787",
+            "related_cwe_chain": ["CWE-787"],
+            "root_cause_location": {"file": "path_and_copy.c", "symbol": "open_item", "start_line": 4, "end_line": 4},
+            "reason": {"mechanism": "memcpy 未检查 n 是否小于目标缓冲区容量即执行拷贝。", "trigger_example": "n = 9999", "impact": "越界写"},
+            "solution": {
+                "fix_guidance": "在调用 memcpy 执行内存拷贝前先校 Length 上限，防止越界写。",
+                "patch_diff": "--- a/path_and_copy.c\n+++ b/path_and_copy.c\n@@ -3,2 +3,5 @@\n     char *p = concat_path_file(base, name);\n+    if (n >= 64) {\n+        return -1;\n+    }\n     memcpy(out, src, n);\n",
+            },
+        }
+        res_copy = verify_grounding.verify_candidate(cand_copy, repo, cwe_by_id, rules)
+        self.assertTrue(res_copy["grounding_passed"])
+        self.assertTrue(res_copy["patch_hazards_cleared"])
+
+        java_zip = repo / "ZipExtractor.java"
+        java_zip.write_text(
+            "import java.io.*;\n"
+            "import java.util.zip.ZipEntry;\n"
+            "public class ZipExtractor {\n"
+            "    public void extract(String baseDir, ZipEntry entry) throws IOException {\n"
+            "        String entryName = entry.getName();\n"
+            "        File destFile = new File(baseDir, entryName);\n"
+            "        destFile.getParentFile().mkdirs();\n"
+            "    }\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        cand_java_zip = {
+            "candidate_id": "G-JAVA-ZIP",
+            "primary_cwe": "CWE-22",
+            "related_cwe_chain": ["CWE-22"],
+            "root_cause_location": {"file": "ZipExtractor.java", "symbol": "extract", "start_line": 6, "end_line": 6},
+            "reason": {"mechanism": "extract 未校验 ZipEntry.getName() 规范化路径是否逃逸出 baseDir 目录。", "trigger_example": "../../evil", "impact": "任意文件写入"},
+            "solution": {
+                "fix_guidance": "构造 destFile 后使用 getCanonicalPath().startsWith() 校验目标路径前缀，越界抛出 IOException。",
+                "patch_diff": (
+                    "--- a/ZipExtractor.java\n"
+                    "+++ b/ZipExtractor.java\n"
+                    "@@ -5,3 +5,7 @@\n"
+                    "         String entryName = entry.getName();\n"
+                    "         File destFile = new File(baseDir, entryName);\n"
+                    "+        String rootCanonical = new File(baseDir).getCanonicalPath();\n"
+                    "+        if (!destFile.getCanonicalPath().startsWith(rootCanonical + File.separator)) {\n"
+                    "+            throw new IOException(\"Zip slip\");\n"
+                    "+        }\n"
+                    "         destFile.getParentFile().mkdirs();\n"
+                ),
+            },
+        }
+        res_java_zip = verify_grounding.verify_candidate(cand_java_zip, repo, cwe_by_id, rules)
+        self.assertTrue(res_java_zip["grounding_passed"])
+        self.assertTrue(res_java_zip["patch_hazards_cleared"])
+
+    def test_reduce_sarif_and_repo_suppression(self) -> None:
+        repo = self._init_git_repo("sarif_ignore_repo")
+        (repo / "Demo.java").write_text(
+            "public class Demo {\n"
+            "    void a() {\n"
+            "        // cwe-ignore: CWE-22\n"
+            "        new java.io.File(x);\n"
+            "    }\n"
+            "    void b() { exec(y); }\n"
+            "    void c() { sql(z); }\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        (repo / ".cwe-review-ignore.json").write_text(
+            json.dumps({"suppressions": [{"file": "Demo.java", "cwe": "CWE-78", "line": 6, "reason": "allowlisted CLI"}]}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        work = repo / ".review_work"
+        work.mkdir()
+        cands_doc = {
+            "mode": "stock",
+            "candidates": [
+                {
+                    "candidate_id": "S1",
+                    "title": "Path traversal",
+                    "severity": "MEDIUM",
+                    "confidence": 0.9,
+                    "falsifier_verdict": "CONFIRMED_STATIC",
+                    "primary_cwe": "CWE-22",
+                    "root_cause_location": {"file": "Demo.java", "symbol": "a", "start_line": 4, "end_line": 4},
+                    "reason": {"mechanism": "Demo.java 中构造 File 未做规范化边界校验。", "trigger_example": "../a", "impact": "越权读"},
+                    "solution": {"fix_guidance": "校验路径前缀"},
+                },
+                {
+                    "candidate_id": "S2",
+                    "title": "Cmd exec",
+                    "severity": "HIGH",
+                    "confidence": 0.9,
+                    "falsifier_verdict": "CONFIRMED_STATIC",
+                    "primary_cwe": "CWE-78",
+                    "root_cause_location": {"file": "Demo.java", "symbol": "b", "start_line": 6, "end_line": 6},
+                    "reason": {"mechanism": "Demo.java 中调用 exec 执行未过滤外部参数。", "trigger_example": ";id", "impact": "RCE"},
+                    "solution": {"fix_guidance": "参数白名单"},
+                },
+                {
+                    "candidate_id": "S3",
+                    "title": "SQL injection",
+                    "severity": "CRITICAL",
+                    "confidence": 0.95,
+                    "falsifier_verdict": "CONFIRMED_STATIC",
+                    "primary_cwe": "CWE-89",
+                    "root_cause_location": {"file": "Demo.java", "symbol": "c", "start_line": 7, "end_line": 7},
+                    "reason": {"mechanism": "Demo.java 中拼接 SQL 字符串未参数化查询。", "trigger_example": "' OR 1=1--", "impact": "数据泄露"},
+                    "solution": {"fix_guidance": "改用 PreparedStatement"},
+                },
+            ],
+        }
+        sarif_path = work / "review_result.sarif"
+        res = reduce_and_render.reduce_and_render(
+            candidates_doc=cands_doc,
+            intake={"mode": "stock", "languages": ["java"], "repo_root": repo.as_posix()},
+            out_md=work / "REVIEW_COMMENTS.md",
+            out_json=work / "review_result.json",
+            out_sarif=sarif_path,
+            repo_root=repo,
+            stage0_summary={"routing_tier": "deep_audit", "slice_count": 1, "timings_ms": {"total": 12.3}},
+        )
+        self.assertEqual(res["summary"]["confirmed_count"], 1)
+        self.assertEqual(res["summary"]["suppressed_count"], 2)
+        self.assertEqual(len(res["findings"][0]["fingerprint"]), 16)
+        self.assertEqual(res["telemetry"]["routing_tier"], "deep_audit")
+
+        sarif = json.loads(sarif_path.read_text(encoding="utf-8"))
+        self.assertEqual(sarif["version"], "2.1.0")
+        self.assertEqual(sarif["runs"][0]["tool"]["driver"]["name"], "cwe-code-review")
+        self.assertEqual(len(sarif["runs"][0]["results"]), 1)
+        self.assertEqual(sarif["runs"][0]["results"][0]["ruleId"], "CWE-89")
+        self.assertEqual(sarif["runs"][0]["results"][0]["partialFingerprints"]["primaryLocationLineHash"], res["findings"][0]["fingerprint"])
 
 
 if __name__ == "__main__":

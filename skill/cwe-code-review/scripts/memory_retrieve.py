@@ -10,11 +10,19 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_MEMORY_DIR = Path(__file__).resolve().parent.parent / "memory"
-TOKEN_RE = re.compile(r"[a-zA-Z0-9_]+|CWE-\d+")
+TOKEN_RE = re.compile(r"CWE-\d+|[a-zA-Z0-9_]+")
+CJK_RUN_RE = re.compile(r"[\u4e00-\u9fff]+")
 
 
 def _tokenize(text: str) -> list[str]:
-    return [t.lower() for t in TOKEN_RE.findall(text)]
+    tokens = [t.lower() for t in TOKEN_RE.findall(text)]
+    for run in CJK_RUN_RE.findall(text):
+        if len(run) == 1:
+            tokens.append(run)
+        else:
+            for idx in range(len(run) - 1):
+                tokens.append(run[idx : idx + 2])
+    return tokens
 
 
 def _bm25_rank(docs: list[dict[str, Any]], query_tokens: list[str], top_k: int, boost_cwes: set[str]) -> list[dict[str, Any]]:

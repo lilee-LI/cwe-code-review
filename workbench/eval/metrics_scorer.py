@@ -95,7 +95,7 @@ def score_cases(
     def compute_bucket(bucket_cases: list[dict[str, Any]]) -> dict[str, Any]:
         tp = fp = fn = 0
         cwe_exact = cwe_hier = 0
-        loc_file = loc_sym = loc_line = 0
+        loc_file = loc_sym = sym_gt_count = loc_line = 0
         iou_sum = 0.0
         comment_scores: list[float] = []
         repair_attempts = repair_clean = 0
@@ -132,8 +132,11 @@ def score_cases(
                 loc_file += 1
                 if loc_ok:
                     loc_line += 1
-                if sym_ok:
-                    loc_sym += 1
+                gt_sym = str((gt.get("root_cause_location") or {}).get("symbol", gt.get("symbol", ""))).strip()
+                if gt_sym:
+                    sym_gt_count += 1
+                    if sym_ok:
+                        loc_sym += 1
                 iou_sum += iou
 
                 p_cwe = str(pred.get("primary_cwe", "")).upper()
@@ -168,7 +171,7 @@ def score_cases(
             "cwe_exact_acc": round(cwe_exact / tp, 4) if tp else 0.0,
             "cwe_hierarchy_acc": round(cwe_hier / tp, 4) if tp else 0.0,
             "loc_file_acc": round(loc_file / tp, 4) if tp else 0.0,
-            "loc_symbol_acc": round(loc_sym / tp, 4) if tp else 0.0,
+            "loc_symbol_acc": round(loc_sym / sym_gt_count, 4) if sym_gt_count else None,
             "loc_line_acc": round(loc_line / tp, 4) if tp else 0.0,
             "loc_mean_iou": round(iou_sum / tp, 4) if tp else 0.0,
             "comment_score": round(sum(comment_scores) / len(comment_scores), 4) if comment_scores else 0.0,

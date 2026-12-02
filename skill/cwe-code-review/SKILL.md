@@ -24,15 +24,13 @@ description: Use when reviewing Java or C/C++ Git repositories (MR diff reviews 
 
 Run from `<SKILL_ROOT>/scripts/` against `<REPO>` with `--work-dir <REPO>/.review_work`:
 
-1. **Stage 0 — Intake & Repo Memory** (batch these deterministic commands in a single shell call):
-   - `python inspect_repo.py --repo <REPO> --mode <auto|mr|stock> --work-dir <WORK>`
-   - `python build_repo_memory.py --repo <REPO> --work-dir <WORK>`
-   - `python build_context_slice.py --repo <REPO> --work-dir <WORK>`
-   - `python static_prefilter.py --repo <REPO> --work-dir <WORK>`
-   - Retrieve targeted Playbook priors via `python memory_retrieve.py --lang <java|cpp> --query "<keywords>"`.
+1. **Stage 0 — Unified Intake, Repo Memory & Callee-Inlined Slicing** (single CLI command):
+   - `python stage0_prepare.py --repo <REPO> --mode <auto|mr|stock> [--targets <PATHS...>] --work-dir <WORK>`
+   - Produces `00_intake.json`, repo-wide `01_repo_memory.json`, callee-inlined `slices/*.txt` (`02_context_slices.json`), `02b_static_hints.json`, `02c_memory_priors.json`, and `00_stage0_summary.json` (`routing_tier`, `timings_ms`).
+   - Run `python memory_retrieve.py --lang <java|cpp> --query "<keywords>"` again on demand for specific sinks/CWEs.
 2. **Stage 1 — Dual-Track Discovery** (`references/stages/01-discovery.md`):
-   - **Track A (Bare Read)**: Inspect numbered slices in `<WORK>/slices/` (including any attached `Referenced Config` blocks) WITHOUT bug-class checklists; find logic, boundary, arithmetic, resource, and concurrency bugs.
-   - **Track B (Guided + Trace)**: Cross-check `02b_static_hints.json`, language invariant cards (`configs/cards_<lang>.json`), and `01_repo_memory.json`; trace **fatal-consumer-first** across 1-hop callers/callees.
+   - **Track A (Bare Read)**: Inspect numbered slices in `<WORK>/slices/` (including inlined callees and `Referenced Config` blocks) WITHOUT bug-class checklists; find logic, boundary, arithmetic, resource, and concurrency bugs.
+   - **Track B (Guided + Trace)**: Cross-check `02b_static_hints.json`, `02c_memory_priors.json`, invariant cards (`configs/cards_<lang>.json`), and `01_repo_memory.json`; trace **fatal-consumer-first** across 1-hop callers/callees.
    - Write merged raw candidates to `<WORK>/03_raw_candidates.json`.
 3. **Stage 2 — Independent Falsifier Gate** (`references/stages/02-falsifier.md`):
    - Evaluate every candidate in a fresh context (subagent if supported, or strict role-switch reading ONLY `<WORK>` artifacts + numbered source). Attempt to disprove via path feasibility, repo guards (`01_repo_memory.json`), MR attribution, and the **Actionable Defect Bar (Anti-Nitpick Gate: do NOT escalate style/EOF nits into CWE defects when a file is otherwise safe)**.
@@ -45,8 +43,9 @@ Run from `<SKILL_ROOT>/scripts/` against `<REPO>` with `--work-dir <REPO>/.revie
    - Write `<WORK>/04_verified_candidates.json` and run:
      `python verify_grounding.py --repo <REPO> --input <WORK>/04_verified_candidates.json --intake <WORK>/00_intake.json --output <WORK>/05_grounding_report.json`
    - Fix any grounding, diff-apply, or comment-linter failures before closeout.
-6. **Stage 5 — Canonical Reduce & Render**:
-   - `python reduce_and_render.py --candidates <WORK>/04_verified_candidates.json --grounding <WORK>/05_grounding_report.json --intake <WORK>/00_intake.json --repo <REPO> --out-md <OUT>/REVIEW_COMMENTS.md --out-json <OUT>/review_result.json`
+6. **Stage 5 — Canonical Reduce, Suppression & Render**:
+   - `python reduce_and_render.py --candidates <WORK>/04_verified_candidates.json --grounding <WORK>/05_grounding_report.json --intake <WORK>/00_intake.json --repo <REPO> --out-md <OUT>/REVIEW_COMMENTS.md --out-json <OUT>/review_result.json [--out-sarif <OUT>/review_result.sarif]`
+   - Automatically applies repo-level `.cwe-review-ignore.json` / inline `cwe-ignore:` suppressions and attaches deterministic fingerprints & Stage 0 telemetry.
 
 ## Dual-Mode Agent Execution
 
