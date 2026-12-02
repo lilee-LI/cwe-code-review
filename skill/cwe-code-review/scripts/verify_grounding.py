@@ -263,7 +263,7 @@ def verify_candidate(
                         re.search(r"\bif\s*\([^)]*(?:>=?|<=?|sizeof\s*\(|!=|==\s*NULL)", ln)
                         for ln in added_lines
                     )
-                    copy_rules = {"CPP_MEMCPY_SIZE_RISK", "CPP_STRNCPY_STRNCAT", "CPP_SPRINTF_SNPRINTF"}
+                    copy_rules = {"CPP_MEMCPY_SIZE_RISK", "CPP_STRNCPY_STRNCAT", "CPP_SPRINTF_SNPRINTF", "CPP_PTR_ADD_BOUNDS_WRAP"}
                     added_path_guard = (
                         bool(re.search(r"strchr\s*\([^)]*['\"]/['\"]|strstr\s*\([^)]*\"\.\.\"|strcmp\s*\([^)]*\"\.\.\"|getCanonicalPath|normalize\s*\(\)|startsWith\s*\(|realpath\s*\(", added_blob))
                         and bool(re.search(r"\b(?:return|throw|continue|goto)\b", added_blob))

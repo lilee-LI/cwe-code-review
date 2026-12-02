@@ -104,7 +104,7 @@
       "scope": "segment",
       "question": "XML 解析器/转换器在解析外部 XML 前，是否已禁用了 DOCTYPE 与外部通用/参数实体？",
       "applies_when": "存在 DocumentBuilderFactory、SAXParserFactory、XMLInputFactory、TransformerFactory、SchemaFactory、SAXReader、Unmarshaller",
-      "assertion": "解析不可信 XML 必须设置 disallow-doctype-decl=true 或同时禁用 external-general-entities、external-parameter-entities 及 ACCESS_EXTERNAL_DTD/SCHEMA。",
+      "assertion": "解析不可信 XML 必须设置 disallow-doctype-decl=true 或同时禁用 SUPPORT_DTD=false 与 IS_SUPPORTING_EXTERNAL_ENTITIES=false（仅设 IS_SUPPORTING_EXTERNAL_ENTITIES=false 而缺少 SUPPORT_DTD=false 仍存在 XXE/外部 DTD 风险，不可驳回）。",
       "exceptions": [
         {
           "pattern": "已显式设置 disallow-doctype-decl=true 或 SUPPORT_DTD=false + IS_SUPPORTING_EXTERNAL_ENTITIES=false",

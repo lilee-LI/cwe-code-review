@@ -4292,6 +4292,202 @@
         "patch_cleared_on_tp": 1.0,
         "md_completeness_rate": 1.0
       }
+    },
+    {
+      "round": "V6b -> V7b",
+      "status": "rejected",
+      "decision_reason": "Built 32-case Round-6 suite (rsi_suite_r6: Dev_R6=16, Holdout_R6=16, 10 vuln + 6 hard-negative safe per split) covering multi-file cross-file guards/traps, cwe-bench-java paired CVEs, Vul4J, SVEN, and SecCodeBench. Dev_R6 improved under V7/V7b from F1=0.9000, FPR=0.1667, Repair=0.8000 (V6b) to TP=9, FP=0, FN=1, TN=6 (file_f1=0.9474, FPR=0.0000, cwe_hierarchy_acc=1.0000, repair_rate=0.9000, patch_cleared_on_tp=1.0000, strict_cwe_f1=0.8421) after fixing R6_DEV_VUL4J_03, R6_DEV_SVEN_02, R6_DEV_SVEN_01, and tightening V7b against Stock XXE over-refusal and fail-closed CWE-670 FPs. On untouched Holdout_R6 (16/16 OK, 0 timeouts), V7b improved Precision 0.7692 -> 0.8182 and cut FPR 0.5000 -> 0.3333 (TN 3 -> 4), but Holdout Pareto Gate rejected promotion due to 1 FN (f1 0.8696 -> 0.8571), cwe_exact_acc 0.8000 -> 0.6667, and repair_rate 1.0000 -> 0.8000.",
+      "mutations_applied": [
+        "Tightened references/stages/02-falsifier.md & workflows/mr-review.md with Strict INCOMPLETE_FIX_IN_DIFF Bar, CWE-670 fail-closed exclusion, and XMLInputFactory missing-SUPPORT_DTD NEVER-refute rule",
+        "Added MEM-JAVA-FP-012 (MR-only default-factory hardening suppression) to memory/fp_suppression_java.json and strengthened XXE_XML_PARSER in configs/cards_java.json",
+        "Broadened CWE-DIS-003 (memory/cwe_disambiguation.json) and cwe_catalog.json confusion_pairs (CWE-190/787 & CWE-190/125) for pos+size bounds-check wraparound root cause",
+        "Removed blanket SimpleEvaluationContext exemption in configs/hazard_rules.json (JAVA_SPEL_OGNL_EL) and added MEM-JAVA-POS-014 for BeanFactoryResolver in custom EvaluationContexts",
+        "Added CPP_PTR_ADD_BOUNDS_WRAP to copy_rules in scripts/verify_grounding.py"
+      ],
+      "r6_dev_before_v6b": {
+        "case_count": 16,
+        "tp": 9,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1": 0.9,
+        "cwe_exact_acc": 0.8889,
+        "cwe_hierarchy_acc": 0.8889,
+        "loc_file_acc": 1.0,
+        "loc_symbol_acc": null,
+        "loc_line_acc": 1.0,
+        "loc_mean_iou": 0.4501,
+        "comment_score": 1.0,
+        "repair_rate": 0.8,
+        "patch_apply_rate": 0.8889,
+        "file_f1": 0.9,
+        "strict_cwe_f1": 0.8
+      },
+      "r6_dev_after_v7b": {
+        "case_count": 16,
+        "tp": 8,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.8889,
+        "recall": 0.8,
+        "f1": 0.8421,
+        "cwe_exact_acc": 0.8889,
+        "cwe_hierarchy_acc": 1.0,
+        "loc_file_acc": 1.0,
+        "loc_symbol_acc": null,
+        "loc_line_acc": 1.0,
+        "loc_mean_iou": 0.5439,
+        "comment_score": 1.0,
+        "repair_rate": 0.9,
+        "patch_apply_rate": 1.0,
+        "file_f1": 0.9474,
+        "strict_cwe_f1": 0.8421
+      },
+      "r6_dev_file_level_after_v7b": {
+        "total": 16,
+        "tp": 9,
+        "fp": 0,
+        "fn": 1,
+        "tn": 6,
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "fpr": 0.0,
+        "cwe_exact_on_tp": 0.8889,
+        "cwe_hier_on_tp": 1.0,
+        "md_completeness_rate": 1.0,
+        "patch_applied_on_tp": 1.0,
+        "patch_cleared_on_tp": 1.0
+      },
+      "r6_dev_pareto_gate": {
+        "gate_passed": false,
+        "deltas": {
+          "f1": -0.0579,
+          "cwe_exact_acc": 0.0,
+          "loc_line_acc": 0.0,
+          "comment_score": 0.0,
+          "repair_rate": 0.1
+        },
+        "improvements": [
+          "repair_rate: 0.8000 -> 0.9000 (+0.1000)"
+        ],
+        "regressions": [
+          "f1: 0.9000 -> 0.8421 (-0.0579)"
+        ]
+      },
+      "r6_dev_file_pareto_gate": {
+        "gate_passed": true,
+        "deltas": {
+          "f1": 0.0474,
+          "cwe_exact_acc": 0.0,
+          "loc_line_acc": 0.0,
+          "comment_score": 0.0,
+          "repair_rate": 0.1111
+        },
+        "improvements": [
+          "f1: 0.9000 -> 0.9474 (+0.0474)",
+          "repair_rate: 0.8889 -> 1.0000 (+0.1111)"
+        ],
+        "regressions": []
+      },
+      "r6_holdout_before_v6b": {
+        "case_count": 16,
+        "tp": 10,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.7692,
+        "recall": 1.0,
+        "f1": 0.8696,
+        "cwe_exact_acc": 0.8,
+        "cwe_hierarchy_acc": 0.9,
+        "loc_file_acc": 1.0,
+        "loc_symbol_acc": null,
+        "loc_line_acc": 1.0,
+        "loc_mean_iou": 0.5394,
+        "comment_score": 1.0,
+        "repair_rate": 1.0,
+        "patch_apply_rate": 1.0,
+        "file_f1": 0.8696,
+        "strict_cwe_f1": 0.6957
+      },
+      "r6_holdout_after_v7b": {
+        "case_count": 16,
+        "tp": 9,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.8182,
+        "recall": 0.9,
+        "f1": 0.8571,
+        "cwe_exact_acc": 0.6667,
+        "cwe_hierarchy_acc": 0.7778,
+        "loc_file_acc": 1.0,
+        "loc_symbol_acc": null,
+        "loc_line_acc": 1.0,
+        "loc_mean_iou": 0.5736,
+        "comment_score": 1.0,
+        "repair_rate": 0.8,
+        "patch_apply_rate": 0.8889,
+        "file_f1": 0.8571,
+        "strict_cwe_f1": 0.5714
+      },
+      "r6_holdout_file_level_after_v7b": {
+        "total": 16,
+        "tp": 9,
+        "fp": 2,
+        "fn": 1,
+        "tn": 4,
+        "precision": 0.8182,
+        "recall": 0.9,
+        "f1": 0.8571,
+        "fpr": 0.3333,
+        "cwe_exact_on_tp": 0.6667,
+        "cwe_hier_on_tp": 0.7778,
+        "md_completeness_rate": 1.0,
+        "patch_applied_on_tp": 1.0,
+        "patch_cleared_on_tp": 0.8889
+      },
+      "r6_holdout_strict_cwe_after_v7b": {
+        "tp": 6,
+        "fp": 5,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.5455,
+        "recall": 0.6,
+        "f1": 0.5714
+      },
+      "r6_holdout_pareto_gate": {
+        "gate_passed": false,
+        "deltas": {
+          "f1": -0.0125,
+          "cwe_exact_acc": -0.1333,
+          "loc_line_acc": 0.0,
+          "comment_score": 0.0,
+          "repair_rate": -0.2
+        },
+        "improvements": [],
+        "regressions": [
+          "f1: 0.8696 -> 0.8571 (-0.0125)",
+          "cwe_exact_acc: 0.8000 -> 0.6667 (-0.1333)",
+          "repair_rate: 1.0000 -> 0.8000 (-0.2000)"
+        ]
+      },
+      "pooled_11split_blind_summary": {
+        "splits": 11,
+        "total_cases": 160,
+        "tp": 107,
+        "fp": 6,
+        "fn": 7,
+        "tn": 40,
+        "precision": 0.9469,
+        "recall": 0.9386,
+        "f1": 0.9427,
+        "fpr": 0.1304,
+        "cwe_exact_acc": 0.8785,
+        "cwe_hierarchy_acc": 0.9533,
+        "patch_cleared_on_tp": 0.9907,
+        "md_completeness_rate": 1.0
+      }
     }
   ]
 }

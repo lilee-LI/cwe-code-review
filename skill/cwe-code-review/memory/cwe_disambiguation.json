@@ -33,10 +33,11 @@
       "cwe_ids": [
         "CWE-190",
         "CWE-191",
-        "CWE-787"
+        "CWE-787",
+        "CWE-125"
       ],
-      "summary": "算术溢出/下溢引起后续分配过小或超大拷贝：主选根因 CWE-190/CWE-191 并附带因果链",
-      "decision_rule": "若根因是 count * sz 上溢选 CWE-190；若是 len - hdr 下溢选 CWE-191；并在 related_cwe_chain 中记录 -> CWE-787。",
+      "summary": "算术溢出/回绕引起分配过小或绕过边界校验（如 pos+size<=limit）引发越界读写：主选根因 CWE-190/CWE-191 并附带因果链",
+      "decision_rule": "当根本原因是算术乘法溢出（如 count * sz）或边界校验表达式溢出/回绕（如 pos + size <= limit、offset + len <= cap 或 idx - 1 无符号下溢回绕 size_t）从而绕过上界检查并造成后续越界读（CWE-125）或写（CWE-787）时，primary_cwe 一律主选根因 CWE-190（纯下溢选 CWE-191），并在 related_cwe_chain 中记录下游 CWE-125 或 CWE-787。",
       "status": "promoted"
     },
     {

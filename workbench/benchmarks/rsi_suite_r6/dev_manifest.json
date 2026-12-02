@@ -1,0 +1,114 @@
+[
+  {
+    "case_id": "R6_DEV_XFILE_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_XFILE_01",
+    "file": "src/main/java/com/acme/web/ReportController.java"
+  },
+  {
+    "case_id": "R6_DEV_XFILE_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_XFILE_02",
+    "file": "src/main/java/com/acme/web/ExportController.java"
+  },
+  {
+    "case_id": "R6_DEV_XFILE_03",
+    "language": "cpp",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_XFILE_03",
+    "file": "src/msg_handler.cpp"
+  },
+  {
+    "case_id": "R6_DEV_XFILE_04",
+    "language": "cpp",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_XFILE_04",
+    "file": "src/pkt_handler.cpp"
+  },
+  {
+    "case_id": "R6_DEV_CWEBENCH_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_CWEBENCH_01",
+    "file": "spring-cloud-gateway-server/src/main/java/org/springframework/cloud/gateway/support/ShortcutConfigurable.java"
+  },
+  {
+    "case_id": "R6_DEV_CWEBENCH_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_CWEBENCH_02",
+    "file": "uimaj-core/src/main/java/org/apache/uima/pear/util/FileUtil.java"
+  },
+  {
+    "case_id": "R6_DEV_CWEBENCH_03",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_CWEBENCH_03",
+    "file": "one-java-agent-plugin/src/main/java/com/alibaba/oneagent/utils/IOUtils.java"
+  },
+  {
+    "case_id": "R6_DEV_VUL4J_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_VUL4J_01",
+    "file": "src/main/java/com/fasterxml/jackson/dataformat/xml/XmlFactory.java"
+  },
+  {
+    "case_id": "R6_DEV_VUL4J_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_VUL4J_02",
+    "file": "src/main/java/hudson/plugins/ccm/parser/CcmParser.java"
+  },
+  {
+    "case_id": "R6_DEV_VUL4J_03",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_VUL4J_03",
+    "file": "src/main/java/com/fasterxml/jackson/dataformat/xml/XmlFactory.java"
+  },
+  {
+    "case_id": "R6_DEV_SVEN_01",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_SVEN_01",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R6_DEV_SVEN_02",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_SVEN_02",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R6_DEV_SVEN_03",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_SVEN_03",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R6_DEV_SVEN_04",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_SVEN_04",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R6_DEV_SCB_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_SCB_01",
+    "file": "src/main/java/com/example/mapper/UserMapper.java"
+  },
+  {
+    "case_id": "R6_DEV_SCB_02",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_DEV_SCB_02",
+    "file": "src/doc_converter.c"
+  }
+]

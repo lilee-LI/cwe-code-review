@@ -602,8 +602,9 @@ class TestEndToEndPipelines(unittest.TestCase):
         c_file = repo / "path_and_copy.c"
         c_file.write_text(
             "#include <string.h>\n"
-            "int open_item(const char *base, const char *name, char *out, const char *src, size_t n) {\n"
+            "int open_item(const char *base, const char *name, char *out, char *end, const char *src, size_t n) {\n"
             "    char *p = concat_path_file(base, name);\n"
+            "    if (out + n >= end) return -1;\n"
             "    memcpy(out, src, n);\n"
             "    return p != NULL ? 0 : -1;\n"
             "}\n",
@@ -621,7 +622,7 @@ class TestEndToEndPipelines(unittest.TestCase):
             "reason": {"mechanism": "concat_path_file 直接拼接未校验 name 参数的斜杠或上级目录穿越。", "trigger_example": "../x", "impact": "路径穿越"},
             "solution": {
                 "fix_guidance": "在 concat_path_file 前拦截 '/' 与 '..'。",
-                "patch_diff": "--- a/path_and_copy.c\n+++ b/path_and_copy.c\n@@ -2,3 +2,5 @@\n int open_item(const char *base, const char *name, char *out, const char *src, size_t n) {\n+    if (!name || strchr(name, '/') != NULL || strcmp(name, \"..\") == 0) {\n+        return -1;\n+    }\n     char *p = concat_path_file(base, name);\n",
+                "patch_diff": "--- a/path_and_copy.c\n+++ b/path_and_copy.c\n@@ -2,3 +2,5 @@\n int open_item(const char *base, const char *name, char *out, char *end, const char *src, size_t n) {\n+    if (!name || strchr(name, '/') != NULL || strcmp(name, \"..\") == 0) {\n+        return -1;\n+    }\n     char *p = concat_path_file(base, name);\n",
             },
         }
         res_path = verify_grounding.verify_candidate(cand_path, repo, cwe_by_id, rules)
@@ -632,11 +633,11 @@ class TestEndToEndPipelines(unittest.TestCase):
             "candidate_id": "G-COPY",
             "primary_cwe": "CWE-787",
             "related_cwe_chain": ["CWE-787"],
-            "root_cause_location": {"file": "path_and_copy.c", "symbol": "open_item", "start_line": 4, "end_line": 4},
-            "reason": {"mechanism": "memcpy 未检查 n 是否小于目标缓冲区容量即执行拷贝。", "trigger_example": "n = 9999", "impact": "越界写"},
+            "root_cause_location": {"file": "path_and_copy.c", "symbol": "open_item", "start_line": 5, "end_line": 5},
+            "reason": {"mechanism": "memcpy 未检查 n 是否小于源长度即执行拷贝。", "trigger_example": "n = 9999", "impact": "越界写"},
             "solution": {
                 "fix_guidance": "在调用 memcpy 执行内存拷贝前先校 Length 上限，防止越界写。",
-                "patch_diff": "--- a/path_and_copy.c\n+++ b/path_and_copy.c\n@@ -3,2 +3,5 @@\n     char *p = concat_path_file(base, name);\n+    if (n >= 64) {\n+        return -1;\n+    }\n     memcpy(out, src, n);\n",
+                "patch_diff": "--- a/path_and_copy.c\n+++ b/path_and_copy.c\n@@ -4,3 +4,5 @@\n     if (out + n >= end) return -1;\n+    if (n >= 64) {\n+        return -1;\n+    }\n     memcpy(out, src, n);\n",
             },
         }
         res_copy = verify_grounding.verify_candidate(cand_copy, repo, cwe_by_id, rules)

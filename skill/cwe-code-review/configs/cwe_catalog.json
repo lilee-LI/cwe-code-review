@@ -2229,7 +2229,7 @@
         "c",
         "cpp"
       ],
-      "rule": "根因是算术乘法/加法溢出导致分配空间过小（如 malloc(n * sz)），随后 memcpy 写越界：主根因 CWE 为 CWE-190，因果链标注 CWE-190 -> CWE-787。"
+      "rule": "根因是算术乘法/加法溢出（含 malloc(n * sz) 分配过小或 pos + size <= limit 边界检验发生整数回绕绕过）导致后续 memcpy 写越界：主根因 CWE 选 CWE-190，因果链标注 CWE-190 -> CWE-787。"
     },
     {
       "pair": [
@@ -2577,6 +2577,17 @@
         "cpp"
       ],
       "rule": "当循环内未校验流读取/跳过返回值（如 0 或 -1）导致游标不推进、循环退出条件不可达引发无限循环 DoS 时，主选 CWE-835 并把 CWE-252 记入因果链。"
+    },
+    {
+      "pair": [
+        "CWE-190",
+        "CWE-125"
+      ],
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "rule": "当边界判断中的无符号/整型加减（如 pos + size <= ld 或 offset - 1 回绕为极大 size_t）因整数溢出或回绕而失效、进而导致 memcpy/指针偏移越界读时，主根因 CWE 必选 CWE-190，并将下游越界读 CWE-125 记入 related_cwe_chain。"
     }
   ]
 }

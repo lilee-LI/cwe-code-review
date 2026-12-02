@@ -132,6 +132,24 @@
       "trigger_shape": "调用 inputStream.read(buf) 后未检查返回值直接使用完整 buf；或 map.get(key).method() / optional.get() 前无空检查或 isPresent()。",
       "verification_hint": "确认上游不能保证 key 必然存在或流必定一次性读满。",
       "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-POS-014",
+      "language": "java",
+      "cwe_ids": [
+        "CWE-94",
+        "CWE-917"
+      ],
+      "tags": [
+        "spel",
+        "beanfactoryresolver",
+        "evaluationcontext",
+        "simpleevaluationcontext"
+      ],
+      "summary": "委托给 SimpleEvaluationContext 的自定义 SpEL 上下文仍暴露 BeanFactoryResolver / BeanResolver 或实例方法调用能力",
+      "trigger_shape": "自定义 EvaluationContext 虽然把 MethodResolver/TypeLocator 委托给 SimpleEvaluationContext，但重写 getBeanResolver() 返回 BeanFactoryResolver(beanFactory) 或开启 withInstanceMethods，并直接对不可信输入执行 SpelExpressionParser.parseExpression(...).getValue(ctx)。",
+      "verification_hint": "出现 SimpleEvaluationContext 不代表完全免疫 SpEL 注入/敏感 Bean 滥用，务必核查 getBeanResolver()、getMethodResolvers() 与 BeanFactory 中暴露的可调用 Bean。",
+      "status": "promoted"
     }
   ]
 }

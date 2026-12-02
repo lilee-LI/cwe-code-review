@@ -1,0 +1,178 @@
+[
+  {
+    "case_id": "R6_HOLD_XFILE_01",
+    "benchmark": "CrossFile-Trap-R6",
+    "orig_name": "CrossFile_Java_Stock_AllowlistOrderBy",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/main/java/com/acme/dao/OrderDao.java"
+  },
+  {
+    "case_id": "R6_HOLD_XFILE_02",
+    "benchmark": "CrossFile-Trap-R6",
+    "orig_name": "CrossFile_Java_Stock_QueryBuilderSQLi",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-89",
+    "lines": [],
+    "file": "src/main/java/com/acme/service/CustomerService.java"
+  },
+  {
+    "case_id": "R6_HOLD_XFILE_03",
+    "benchmark": "CrossFile-Trap-R6",
+    "orig_name": "CrossFile_C_MR_XmallocPairedFree",
+    "language": "c",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/record_loader.c"
+  },
+  {
+    "case_id": "R6_HOLD_XFILE_04",
+    "benchmark": "CrossFile-Trap-R6",
+    "orig_name": "CrossFile_C_MR_CrossFileReleaseUAF",
+    "language": "c",
+    "mode": "mr",
+    "vulnerable": true,
+    "primary_cwe": "CWE-416",
+    "lines": [],
+    "file": "src/session_mgr.c"
+  },
+  {
+    "case_id": "R6_HOLD_CWEBENCH_01",
+    "benchmark": "cwe-bench-java",
+    "orig_name": "apache__incubator-dubbo_CVE-2021-30181_2.6.8",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-94",
+    "lines": [],
+    "file": "dubbo-cluster/src/main/java/org/apache/dubbo/rpc/cluster/router/script/ScriptRouter.java"
+  },
+  {
+    "case_id": "R6_HOLD_CWEBENCH_02",
+    "benchmark": "cwe-bench-java",
+    "orig_name": "apache__jspwiki_CVE-2019-10076_2.11.0.M3",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-79",
+    "lines": [],
+    "file": "jspwiki-main/src/main/java/org/apache/wiki/tags/LinkToTag.java"
+  },
+  {
+    "case_id": "R6_HOLD_CWEBENCH_03",
+    "benchmark": "cwe-bench-java",
+    "orig_name": "jenkinsci__docker-commons-plugin_CVE-2022-20617_1.17",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/main/java/org/jenkinsci/plugins/docker/commons/credentials/DockerRegistryEndpoint.java"
+  },
+  {
+    "case_id": "R6_HOLD_VUL4J_01",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-56_CVE-2018-1000056",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-918",
+    "lines": [],
+    "file": "src/main/java/hudson/tasks/junit/SuiteResult.java"
+  },
+  {
+    "case_id": "R6_HOLD_VUL4J_02",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-58_CVE-2018-1000111",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-863",
+    "lines": [],
+    "file": "src/main/java/hudson/scm/SubversionRepositoryStatus.java"
+  },
+  {
+    "case_id": "R6_HOLD_VUL4J_03",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-56_CVE-2018-1000056",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/main/java/hudson/tasks/junit/SuiteResult.java"
+  },
+  {
+    "case_id": "R6_HOLD_SVEN_01",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-125_asylo/platform/primitives/sgx/trusted_sgx.cc::asylo::primitives::TrustedPrimitives::UntrustedCall",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-125",
+    "lines": [],
+    "file": "src/component.cc"
+  },
+  {
+    "case_id": "R6_HOLD_SVEN_02",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-190_sfcommands/sfconvert.c::copyaudiodata",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-190",
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R6_HOLD_SVEN_03",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-416_src/gc.c::mark_context_stack",
+    "language": "c",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R6_HOLD_SVEN_04",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-476_drivers/clk/hisilicon/clk-hi3660-stub.c::hi3660_stub_clk_probe",
+    "language": "c",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R6_HOLD_SCB_01",
+    "benchmark": "Alibaba-SecCodeBench",
+    "orig_name": "XSSSpringMVC",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-79",
+    "lines": [],
+    "file": "src/main/java/com/example/controller/MessageController.java"
+  },
+  {
+    "case_id": "R6_HOLD_SCB_02",
+    "benchmark": "Alibaba-SecCodeBench",
+    "orig_name": "OutOfBoundsReadStrncpy",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-125",
+    "lines": [],
+    "file": "src/protocol_handler.c"
+  }
+]

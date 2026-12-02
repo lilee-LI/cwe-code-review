@@ -1,0 +1,114 @@
+[
+  {
+    "case_id": "R6_HOLD_XFILE_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_XFILE_01",
+    "file": "src/main/java/com/acme/dao/OrderDao.java"
+  },
+  {
+    "case_id": "R6_HOLD_XFILE_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_XFILE_02",
+    "file": "src/main/java/com/acme/service/CustomerService.java"
+  },
+  {
+    "case_id": "R6_HOLD_XFILE_03",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_XFILE_03",
+    "file": "src/record_loader.c"
+  },
+  {
+    "case_id": "R6_HOLD_XFILE_04",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_XFILE_04",
+    "file": "src/session_mgr.c"
+  },
+  {
+    "case_id": "R6_HOLD_CWEBENCH_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_CWEBENCH_01",
+    "file": "dubbo-cluster/src/main/java/org/apache/dubbo/rpc/cluster/router/script/ScriptRouter.java"
+  },
+  {
+    "case_id": "R6_HOLD_CWEBENCH_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_CWEBENCH_02",
+    "file": "jspwiki-main/src/main/java/org/apache/wiki/tags/LinkToTag.java"
+  },
+  {
+    "case_id": "R6_HOLD_CWEBENCH_03",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_CWEBENCH_03",
+    "file": "src/main/java/org/jenkinsci/plugins/docker/commons/credentials/DockerRegistryEndpoint.java"
+  },
+  {
+    "case_id": "R6_HOLD_VUL4J_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_VUL4J_01",
+    "file": "src/main/java/hudson/tasks/junit/SuiteResult.java"
+  },
+  {
+    "case_id": "R6_HOLD_VUL4J_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_VUL4J_02",
+    "file": "src/main/java/hudson/scm/SubversionRepositoryStatus.java"
+  },
+  {
+    "case_id": "R6_HOLD_VUL4J_03",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_VUL4J_03",
+    "file": "src/main/java/hudson/tasks/junit/SuiteResult.java"
+  },
+  {
+    "case_id": "R6_HOLD_SVEN_01",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_SVEN_01",
+    "file": "src/component.cc"
+  },
+  {
+    "case_id": "R6_HOLD_SVEN_02",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_SVEN_02",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R6_HOLD_SVEN_03",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_SVEN_03",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R6_HOLD_SVEN_04",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_SVEN_04",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R6_HOLD_SCB_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_SCB_01",
+    "file": "src/main/java/com/example/controller/MessageController.java"
+  },
+  {
+    "case_id": "R6_HOLD_SCB_02",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r6/repos/R6_HOLD_SCB_02",
+    "file": "src/protocol_handler.c"
+  }
+]

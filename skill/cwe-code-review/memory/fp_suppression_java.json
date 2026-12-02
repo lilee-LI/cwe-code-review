@@ -179,6 +179,26 @@
       "summary": "同一方法体内单次同步打开并显式 close() 的有界文件写入不应误报为高危泄漏",
       "safe_idiom": "单次同步打开 FileWriter 并紧跟固定写入与显式 close()，无循环分配、无多分支早退跳过、无不可信路径控制时，属于风格现代化建议（可提示使用 try-with-resources），不应升格为高置信度 CWE 缺陷。",
       "status": "promoted"
+    },
+    {
+      "pattern_id": "MEM-JAVA-FP-012",
+      "language": "java",
+      "mode": "mr",
+      "cwe_ids": [
+        "CWE-611",
+        "CWE-22",
+        "CWE-78",
+        "CWE-918"
+      ],
+      "tags": [
+        "mr-security-fix",
+        "incomplete-fix-guard",
+        "default-factory",
+        "caller-injected"
+      ],
+      "summary": "仅限 MR 模式：安全修复 MR 已在改动路径完整加固默认工厂（如同时设置 SUPPORT_DTD=false 与 IS_SUPPORTING_EXTERNAL_ENTITIES=false）时，不对其余未改动重载或调用方自传参数误报 INCOMPLETE_FIX_IN_DIFF",
+      "safe_idiom": "仅在 MR Diff 确实已同时补齐 SUPPORT_DTD=FALSE + IS_SUPPORTING_EXTERNAL_ENTITIES=FALSE（或完整规范化路径/白名单校验）时抑制对其余调用方注入分支的 INCOMPLETE_FIX_IN_DIFF 误报；存量模式或缺失 SUPPORT_DTD=FALSE 时绝不适用此抑制。",
+      "status": "promoted"
     }
   ]
 }

@@ -28,7 +28,7 @@ Review a Merge Request / Pull Request / Commit diff in a complete Git repository
    Every candidate finding MUST classify its `mr_relation` honestly:
    - `INTRODUCED_BY_DIFF`: Buggy logic or missing check was directly added or modified by the MR.
    - `EXPOSED_BY_DIFF`: MR changed callers/dataflow/removed a guard, making an existing dormant path reachable/exploitable.
-   - `INCOMPLETE_FIX_IN_DIFF`: MR attempted to fix a flaw in one branch/sibling but missed another in the same scope.
+   - `INCOMPLETE_FIX_IN_DIFF`: MR attempted to fix a flaw in the modified function/branch itself, yet left a concrete bypass on that exact changed path. Do NOT escalate untouched sibling overloads/serialization hooks (`PRE_EXISTING_UNRELATED`) or explicit caller-supplied dependency paths when the changed default path was cleanly hardened.
    - `PRE_EXISTING_UNRELATED`: Bug sits in untouched code outside the MR's causal impact.
 
    In MR mode, `reduce_and_render.py` **automatically filters `PRE_EXISTING_UNRELATED`** from `REVIEW_COMMENTS.md` so MR Precision/F1 is never penalized for unrelated legacy debt.
