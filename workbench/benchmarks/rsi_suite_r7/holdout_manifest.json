@@ -1,0 +1,86 @@
+[
+  {
+    "case_id": "R7_HOLD_JAVA_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_HOLD_JAVA_01",
+    "file": "retrofit/src/main/java/retrofit2/RequestBuilder.java"
+  },
+  {
+    "case_id": "R7_HOLD_JAVA_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_HOLD_JAVA_02",
+    "file": "spring-security-oauth2/src/main/java/org/springframework/security/oauth2/client/DefaultOAuth2RequestAuthenticator.java"
+  },
+  {
+    "case_id": "R7_HOLD_JAVA_03",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_HOLD_JAVA_03",
+    "file": "src/main/java/org/apache/commons/imaging/formats/rgbe/RgbeInfo.java"
+  },
+  {
+    "case_id": "R7_HOLD_JAVA_04",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_HOLD_JAVA_04",
+    "file": "main/src/com/google/refine/importers/XmlImporter.java"
+  },
+  {
+    "case_id": "R7_HOLD_JAVA_05",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_HOLD_JAVA_05",
+    "file": "main/src/com/google/refine/importing/ImportingUtilities.java"
+  },
+  {
+    "case_id": "R7_HOLD_JAVA_06",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_HOLD_JAVA_06",
+    "file": "vertx-web/src/main/java/io/vertx/ext/web/handler/impl/StaticHandlerImpl.java"
+  },
+  {
+    "case_id": "R7_HOLD_CPP_01",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_HOLD_CPP_01",
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "R7_HOLD_CPP_02",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_HOLD_CPP_02",
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "R7_HOLD_CPP_03",
+    "language": "cpp",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_HOLD_CPP_03",
+    "file": "src/component.cc"
+  },
+  {
+    "case_id": "R7_HOLD_C_01",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_HOLD_C_01",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R7_HOLD_C_02",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_HOLD_C_02",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R7_HOLD_C_03",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_HOLD_C_03",
+    "file": "src/component.c"
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "case_id": "R7_DEV_JAVA_01",
+    "benchmark": "cwe-bench-java",
+    "orig_name": "dromara__hutool_CVE-2018-17297_4.1.11",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-22",
+    "lines": [],
+    "file": "hutool-core/src/main/java/cn/hutool/core/io/FileUtil.java"
+  },
+  {
+    "case_id": "R7_DEV_JAVA_02",
+    "benchmark": "cwe-bench-java",
+    "orig_name": "asf__commons-text_CVE-2022-42889_1.9",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-94",
+    "lines": [],
+    "file": "src/main/java/org/apache/commons/text/StringSubstitutor.java"
+  },
+  {
+    "case_id": "R7_DEV_JAVA_03",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-12_CVE-2018-17202",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-835",
+    "lines": [],
+    "file": "src/main/java/org/apache/commons/imaging/formats/jpeg/decoder/JpegDecoder.java"
+  },
+  {
+    "case_id": "R7_DEV_JAVA_04",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-61_CVE-2018-1000820",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-611",
+    "lines": [],
+    "file": "src/main/java/apoc/load/Xml.java"
+  },
+  {
+    "case_id": "R7_DEV_JAVA_05",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-79_CVE-2018-1002201",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/main/java/org/zeroturnaround/zip/ZipUtil.java"
+  },
+  {
+    "case_id": "R7_DEV_JAVA_06",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-50_CVE-2013-4378",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "javamelody-core/src/main/java/net/bull/javamelody/HtmlSessionInformationsReport.java"
+  },
+  {
+    "case_id": "R7_DEV_CPP_01",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-190_hphp/runtime/base/string-util.cpp::HPHP::StringUtil::Implode",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-190",
+    "lines": [],
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "R7_DEV_CPP_02",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-787_src/analyzer/protocol/tcp/ContentLine.cc::ContentLine_Analyzer::DoDeliverOnce",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-787",
+    "lines": [],
+    "file": "src/component.cc"
+  },
+  {
+    "case_id": "R7_DEV_CPP_03",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-125_src/core/cipher.cpp::Cipher::blowfishECB",
+    "language": "cpp",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "R7_DEV_C_01",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-416_drivers/media/tuners/tuner-xc2028.c::xc2028_set_config",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-416",
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R7_DEV_C_02",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-125_libarchive/archive_read_support_format_lha.c::lha_read_file_header_1",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-125",
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R7_DEV_C_03",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-190_ext/gd/libgd/gd_gd2.c::_gd2GetHeader",
+    "language": "c",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/component.c"
+  }
+]

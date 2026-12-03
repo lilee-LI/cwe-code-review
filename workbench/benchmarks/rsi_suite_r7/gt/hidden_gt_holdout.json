@@ -1,0 +1,134 @@
+[
+  {
+    "case_id": "R7_HOLD_JAVA_01",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-76_CVE-2018-1000850",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-22",
+    "lines": [],
+    "file": "retrofit/src/main/java/retrofit2/RequestBuilder.java"
+  },
+  {
+    "case_id": "R7_HOLD_JAVA_02",
+    "benchmark": "cwe-bench-java",
+    "orig_name": "SpringSource__spring-security-oauth_CVE-2018-1260_2.3.2.RELEASE",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-94",
+    "lines": [],
+    "file": "spring-security-oauth2/src/main/java/org/springframework/security/oauth2/client/DefaultOAuth2RequestAuthenticator.java"
+  },
+  {
+    "case_id": "R7_HOLD_JAVA_03",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-13_CVE-2018-17201",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-835",
+    "lines": [],
+    "file": "src/main/java/org/apache/commons/imaging/formats/rgbe/RgbeInfo.java"
+  },
+  {
+    "case_id": "R7_HOLD_JAVA_04",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-64_CVE-2018-20157",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-611",
+    "lines": [],
+    "file": "main/src/com/google/refine/importers/XmlImporter.java"
+  },
+  {
+    "case_id": "R7_HOLD_JAVA_05",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-65_CVE-2018-19859",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "main/src/com/google/refine/importing/ImportingUtilities.java"
+  },
+  {
+    "case_id": "R7_HOLD_JAVA_06",
+    "benchmark": "cwe-bench-java",
+    "orig_name": "vert-x3__vertx-web_CVE-2018-12542_3.5.3.CR1",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "vertx-web/src/main/java/io/vertx/ext/web/handler/impl/StaticHandlerImpl.java"
+  },
+  {
+    "case_id": "R7_HOLD_CPP_01",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-787_OpenEXR/IlmImf/ImfTiledInputFile.cpp::TiledInputFile::rawTileData",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-787",
+    "lines": [],
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "R7_HOLD_CPP_02",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-476_OpenEXR/exrmakepreview/makePreview.cpp::generatePreview",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-476",
+    "lines": [],
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "R7_HOLD_CPP_03",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-125_asylo/platform/host_call/trusted/host_calls.cc::enc_untrusted_inet_pton",
+    "language": "cpp",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/component.cc"
+  },
+  {
+    "case_id": "R7_HOLD_C_01",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-787_src/regparse.c::next_state_val",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-787",
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R7_HOLD_C_02",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-476_crypto/algif_hash.c::hash_accept",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-476",
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R7_HOLD_C_03",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-190_src/libjasper/jpc/jpc_t2cod.c::jpc_pi_nextcprl",
+    "language": "c",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/component.c"
+  }
+]

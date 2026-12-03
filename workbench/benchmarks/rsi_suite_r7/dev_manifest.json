@@ -1,0 +1,86 @@
+[
+  {
+    "case_id": "R7_DEV_JAVA_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_DEV_JAVA_01",
+    "file": "hutool-core/src/main/java/cn/hutool/core/io/FileUtil.java"
+  },
+  {
+    "case_id": "R7_DEV_JAVA_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_DEV_JAVA_02",
+    "file": "src/main/java/org/apache/commons/text/StringSubstitutor.java"
+  },
+  {
+    "case_id": "R7_DEV_JAVA_03",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_DEV_JAVA_03",
+    "file": "src/main/java/org/apache/commons/imaging/formats/jpeg/decoder/JpegDecoder.java"
+  },
+  {
+    "case_id": "R7_DEV_JAVA_04",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_DEV_JAVA_04",
+    "file": "src/main/java/apoc/load/Xml.java"
+  },
+  {
+    "case_id": "R7_DEV_JAVA_05",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_DEV_JAVA_05",
+    "file": "src/main/java/org/zeroturnaround/zip/ZipUtil.java"
+  },
+  {
+    "case_id": "R7_DEV_JAVA_06",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_DEV_JAVA_06",
+    "file": "javamelody-core/src/main/java/net/bull/javamelody/HtmlSessionInformationsReport.java"
+  },
+  {
+    "case_id": "R7_DEV_CPP_01",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_DEV_CPP_01",
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "R7_DEV_CPP_02",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_DEV_CPP_02",
+    "file": "src/component.cc"
+  },
+  {
+    "case_id": "R7_DEV_CPP_03",
+    "language": "cpp",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_DEV_CPP_03",
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "R7_DEV_C_01",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_DEV_C_01",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R7_DEV_C_02",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_DEV_C_02",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "R7_DEV_C_03",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/rsi_suite_r7/repos/R7_DEV_C_03",
+    "file": "src/component.c"
+  }
+]
