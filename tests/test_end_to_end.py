@@ -644,6 +644,36 @@ class TestEndToEndPipelines(unittest.TestCase):
         self.assertTrue(res_copy["grounding_passed"])
         self.assertTrue(res_copy["patch_hazards_cleared"])
 
+        cand_wrap_unfixed = {
+            "candidate_id": "G-WRAP-UNFIXED",
+            "primary_cwe": "CWE-190",
+            "related_cwe_chain": ["CWE-190", "CWE-787"],
+            "root_cause_location": {"file": "path_and_copy.c", "symbol": "open_item", "start_line": 4, "end_line": 4},
+            "reason": {"mechanism": "out + n >= end 指针加法在 n 较大时存在未定义回绕风险。", "trigger_example": "n = SIZE_MAX", "impact": "越界写"},
+            "solution": {
+                "fix_guidance": "改用指针差值 (size_t)(end - out) <= n 比较长度，避免指针加法回绕。",
+                "patch_diff": "--- a/path_and_copy.c\n+++ b/path_and_copy.c\n@@ -3,3 +3,5 @@\n     char *p = concat_path_file(base, name);\n+    if (out == NULL) {\n+        return -1;\n+    }\n     if (out + n >= end) return -1;\n",
+            },
+        }
+        res_wrap_unfixed = verify_grounding.verify_candidate(cand_wrap_unfixed, repo, cwe_by_id, rules)
+        self.assertTrue(res_wrap_unfixed["grounding_passed"])
+        self.assertFalse(res_wrap_unfixed["patch_hazards_cleared"])
+
+        cand_wrap_fixed = {
+            "candidate_id": "G-WRAP-FIXED",
+            "primary_cwe": "CWE-190",
+            "related_cwe_chain": ["CWE-190", "CWE-787"],
+            "root_cause_location": {"file": "path_and_copy.c", "symbol": "open_item", "start_line": 4, "end_line": 4},
+            "reason": {"mechanism": "out + n >= end 指针加法在 n 较大时存在未定义回绕风险。", "trigger_example": "n = SIZE_MAX", "impact": "越界写"},
+            "solution": {
+                "fix_guidance": "改用指针差值 (size_t)(end - out) <= n 比较长度，避免指针加法回绕。",
+                "patch_diff": "--- a/path_and_copy.c\n+++ b/path_and_copy.c\n@@ -3,3 +3,3 @@\n     char *p = concat_path_file(base, name);\n-    if (out + n >= end) return -1;\n+    if (out == NULL || end < out || (size_t)(end - out) <= n) return -1;\n     memcpy(out, src, n);\n",
+            },
+        }
+        res_wrap_fixed = verify_grounding.verify_candidate(cand_wrap_fixed, repo, cwe_by_id, rules)
+        self.assertTrue(res_wrap_fixed["grounding_passed"])
+        self.assertTrue(res_wrap_fixed["patch_hazards_cleared"])
+
         java_zip = repo / "ZipExtractor.java"
         java_zip.write_text(
             "import java.io.*;\n"
@@ -761,6 +791,52 @@ class TestEndToEndPipelines(unittest.TestCase):
         self.assertEqual(len(sarif["runs"][0]["results"]), 1)
         self.assertEqual(sarif["runs"][0]["results"][0]["ruleId"], "CWE-89")
         self.assertEqual(sarif["runs"][0]["results"][0]["partialFingerprints"]["primaryLocationLineHash"], res["findings"][0]["fingerprint"])
+
+    def test_memory_retrieve_mode_filter(self) -> None:
+        mem_dir = self.tmp_dir / "mem_mode_test"
+        mem_dir.mkdir(parents=True, exist_ok=True)
+        (mem_dir / "fp_suppression_java.json").write_text(
+            json.dumps(
+                {
+                    "entries": [
+                        {
+                            "pattern_id": "MEM-TEST-MR-ONLY",
+                            "language": "java",
+                            "mode": "mr",
+                            "cwe_ids": ["CWE-611"],
+                            "tags": ["xml", "mr-security-fix"],
+                            "summary": "MR only factory suppression",
+                            "safe_idiom": "Only applies in MR mode.",
+                            "status": "promoted",
+                        },
+                        {
+                            "pattern_id": "MEM-TEST-GENERAL",
+                            "language": "java",
+                            "cwe_ids": ["CWE-611"],
+                            "tags": ["xml", "disallow-doctype-decl"],
+                            "summary": "General disallow-doctype-decl suppression",
+                            "safe_idiom": "Applies in both mr and stock modes.",
+                            "status": "promoted",
+                        },
+                    ]
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
+        stock_res = memory_retrieve.retrieve_memory("java", query="xml disallow-doctype-decl", cwe="CWE-611", mode="stock", memory_dir=mem_dir)
+        stock_ids = [e["pattern_id"] for e in stock_res["fp_suppression"]]
+        self.assertEqual(stock_ids, ["MEM-TEST-GENERAL"])
+
+        mr_res = memory_retrieve.retrieve_memory("java", query="xml disallow-doctype-decl", cwe="CWE-611", mode="mr", memory_dir=mem_dir)
+        mr_ids = {e["pattern_id"] for e in mr_res["fp_suppression"]}
+        self.assertEqual(mr_ids, {"MEM-TEST-MR-ONLY", "MEM-TEST-GENERAL"})
+
+        all_res = memory_retrieve.retrieve_memory("java", query="xml disallow-doctype-decl", cwe="CWE-611", memory_dir=mem_dir)
+        all_ids = {e["pattern_id"] for e in all_res["fp_suppression"]}
+        self.assertEqual(all_ids, {"MEM-TEST-MR-ONLY", "MEM-TEST-GENERAL"})
 
 
 if __name__ == "__main__":

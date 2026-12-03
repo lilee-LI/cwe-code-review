@@ -82,8 +82,10 @@ def retrieve_memory(
     cwe: str = "",
     top_k: int = 5,
     memory_dir: Path = DEFAULT_MEMORY_DIR,
+    mode: str = "all",
 ) -> dict[str, Any]:
     lang_norm = "cpp" if language.lower() in {"c", "cpp", "c++"} else "java"
+    mode_norm = (mode or "all").strip().lower()
     q_text = f"{query} {sinks} {cwe}".strip()
     q_tokens = _tokenize(q_text)
     boost_cwes = {c.strip().upper() for c in re.findall(r"CWE-\d+", cwe.upper())}
@@ -93,7 +95,15 @@ def retrieve_memory(
         if not path.is_file():
             return []
         data = json.loads(path.read_text(encoding="utf-8"))
-        return [e for e in data.get("entries", []) if e.get("status", "promoted") == "promoted"]
+        entries: list[dict[str, Any]] = []
+        for e in data.get("entries", []):
+            if e.get("status", "promoted") != "promoted":
+                continue
+            entry_mode = str(e.get("mode") or "all").strip().lower()
+            if mode_norm != "all" and entry_mode not in {"all", "both", mode_norm}:
+                continue
+            entries.append(e)
+        return entries
 
     pos_docs = load_entries(f"positive_patterns_{lang_norm}.json")
     fp_docs = load_entries(f"fp_suppression_{lang_norm}.json")
@@ -103,6 +113,7 @@ def retrieve_memory(
     return {
         "schema_version": 1,
         "language": lang_norm,
+        "mode": mode_norm,
         "query": q_text,
         "positive_patterns": _bm25_rank(pos_docs, q_tokens, top_k, boost_cwes),
         "fp_suppression": _bm25_rank(fp_docs, q_tokens, top_k, boost_cwes),
@@ -119,9 +130,10 @@ def main() -> int:
     parser.add_argument("--cwe", default="")
     parser.add_argument("--top-k", default=5, type=int)
     parser.add_argument("--memory-dir", default=DEFAULT_MEMORY_DIR, type=Path)
+    parser.add_argument("--mode", default="all", choices=["all", "mr", "stock"])
     args = parser.parse_args()
 
-    result = retrieve_memory(args.lang, args.query, args.sinks, args.cwe, args.top_k, args.memory_dir)
+    result = retrieve_memory(args.lang, args.query, args.sinks, args.cwe, args.top_k, args.memory_dir, mode=args.mode)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 

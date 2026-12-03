@@ -251,9 +251,20 @@ def verify_candidate(
                 ]
                 before_near = [h for h in before_hits if isinstance(start_line, int) and abs(h["line"] - start_line) <= 8]
                 after_near = [h for h in after_hits if isinstance(start_line, int) and abs(h["line"] - start_line) <= 12]
-                if before_near and len(after_near) < len(before_near):
+                anchor_before = [
+                    h for h in before_hits
+                    if isinstance(start_line, int) and start_line <= h["line"] <= (end_line or start_line)
+                ]
+                if anchor_before:
+                    anchor_rules = {h.get("rule_id") for h in anchor_before}
+                    before_scope = [h for h in before_near if h.get("rule_id") in anchor_rules]
+                    after_scope = [h for h in after_near if h.get("rule_id") in anchor_rules]
+                else:
+                    before_scope = before_near
+                    after_scope = after_near
+                if before_scope and len(after_scope) < len(before_scope):
                     patch_hazards_cleared = True
-                elif before_near and len(after_near) >= len(before_near):
+                elif before_scope and len(after_scope) >= len(before_scope):
                     added_lines = [
                         ln[1:] for ln in patch_diff.splitlines()
                         if ln.startswith("+") and not ln.startswith("+++")
@@ -263,15 +274,15 @@ def verify_candidate(
                         re.search(r"\bif\s*\([^)]*(?:>=?|<=?|sizeof\s*\(|!=|==\s*NULL)", ln)
                         for ln in added_lines
                     )
-                    copy_rules = {"CPP_MEMCPY_SIZE_RISK", "CPP_STRNCPY_STRNCAT", "CPP_SPRINTF_SNPRINTF", "CPP_PTR_ADD_BOUNDS_WRAP"}
+                    copy_rules = {"CPP_MEMCPY_SIZE_RISK", "CPP_STRNCPY_STRNCAT", "CPP_SPRINTF_SNPRINTF"}
                     added_path_guard = (
                         bool(re.search(r"strchr\s*\([^)]*['\"]/['\"]|strstr\s*\([^)]*\"\.\.\"|strcmp\s*\([^)]*\"\.\.\"|getCanonicalPath|normalize\s*\(\)|startsWith\s*\(|realpath\s*\(", added_blob))
                         and bool(re.search(r"\b(?:return|throw|continue|goto)\b", added_blob))
                     )
                     path_rules = {"C_PATH_CONCAT_HELPER", "JAVA_PATH_FILE_JOIN", "JAVA_ZIP_ENTRY_NAME"}
                     if (
-                        (added_bounds_guard and all(h.get("rule_id") in copy_rules for h in after_near))
-                        or (added_path_guard and all(h.get("rule_id") in path_rules for h in after_near))
+                        (added_bounds_guard and all(h.get("rule_id") in copy_rules for h in after_scope))
+                        or (added_path_guard and all(h.get("rule_id") in path_rules for h in after_scope))
                     ):
                         patch_hazards_cleared = True
                     else:

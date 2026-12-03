@@ -87,6 +87,7 @@ def run_stage0(
     cwe_str = " ".join(hint_cwes)
 
     detected_langs = sorted({"cpp" if l in {"c", "cpp"} else "java" for l in intake.get("languages", [])}) or ["java", "cpp"]
+    mode_val = intake.get("mode", "all")
     for lg in detected_langs:
         if hint_cwes:
             retrieved = memory_retrieve.retrieve_memory(
@@ -95,10 +96,12 @@ def run_stage0(
                 sinks=cwe_str,
                 cwe=cwe_str,
                 top_k=5,
+                mode=mode_val,
             )
             priors_by_lang[lg] = {
                 "schema_version": retrieved.get("schema_version", 1),
                 "language": retrieved.get("language", lg),
+                "mode": retrieved.get("mode", mode_val),
                 "query": retrieved.get("query", query_str),
                 "positive_patterns": retrieved.get("positive_patterns", []),
                 "cwe_disambiguation": retrieved.get("cwe_disambiguation", []),
@@ -107,6 +110,7 @@ def run_stage0(
             priors_by_lang[lg] = {
                 "schema_version": 1,
                 "language": lg,
+                "mode": mode_val,
                 "query": query_str,
                 "positive_patterns": [],
                 "cwe_disambiguation": [],
@@ -114,6 +118,7 @@ def run_stage0(
     priors_doc = {
         "schema_version": 1,
         "artifact_kind": "stage0_memory_priors",
+        "mode": mode_val,
         "query": query_str,
         "hint_cwes": hint_cwes,
         "by_language": priors_by_lang,

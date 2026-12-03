@@ -160,7 +160,9 @@
         "java"
       ],
       "pattern": "(?:parseExpression\\s*\\(|Ognl\\.getValue\\s*\\(|ScriptEngineManager|GroovyShell)",
-      "negative_patterns": [],
+      "negative_patterns": [
+        "SimpleEvaluationContext"
+      ],
       "severity": "CRITICAL",
       "cwe_hints": [
         "CWE-94",
