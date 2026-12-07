@@ -1,0 +1,178 @@
+[
+  {
+    "case_id": "OOD2_JAVA_01",
+    "benchmark": "cwe-bench-java",
+    "orig_name": "square__retrofit_CVE-2018-1000850_2.4.0",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-22",
+    "lines": [],
+    "file": "retrofit/src/main/java/retrofit2/RequestBuilder.java"
+  },
+  {
+    "case_id": "OOD2_JAVA_02",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-24_CVE-2016-6798",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-611",
+    "lines": [],
+    "file": "bundles/extensions/xss/src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java"
+  },
+  {
+    "case_id": "OOD2_JAVA_03",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-48_CVE-2018-1000531",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-20",
+    "lines": [],
+    "file": "src/main/java/org/primeframework/jwt/JWTDecoder.java"
+  },
+  {
+    "case_id": "OOD2_JAVA_04",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-22_CVE-2016-6802",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-284",
+    "lines": [],
+    "file": "web/src/main/java/org/apache/shiro/web/util/WebUtils.java"
+  },
+  {
+    "case_id": "OOD2_JAVA_05",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-38_CVE-2014-4172",
+    "language": "java",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-74",
+    "lines": [],
+    "file": "cas-client-core/src/main/java/org/jasig/cas/client/validation/AbstractUrlBasedTicketValidator.java"
+  },
+  {
+    "case_id": "OOD2_JAVA_06",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-11_CVE-2014-0050",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/main/java/org/apache/commons/fileupload/FileUploadBase.java"
+  },
+  {
+    "case_id": "OOD2_JAVA_07",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-49_CVE-2018-1000125",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/main/java/org/primeframework/jwt/JWTDecoder.java"
+  },
+  {
+    "case_id": "OOD2_JAVA_08",
+    "benchmark": "Vul4J",
+    "orig_name": "VUL4J-57_CVE-2018-1000089",
+    "language": "java",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/main/java/org/jenkinsci/plugins/workflow/support/steps/build/BuildTriggerStepExecution.java"
+  },
+  {
+    "case_id": "OOD2_CPP_01",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-22_src/WebModules.cpp::CWebSock::GetSkinPath",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-22",
+    "lines": [],
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "OOD2_CPP_02",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-416_src/milkyplay/PlayerGeneric.cpp::PlayerGeneric::~PlayerGeneric",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-416",
+    "lines": [],
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "OOD2_CPP_03",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-787_src/parse/scanner.cc::re2c::Scanner::fill",
+    "language": "cpp",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-787",
+    "lines": [],
+    "file": "src/component.cc"
+  },
+  {
+    "case_id": "OOD2_CPP_04",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-476_Source/C++/Core/Ap4HdlrAtom.cpp::AP4_HdlrAtom::AP4_HdlrAtom",
+    "language": "cpp",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "OOD2_C_01",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-190_src/cmscgats.c::AllocateDataSet",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-190",
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "OOD2_C_02",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-416_server/core.c::ap_limit_section",
+    "language": "c",
+    "mode": "stock",
+    "vulnerable": true,
+    "primary_cwe": "CWE-416",
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "OOD2_C_03",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-22_device-linux.c::set_interface_var",
+    "language": "c",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "OOD2_C_04",
+    "benchmark": "ETH-SRI-SVEN",
+    "orig_name": "CWE-787_jbig2_image.c::jbig2_image_compose",
+    "language": "c",
+    "mode": "mr",
+    "vulnerable": false,
+    "primary_cwe": null,
+    "lines": [],
+    "file": "src/component.c"
+  }
+]

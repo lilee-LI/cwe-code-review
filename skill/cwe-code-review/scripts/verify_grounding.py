@@ -238,26 +238,55 @@ def verify_candidate(
                     h for h in scan_lines_with_rules(patched_lines, fix_lang, rules, fix_file)
                     if not h.get("cwe_hints") or (set(h.get("cwe_hints", [])) & relevant_cwes)
                 ]
-                centers = alt["mr_lines"] if alt else [start_line] if isinstance(start_line,int) else []
-                before_near = [h for h in before_hits if any(abs(h["line"] - n)<=8 for n in centers)]
-                after_near = [h for h in after_hits if any(abs(h["line"] - n)<=12 for n in centers)]
-                anchor_before = [
-                    h for h in before_hits
-                    if (h["line"] in centers if alt else isinstance(start_line,int) and start_line <= h["line"] <= (end_line or start_line))
-                ]
+                removed_orig_lines: set[int] = set()
+                cur_old = 0
+                in_hunk = False
+                for raw_ln in patch_diff.splitlines():
+                    hm = re.match(r"^@@ -(\d+)(?:,\d+)? \+\d+(?:,\d+)? @@", raw_ln)
+                    if hm:
+                        cur_old = int(hm.group(1))
+                        in_hunk = True
+                    elif in_hunk and raw_ln.startswith("-") and not raw_ln.startswith("---"):
+                        removed_orig_lines.add(cur_old)
+                        cur_old += 1
+                    elif in_hunk and raw_ln.startswith(" "):
+                        cur_old += 1
+
+                centers = alt["mr_lines"] if alt else [start_line] if isinstance(start_line, int) else []
+                span_lines = set(range(start_line, (end_line or start_line) + 1)) if isinstance(start_line, int) else set()
+                sink_obj = cand.get("sink_location")
+                if not alt and isinstance(sink_obj, dict) and sink_obj.get("file") == fix_file and isinstance(sink_obj.get("start_line"), int):
+                    span_lines.add(sink_obj["start_line"])
+                anchor_lines = set(centers) if alt else (span_lines | removed_orig_lines)
+                if (
+                    not alt
+                    and removed_orig_lines
+                    and (removed_orig_lines & span_lines)
+                    and not any(h["line"] in removed_orig_lines for h in before_hits)
+                    and not any(h["line"] in touched_lines for h in after_hits)
+                ):
+                    anchor_lines = set(removed_orig_lines)
+
+                before_near = [h for h in before_hits if any(abs(h["line"] - n) <= 8 for n in centers)]
+                after_near = [h for h in after_hits if any(abs(h["line"] - n) <= 12 for n in centers)]
+                anchor_before = [h for h in before_hits if h["line"] in anchor_lines]
                 if anchor_before:
                     anchor_rules = {h.get("rule_id") for h in anchor_before}
                     before_scope = [h for h in before_near if h.get("rule_id") in anchor_rules]
                     after_scope = [h for h in after_near if h.get("rule_id") in anchor_rules]
                 else:
-                    before_scope = before_near
-                    after_scope = after_near
+                    before_scope = []
+                    after_scope = []
                 if before_scope and len(after_scope) < len(before_scope):
                     patch_hazards_cleared = True
                 elif before_scope and len(after_scope) >= len(before_scope):
                     added_lines = [
                         ln[1:] for ln in patch_diff.splitlines()
                         if ln.startswith("+") and not ln.startswith("+++")
+                    ]
+                    removed_lines = [
+                        ln[1:] for ln in patch_diff.splitlines()
+                        if ln.startswith("-") and not ln.startswith("---")
                     ]
                     added_blob = "\n".join(added_lines)
                     added_bounds_guard = any(
@@ -270,9 +299,22 @@ def verify_candidate(
                         and bool(re.search(r"\b(?:return|throw|continue|goto)\b", added_blob))
                     )
                     path_rules = {"C_PATH_CONCAT_HELPER", "JAVA_PATH_FILE_JOIN", "JAVA_ZIP_ENTRY_NAME"}
+                    uaf_rules = {"CPP_FREE_DANGLING_UAF"}
+                    free_del_re = re.compile(r"\b(?:free\s*\(|delete\s*(?:\[\s*\])?\s+[A-Za-z_])")
+                    uaf_relocated_or_nulled = (
+                        (
+                            any(free_del_re.search(ln) for ln in removed_lines)
+                            and (
+                                not any(h["line"] in removed_orig_lines for h in after_scope)
+                                or any(re.search(r"=\s*(?:NULL|nullptr)\b", ln) for ln in added_lines)
+                            )
+                        )
+                        or any(re.search(r"=\s*(?:NULL|nullptr)\b", ln) for ln in added_lines)
+                    )
                     if (
                         (added_bounds_guard and all(h.get("rule_id") in copy_rules for h in after_scope))
                         or (added_path_guard and all(h.get("rule_id") in path_rules for h in after_scope))
+                        or (uaf_relocated_or_nulled and all(h.get("rule_id") in uaf_rules for h in after_scope))
                     ):
                         patch_hazards_cleared = True
                     else:

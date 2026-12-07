@@ -23,6 +23,21 @@ def _strip_comments_preserve_lines(lines: list[str]) -> list[str]:
     while i < n:
         ch = text[i]
         nxt = text[i + 1] if i + 1 < n else ""
+        if ch in ('"', "'"):
+            quote = ch
+            i += 1
+            while i < n:
+                if text[i] == "\\":
+                    i += 2
+                    continue
+                if text[i] == "\n":
+                    i += 1
+                    break
+                if text[i] == quote:
+                    i += 1
+                    break
+                i += 1
+            continue
         if ch == "/" and nxt == "/":
             while i < n and text[i] != "\n":
                 out[i] = " "

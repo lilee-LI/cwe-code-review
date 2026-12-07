@@ -1,0 +1,114 @@
+[
+  {
+    "case_id": "OOD2_JAVA_01",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_JAVA_01",
+    "file": "retrofit/src/main/java/retrofit2/RequestBuilder.java"
+  },
+  {
+    "case_id": "OOD2_JAVA_02",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_JAVA_02",
+    "file": "bundles/extensions/xss/src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java"
+  },
+  {
+    "case_id": "OOD2_JAVA_03",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_JAVA_03",
+    "file": "src/main/java/org/primeframework/jwt/JWTDecoder.java"
+  },
+  {
+    "case_id": "OOD2_JAVA_04",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_JAVA_04",
+    "file": "web/src/main/java/org/apache/shiro/web/util/WebUtils.java"
+  },
+  {
+    "case_id": "OOD2_JAVA_05",
+    "language": "java",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_JAVA_05",
+    "file": "cas-client-core/src/main/java/org/jasig/cas/client/validation/AbstractUrlBasedTicketValidator.java"
+  },
+  {
+    "case_id": "OOD2_JAVA_06",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_JAVA_06",
+    "file": "src/main/java/org/apache/commons/fileupload/FileUploadBase.java"
+  },
+  {
+    "case_id": "OOD2_JAVA_07",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_JAVA_07",
+    "file": "src/main/java/org/primeframework/jwt/JWTDecoder.java"
+  },
+  {
+    "case_id": "OOD2_JAVA_08",
+    "language": "java",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_JAVA_08",
+    "file": "src/main/java/org/jenkinsci/plugins/workflow/support/steps/build/BuildTriggerStepExecution.java"
+  },
+  {
+    "case_id": "OOD2_CPP_01",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_CPP_01",
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "OOD2_CPP_02",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_CPP_02",
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "OOD2_CPP_03",
+    "language": "cpp",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_CPP_03",
+    "file": "src/component.cc"
+  },
+  {
+    "case_id": "OOD2_CPP_04",
+    "language": "cpp",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_CPP_04",
+    "file": "src/component.cpp"
+  },
+  {
+    "case_id": "OOD2_C_01",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_C_01",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "OOD2_C_02",
+    "language": "c",
+    "mode": "stock",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_C_02",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "OOD2_C_03",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_C_03",
+    "file": "src/component.c"
+  },
+  {
+    "case_id": "OOD2_C_04",
+    "language": "c",
+    "mode": "mr",
+    "repo": "D:/lxm/code/cwe-code-review/workbench/benchmarks/ood_suite_v2/repos/OOD2_C_04",
+    "file": "src/component.c"
+  }
+]
