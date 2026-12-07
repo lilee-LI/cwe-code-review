@@ -24,6 +24,10 @@ COST = re.compile(r"\b(copyOf|copyOfRange|copy|clone|toList|toArray|collect|sort
                   r"push_back|emplace_back|reserve|resize|findAll\w*|loadAll\w*|getAll\w*|"
                   r"fetch\w*|query\w*|executeQuery|readAll\w*|saveAll\w*|request\w*|join|scan\w*)\s*\(")
 MATERIALIZE = re.compile(r"\b(?:copyOf|copyOfRange|copy|clone|toList|toArray|collect|sorted|sort|stable_sort)\s*\(")
+CONTENTION = re.compile(
+    r"\b(?:synchronized|computeIfAbsent|compute|merge|lock_guard|unique_lock|scoped_lock|"
+    r"pthread_mutex_lock|ReentrantLock|ReadWriteLock|emplace_hint|lower_bound)\b"
+)
 CONTROL = re.compile(r"\b(if|else|case|switch|catch|assert\w*|require\w*|limit|min|max)\b")
 COMMON = set("if else for while switch catch try synchronized return throw sizeof static_cast reinterpret_cast "
              "get set is size length equals add remove put of min max sort copy copyOf toList stream collect "
@@ -82,8 +86,8 @@ def source_units(repo, intake, slices, max_files, max_index_bytes):
 
 def evidence_score(text, focus):
     if focus=="performance":
-        return (6*bool(MATERIALIZE.search(text))+4*bool(COST.search(text))+3*bool(LOOP.search(text))
-                +2*bool(TYPE.search(text))+bool(CALL.search(text)))
+        return (6*bool(MATERIALIZE.search(text))+4*bool(COST.search(text))+4*bool(CONTENTION.search(text))
+                +3*bool(LOOP.search(text))+2*bool(TYPE.search(text))+bool(CALL.search(text)))
     return (3*bool(re.search(r"\b(if|else|case|switch|catch|finally|synchronized)\b",text))
             +3*bool(STATE.search(text))+2*bool(re.search(r"\b(return|throw)\b",text))+bool(CALL.search(text)))
 

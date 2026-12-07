@@ -326,6 +326,7 @@ def inspect_repository(
 
     has_git = tools_available["git"] and (repo / ".git").exists()
     requested_range = base is not None or head is not None
+    base_sha: str | None = None
     head_sha, source_repo = None, repo
     if diff_file is not None:
         diff_text = diff_file.read_text(encoding="utf-8", errors="strict")
@@ -402,6 +403,7 @@ def inspect_repository(
         "schema_version": 1,
         "artifact_kind": "repo_intake",
         "repo_root": repo.as_posix(),
+        "base_commit": base_sha,
         "head_commit": head_sha,
         "source_snapshot": snapshot,
         "mode": resolved_mode,

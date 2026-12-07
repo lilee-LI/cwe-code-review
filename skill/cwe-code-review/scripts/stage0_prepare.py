@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -180,6 +181,8 @@ def run_stage0(
             raise ValueError("--ordinary-paths requires a merge request or commit comparison")
         from ordinary_review_paths import build as build_ordinary_paths
         from ordinary_discovery_packets import build_packets
+        from ordinary_perf_probes import scan_repo as scan_perf_probes
+        from ordinary_return_consumers import build as build_return_consumers
         started = time.monotonic()
         paths = build_ordinary_paths(repo, intake, slices_manifest, work_dir)
         inputs = build_packets(repo, intake, work_dir)
@@ -189,6 +192,33 @@ def run_stage0(
         summary["ordinary_input_coverage"] = inputs["coverage"]
         summary["artifacts"]["ordinary_discovery"] = (work_dir / "ordinary_discovery/index.json").as_posix()
         timings_ms["ordinary_paths"] = round((time.monotonic() - started) * 1000, 2)
+
+        t_probes = time.monotonic()
+        probes = scan_perf_probes(repo, intake, work_dir)
+        summary["ordinary_perf_probes"] = {"probe_count": probes["probe_count"], "by_category": probes["by_category"]}
+        summary["artifacts"]["ordinary_perf_probes"] = (work_dir / "ordinary_discovery/perf_probes.json").as_posix()
+        timings_ms["ordinary_perf_probes"] = round((time.monotonic() - t_probes) * 1000, 2)
+
+        base_sha = str(intake.get("base_commit") or "")
+        head_sha = str(intake.get("head_commit") or "")
+        if re.fullmatch(r"[a-fA-F0-9]{7,64}", base_sha) and re.fullmatch(r"[a-fA-F0-9]{7,64}", head_sha):
+            t_rc = time.monotonic()
+            rc_wire, rc_idx = build_return_consumers(repo, base_sha, head_sha)
+            rc_dir = work_dir / "return_consumers"
+            rc_dir.mkdir(parents=True, exist_ok=True)
+            (rc_dir / "source.txt").write_bytes(rc_wire)
+            (rc_dir / "index.json").write_text(json.dumps(rc_idx, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            summary["ordinary_return_consumers"] = {
+                "owners": len(rc_idx["owners"]),
+                "delivered_consumers": len(rc_idx["delivered_consumers"]),
+                "source_bytes": rc_idx["source_bytes"],
+                "source_sha256": rc_idx["source_sha256"],
+            }
+            summary["artifacts"]["ordinary_return_consumers"] = (rc_dir / "index.json").as_posix()
+            summary["artifacts"]["ordinary_return_consumers_source"] = (rc_dir / "source.txt").as_posix()
+            timings_ms["ordinary_return_consumers"] = round((time.monotonic() - t_rc) * 1000, 2)
+        else:
+            summary["ordinary_return_consumers"] = {"skipped": "no_pinned_commit_range"}
         timings_ms["total"] = round(sum(v for k,v in timings_ms.items() if k != "total"), 2)
     (work_dir / "00_stage0_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return summary
