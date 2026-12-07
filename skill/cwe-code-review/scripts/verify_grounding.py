@@ -20,6 +20,7 @@ import sys
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 from patch_check import business_edit_diff, candidate_digest, source_path, verify_patch, verify_equivalent_edits
+from ordinary_delivery import collect_json_files
 from ordinary_fix_target import header_target, checked_scope
 from ordinary_claim_check import check_patch_behavior
 from static_prefilter import scan_lines_with_rules  # noqa: E402
@@ -375,7 +376,8 @@ def verify_all(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", required=True, type=Path)
-    parser.add_argument("--input", required=True, type=Path, help="Candidates JSON file")
+    parser.add_argument("--work-dir", default=None, type=Path, help="Work directory for standard Stage 4 artifact auto-discovery")
+    parser.add_argument("--input", default=None, type=Path, help="Candidates JSON file")
     parser.add_argument("--intake", default=None, type=Path)
     parser.add_argument("--catalog", default=DEFAULT_CATALOG_PATH, type=Path)
     parser.add_argument("--rules", default=DEFAULT_RULES_PATH, type=Path)
@@ -387,11 +389,24 @@ def main() -> int:
     parser.add_argument("--patch-behavior-record", type=Path, action="append", default=[])
     args = parser.parse_args()
 
-    cands = json.loads(args.input.read_text(encoding="utf-8"))
-    intake = json.loads(args.intake.read_text(encoding="utf-8")) if args.intake and args.intake.is_file() else None
-    out = args.output or (args.input.parent / "05_grounding_report.json")
+    if args.work_dir is not None:
+        work_dir = args.work_dir
+        input_path = args.input or (work_dir / "04_verified_candidates.json")
+        intake_path = args.intake or (work_dir / "00_intake.json" if (work_dir / "00_intake.json").is_file() else None)
+        out = args.output or (work_dir / "05_grounding_report.json")
+        patch_behavior_paths = collect_json_files(args.patch_behavior_record, work_dir / "patch_behavior")
+    else:
+        if args.input is None:
+            parser.error("--input is required unless --work-dir is provided")
+        input_path = args.input
+        intake_path = args.intake
+        out = args.output or (input_path.parent / "05_grounding_report.json")
+        patch_behavior_paths = list(args.patch_behavior_record)
+
+    cands = json.loads(input_path.read_text(encoding="utf-8"))
+    intake = json.loads(intake_path.read_text(encoding="utf-8")) if intake_path and intake_path.is_file() else None
     report = verify_all(args.repo, cands, intake, args.catalog, args.rules, out, args.allow_equivalent_edits,
-                        args.allow_ordinary_cross_file_fix,[p.read_bytes() for p in args.patch_behavior_record])
+                        args.allow_ordinary_cross_file_fix, [p.read_bytes() for p in patch_behavior_paths])
     print(json.dumps({
         "total_candidates": report["total_candidates"],
         "passed_count": report["passed_count"],
