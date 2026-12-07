@@ -7,11 +7,15 @@ Review a Merge Request / Pull Request / Commit diff in a complete Git repository
 
 ## Step-by-Step Protocol
 
+For a disputed cross-file business outcome or operation count, follow [Rechecking ordinary business and performance findings](../stages/ordinary-evidence.md) when additional source or a local observation can decide it. Keep the original and subsequent decisions separately.
+
+When the requested scope includes cross-file business behavior or performance, use `stage0_prepare.py --ordinary-paths` with the same review range. Send `ordinary_discovery/business.txt` and `ordinary_discovery/performance.txt` to their respective readers. The index distinguishes primary change coverage across both packets from optional navigation and names any overflow. [Ordinary discovery](../stages/ordinary-discovery.md) describes how to read the producer, decision and consumer together and keep distinct reading time for each subject. [Ordinary adjudication](../stages/ordinary-adjudication.md) explains how to record what the source proves, the practical impact and a contrasting input. Findings still go through normal MR attribution, source grounding and Git validation.
+
 1. **Intake & Diff Hunk Extraction**:
    ```bash
    python <SKILL_ROOT>/scripts/inspect_repo.py --repo <REPO> --mode mr --base <BASE> --head <HEAD> --work-dir <WORK>
    ```
-   (If reviewing the latest commit against its parent, `--base` may be omitted and `HEAD~1..HEAD` is used automatically. If a patch file is supplied, use `--diff-file <PATH>`.)
+   For commit ranges, subsequent reads use the recorded `source_snapshot` containing tracked regular files at the resolved head. This leaves the checkout unchanged. An initial commit is compared with the empty tree. For an external patch use `--diff-file <PATH>` against its post-change working tree, or pair it with `--head` for a committed tree. A docs-only or out-of-target MR has no source targets.
 
 2. **Build L2 Repo Memory & Diff Impact Cone**:
    ```bash
@@ -23,6 +27,12 @@ Review a Merge Request / Pull Request / Commit diff in a complete Git repository
    - The **full enclosing function(s)** around changed lines (not just 3-line hunks)
    - Any **deleted hunks** (`deleted_hunks`) so removed security/cleanup/null checks are caught
    - **1-hop callers** across the repository and referenced **callees**
+
+   For an API or tool-limited reviewer, use the Stage 0 MR handoff. It contains numbered head code, removed lines labelled with their base coordinates, and the selected source for related definitions and possible callers. Java call records identify the declaration when the built-in resolver recognizes the binding. An unresolved call may require the dependency version, the actual implementation, or a wider read from the snapshot. Caller name matches alone do not prove dispatch.
+
+   Read `02d_review_context.json` and send the corresponding `02d_review_context.txt` bytes. The index records which sections fit, their byte offsets and the packet digest. `complete` describes delivery of the selected sections. A long definition can still be an excerpt, with its declared end recorded. If sections are omitted, read the listed ranges from the same snapshot or rebuild with `python review_context.py --repo <REPO> --work-dir <WORK> --max-bytes <BYTES>`. Record the digest of the packet actually sent. A reviewer who could not read the missing sections should disclose the gap.
+
+   When a pending decision depends on the state, overloads or callers in a referenced file, request its full head source with `python review_context.py --repo <REPO> --work-dir <WORK> --expand <RELATIVE_FILE> [<RELATIVE_FILE> ...]`. Read and send the returned packet before deciding that item. This makes a separate handoff and preserves the initial one. An absent external dependency or undocumented product requirement can still leave a question open.
 
 3. **MR Attribution Rule (Mandatory for Precision)**:
    Every candidate finding MUST classify its `mr_relation` honestly:

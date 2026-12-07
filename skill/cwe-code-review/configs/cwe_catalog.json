@@ -1865,6 +1865,47 @@
       ]
     },
     {
+      "cwe_id": "CWE-480",
+      "name_en": "Use of Incorrect Operator",
+      "name_zh": "使用了错误的运算符",
+      "abstraction": "Base",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-670",
+      "definition": "An operator gives a different result from the computation or decision specified by the caller contract.",
+      "keywords": [
+        "incorrect operator",
+        "operator typo"
+      ],
+      "typical_sinks": []
+    },
+    {
+      "cwe_id": "CWE-481",
+      "name_en": "Assigning instead of Comparing",
+      "name_zh": "把比较误写成赋值",
+      "abstraction": "Variant",
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "parent_cwe": "CWE-480",
+      "definition": "A condition assigns a value even though the surrounding contract calls for comparing the existing value. Intentional assignments that feed an independently checked condition are valid.",
+      "keywords": [
+        "assignment",
+        "assigning",
+        "comparison",
+        "comparing",
+        "condition",
+        "predicate",
+        "boolean"
+      ],
+      "typical_sinks": []
+    },
+    {
       "cwe_id": "CWE-571",
       "name_en": "Expression is Always True",
       "name_zh": "表达式恒为真",
@@ -2588,6 +2629,18 @@
         "cpp"
       ],
       "rule": "当边界判断中的无符号/整型加减（如 pos + size <= ld 或 offset - 1 回绕为极大 size_t）因整数溢出或回绕而失效、进而导致 memcpy/指针偏移越界读时，主根因 CWE 必选 CWE-190，并将下游越界读 CWE-125 记入 related_cwe_chain。"
+    },
+    {
+      "pair": [
+        "CWE-481",
+        "CWE-571"
+      ],
+      "languages": [
+        "java",
+        "c",
+        "cpp"
+      ],
+      "rule": "若条件中的意外赋值覆盖了本应比较的值，根因为 CWE-481。表达式原本就是恒真而没有意外赋值时，才考虑 CWE-571。先核对预期语义。"
     }
   ]
 }

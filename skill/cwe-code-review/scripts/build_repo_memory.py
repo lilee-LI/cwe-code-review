@@ -9,6 +9,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from review_tree import source_root
+
 LANG_EXTENSIONS = {".java": "java", ".c": "c", ".h": "c", ".cpp": "cpp", ".cc": "cpp", ".cxx": "cpp", ".hpp": "cpp"}
 IGNORED_DIRS = {".git", ".review_work", "node_modules", "target", "build", "out", "dist", "__pycache__"}
 
@@ -76,7 +78,7 @@ def build_repo_memory(
     work_dir: Path | None = None,
     max_files: int = 400,
 ) -> dict[str, Any]:
-    repo = repo.resolve()
+    repo = source_root(repo, json.loads(intake_path.read_text(encoding="utf-8")) if intake_path and intake_path.is_file() else None)
     files = _collect_files(repo, intake_path, max_files)
 
     sanitizers_and_validators: list[dict[str, Any]] = []

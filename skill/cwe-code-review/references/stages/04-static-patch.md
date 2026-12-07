@@ -1,6 +1,6 @@
 # Stage 4: No-Sandbox 5-Guardrail Static Patch Synthesis & Audit
 
-Because the evaluation environment has no compile/execution sandbox, patches must achieve **compile-level correctness and semantic completeness statically**.
+Review compilation assumptions and semantics statically. State any build or behavior check that was actually run.
 
 ## The 5 Guardrails
 
@@ -13,12 +13,12 @@ Because the evaluation environment has no compile/execution sandbox, patches mus
    - Consult `python <SKILL_ROOT>/scripts/memory_retrieve.py --lang <java|cpp> --cwe <CWE-XXX>` for verified `fix_recipes`.
    - Keep patches **minimal**: touch only what is necessary to restore the violated invariant; do not refactor unrelated code.
 
-3. **In-Memory Unified Diff Apply Check**:
-   - Format `solution.patch_diff` as a standard unified diff with exact surrounding context lines matching the target file.
-   - Run `python <SKILL_ROOT>/scripts/verify_grounding.py ...` — it applies every hunk in memory and fails immediately if context lines, line numbers, or `{}`/`()` brace balance break.
+3. **Verify the exact patch with Git**:
+   - For the unified diff format, use `solution.patch_diff` with exact surrounding context lines matching the target file. An ordinary finding can instead use the host's exact-line format in `solution.source_edits`. Request a single representation when generating or repairing a patch.
+   - Run `python <SKILL_ROOT>/scripts/verify_grounding.py ...`. The verifier checks each edit at its declared old line and applies the single-file diff to an isolated copy. When the source edits match exactly, it can regenerate hunk metadata, context and line endings. The renderer publishes the exact bytes Git accepted. A wrong file, mismatched source, or missing patch remains pending.
 
 4. **Post-Patch Static Hazard Rescan**:
-   - `verify_grounding.py` automatically re-runs `hazard_rules.json` on the in-memory patched file and verifies that the hazard signal near the root cause is eliminated without introducing new hazards.
+   - `verify_grounding.py` automatically re-runs `hazard_rules.json` on the in-memory patched file and records whether targeted signals remain near the root. A quiet scan cannot prove semantic correctness.
 
 5. **Independent Anti-Cheat Patch Audit**:
    - Confirm the patch does NOT:

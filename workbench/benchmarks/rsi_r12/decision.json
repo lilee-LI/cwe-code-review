@@ -1,0 +1,297 @@
+{
+  "scope": "Ordinary cross-file correctness and performance only. Whole-system F1, catalog accuracy, localization accuracy and comment score were not established by this panel.",
+  "primary": {
+    "legacy": {
+      "public_initial": {
+        "cases": 3,
+        "reference": 4,
+        "discovered": 1,
+        "nominated": 5,
+        "affirmed": 1,
+        "first_published": 0,
+        "first_refs": 0,
+        "published": 2,
+        "final_refs": 1,
+        "qualified_refs": 0,
+        "retained": 1,
+        "complete": 1,
+        "transport_complete": 1,
+        "missing_discovery": 3,
+        "missing_judgments": 0,
+        "supported_extras": 0,
+        "contradicted_extra": 1,
+        "uncertain_extra": 0,
+        "out_of_scope_extra": 0,
+        "failed_patches": 2,
+        "qualified_extras": 0,
+        "unverified_patches": 0,
+        "observations": 0,
+        "observed_refs": 0,
+        "patch_pending": 0,
+        "pending_refs": 0
+      },
+      "fixtures_initial": {
+        "cases": 3,
+        "reference": 2,
+        "discovered": 2,
+        "nominated": 5,
+        "affirmed": 2,
+        "first_published": 0,
+        "first_refs": 0,
+        "published": 1,
+        "final_refs": 1,
+        "qualified_refs": 1,
+        "retained": 1,
+        "complete": 1,
+        "transport_complete": 3,
+        "missing_discovery": 0,
+        "missing_judgments": 0,
+        "supported_extras": 0,
+        "contradicted_extra": 0,
+        "uncertain_extra": 0,
+        "out_of_scope_extra": 0,
+        "failed_patches": 0,
+        "qualified_extras": 0,
+        "unverified_patches": 0,
+        "observations": 0,
+        "observed_refs": 0,
+        "patch_pending": 0,
+        "pending_refs": 0
+      },
+      "delivery_replay_qualified_fixture_refs": 2
+    },
+    "revised": {
+      "public_initial": {
+        "cases": 3,
+        "reference": 4,
+        "discovered": 1,
+        "nominated": 5,
+        "affirmed": 1,
+        "first_published": 1,
+        "first_refs": 1,
+        "published": 1,
+        "final_refs": 1,
+        "qualified_refs": 0,
+        "retained": 1,
+        "complete": 0,
+        "transport_complete": 2,
+        "missing_discovery": 1,
+        "missing_judgments": 0,
+        "supported_extras": 0,
+        "contradicted_extra": 0,
+        "uncertain_extra": 0,
+        "out_of_scope_extra": 0,
+        "failed_patches": 1,
+        "qualified_extras": 0,
+        "unverified_patches": 0,
+        "observations": 1,
+        "observed_refs": 0,
+        "patch_pending": 0,
+        "pending_refs": 0
+      },
+      "fixtures_initial": {
+        "cases": 3,
+        "reference": 2,
+        "discovered": 2,
+        "nominated": 4,
+        "affirmed": 2,
+        "first_published": 0,
+        "first_refs": 0,
+        "published": 1,
+        "final_refs": 1,
+        "qualified_refs": 1,
+        "retained": 1,
+        "complete": 1,
+        "transport_complete": 3,
+        "missing_discovery": 0,
+        "missing_judgments": 0,
+        "supported_extras": 0,
+        "contradicted_extra": 0,
+        "uncertain_extra": 0,
+        "out_of_scope_extra": 0,
+        "failed_patches": 0,
+        "qualified_extras": 0,
+        "unverified_patches": 0,
+        "observations": 0,
+        "observed_refs": 0,
+        "patch_pending": 2,
+        "pending_refs": 2
+      },
+      "delivery_replay_qualified_fixture_refs": 1
+    }
+  },
+  "holdout_gate_inputs": {
+    "legacy": {
+      "scored_fixture_patches": {
+        "behavior_pass": 1
+      },
+      "repair_rate": 1.0,
+      "incomplete": true
+    },
+    "revised": {
+      "scored_fixture_patches": {
+        "behavior_pass": 1
+      },
+      "repair_rate": 1.0,
+      "incomplete": true
+    }
+  },
+  "general_promotion": {
+    "gate_passed": false,
+    "deltas": {
+      "repair_rate": 0.0
+    },
+    "improvements": [],
+    "regressions": [],
+    "unavailable": [
+      "f1",
+      "cwe_exact_acc",
+      "loc_line_acc",
+      "comment_score"
+    ],
+    "incomplete": true
+  },
+  "memory_promotions": [],
+  "coverage_rerun": {
+    "cases": [
+      "P1",
+      "P3"
+    ],
+    "references": 4,
+    "qualified_refs": 0,
+    "after_zero_call_delivery_qualified_refs": 0
+  },
+  "release": "Enable the ordinary review flow for business/performance requests. Keep the generic review policy. Retain changed/deleted source coverage, separate observations, verified patch delivery and incomplete status.",
+  "support": "Engineering replays and previously seen development examples remain outside primary holdout scores.",
+  "cross_file_engineering_replay": {
+    "before": {
+      "formal": 0,
+      "pending": 1,
+      "candidate_states": [
+        [
+          "n97905dab60",
+          "filtered"
+        ],
+        [
+          "n84b89a99ad",
+          "patch_pending"
+        ]
+      ]
+    },
+    "no_behavior_record": {
+      "formal": 0,
+      "pending": 1,
+      "candidate_states": [
+        [
+          "n97905dab60",
+          "filtered"
+        ],
+        [
+          "n84b89a99ad",
+          "patch_pending"
+        ]
+      ]
+    },
+    "with_verified_behavior": {
+      "formal": 1,
+      "pending": 0,
+      "candidate_states": [
+        [
+          "n97905dab60",
+          "filtered"
+        ],
+        [
+          "n84b89a99ad",
+          "published"
+        ]
+      ]
+    }
+  },
+  "public_after_independent_static_counterexamples": [
+    {
+      "case": "P1",
+      "model_series": "coverage",
+      "model_formal": 0,
+      "formal_after_independent_review": 0,
+      "confirmed_with_static_counterexample": [],
+      "check_status": {},
+      "source_observations": 0,
+      "witnesses": {},
+      "review_status": "complete"
+    },
+    {
+      "case": "P2",
+      "model_series": "primary",
+      "model_formal": 0,
+      "formal_after_independent_review": 0,
+      "confirmed_with_static_counterexample": [],
+      "check_status": {},
+      "source_observations": 0,
+      "witnesses": {},
+      "review_status": "incomplete"
+    },
+    {
+      "case": "P3",
+      "model_series": "coverage",
+      "model_formal": 2,
+      "formal_after_independent_review": 0,
+      "confirmed_with_static_counterexample": [
+        "n44cca22e11",
+        "nfe4f9fdb58"
+      ],
+      "check_status": {
+        "nfe4f9fdb58": "reject_patch_static",
+        "n44cca22e11": "reject_patch_static"
+      },
+      "source_observations": 0,
+      "witnesses": {
+        "nfe4f9fdb58": {
+          "grade_file": "coverage_rerun/delivery_replay/grades/P3.json",
+          "anonymous_id": "va4badf5137"
+        },
+        "n44cca22e11": {
+          "grade_file": "coverage_rerun/grades/P3.json",
+          "anonymous_id": "vf9cc240db7"
+        }
+      },
+      "review_status": "incomplete"
+    }
+  ],
+  "post_reveal_consumer_probe": {
+    "case": "P1",
+    "development_only": true,
+    "guide": "frozen revised ordinary business",
+    "model": "deepseek-v4.1-flash[1m]",
+    "calls": 2,
+    "discovery_accepted": true,
+    "adjudication_accepted": true,
+    "source_bytes_sent_across_calls": 17518,
+    "source_sha256": "39cc6f69e1483032b4fe72bf20c7bd312b3c6f3d62db2606b24b563ae00000e6",
+    "delivered_consumers": 10,
+    "nominations": 1,
+    "decisions": 1,
+    "formal": 0,
+    "pending": 0,
+    "review_status": "incomplete",
+    "complete_requested_stages": true
+  },
+  "supported_effect_zero_call_replay": {
+    "model_calls": 0,
+    "head": "c926adcf6e0be826e3313fc503a92b53a78f8ef8",
+    "original_judge_sha256": "7d8e71dafe3043acba8ea12a7b16572df447ceed2909c77e71d7990dcb0c7722",
+    "candidate_id": "C1",
+    "verdict_unchanged": "NEEDS_EVIDENCE",
+    "effect": "supported",
+    "impact": "unresolved",
+    "before": {
+      "formal": 0,
+      "source_observations": 0,
+      "review_status": "incomplete"
+    },
+    "after": {
+      "formal": 0,
+      "source_observations": 1,
+      "review_status": "incomplete"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "protocol": "PROTOCOL.md",
+  "population": "four new synthetic and two new public MRs, two conditions",
+  "completed_model_calls": 19,
+  "planned_model_calls": 24,
+  "models_seen": [
+    "claude-opus-5-5"
+  ],
+  "checks": {
+    "new_synthetic_final_hit_or_behavioral_repair": false,
+    "no_synthetic_regression": false,
+    "no_extra_published_false_control": true,
+    "all_required_reviews_complete": false,
+    "same_single_receipt_model_for_all_stages": false,
+    "public_final_matches_not_lower": true,
+    "public_no_new_refuted_published_items": true
+  },
+  "promote_business_candidate": false,
+  "memory_promotions": [],
+  "engineering_assertions": "engineering.json",
+  "published_repair_replay": "holdout/scored/replay_results.json",
+  "separate_codex_diagnostic": "separate_codex/validation/results.json"
+}

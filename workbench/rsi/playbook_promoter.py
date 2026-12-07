@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -56,10 +57,15 @@ def evaluate_pareto_gate(
     deltas: dict[str, float] = {}
     regressions: list[str] = []
     improvements: list[str] = []
+    unavailable: list[str] = []
+    incomplete = any(m.get("incomplete", 0) for m in (base_overall, cand_overall))
 
     for metric in PARETO_OBJECTIVES:
-        b = float(base_overall.get(metric, 0.0))
-        c = float(cand_overall.get(metric, 0.0))
+        vals = (base_overall.get(metric), cand_overall.get(metric))
+        if not all(type(v) in (int, float) and math.isfinite(v) and 0 <= v <= 1 for v in vals):
+            unavailable.append(metric)
+            continue
+        b, c = vals
         diff = round(c - b, 4)
         deltas[metric] = diff
         if diff < -epsilon:
@@ -67,12 +73,14 @@ def evaluate_pareto_gate(
         elif diff > epsilon:
             improvements.append(f"{metric}: {b:.4f} -> {c:.4f} ({diff:+.4f})")
 
-    passed = len(improvements) >= 1 and len(regressions) == 0
+    passed = bool(improvements) and not (regressions or unavailable or incomplete)
     return {
         "gate_passed": passed,
         "deltas": deltas,
         "improvements": improvements,
         "regressions": regressions,
+        "unavailable": unavailable,
+        "incomplete": bool(incomplete),
     }
 
 

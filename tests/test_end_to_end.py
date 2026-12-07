@@ -771,8 +771,16 @@ class TestEndToEndPipelines(unittest.TestCase):
             ],
         }
         sarif_path = work / "review_result.sarif"
+        for c in cands_doc["candidates"]:
+            # Fixture for the renderer only; patch verification is covered separately.
+            c["solution"]["patch_diff"] = "--- a/Demo.java\n+++ b/Demo.java\n@@ -1 +1 @@\n-old\n+new\n"
         res = reduce_and_render.reduce_and_render(
             candidates_doc=cands_doc,
+            # This test isolates suppression and SARIF after a successful verification.
+            grounding_report={"results": [
+                {"candidate_id": c["candidate_id"], "candidate_sha256": reduce_and_render.candidate_digest(c),
+                 "grounding_passed": True, "patch_status": "APPLIED_CLEAN"} for c in cands_doc["candidates"]
+            ]},
             intake={"mode": "stock", "languages": ["java"], "repo_root": repo.as_posix()},
             out_md=work / "REVIEW_COMMENTS.md",
             out_json=work / "review_result.json",

@@ -166,15 +166,20 @@ def evaluate_run(
         out_json = work_dir / "review_result.json"
         out_md = work_dir / "REVIEW_COMMENTS.md"
 
-        if out_json.is_file():
-            try:
-                pred_doc = json.loads(out_json.read_text(encoding="utf-8"))
-            except json.JSONDecodeError:
-                pred_doc = {"findings": [], "filtered_out": []}
-        else:
-            pred_doc = {"findings": [], "filtered_out": []}
+        try:
+            pred_doc = json.loads(out_json.read_text(encoding="utf-8"))
+            findings = pred_doc["findings"]
+            if not isinstance(findings, list) or not all(isinstance(f, dict) for f in findings):
+                raise ValueError("invalid findings array")
+            if not out_md.is_file() or pred_doc.get("review_status", "complete") != "complete":
+                raise ValueError("review delivery is incomplete")
+            meta = run_dir / cid / "run_meta.json"
+            if meta.is_file() and json.loads(meta.read_text(encoding="utf-8")).get("status") not in ("OK", "CACHED"):
+                raise ValueError("session did not complete")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            details.append({"case_id": cid, "outcome": "INCOMPLETE", "detail": str(exc)})
+            continue
 
-        findings = pred_doc.get("findings", [])
         pred_vuln = len(findings) > 0
         gt_vuln = bool(gt["vulnerable"])
         gt_cwe = str(gt.get("primary_cwe") or "").upper()
@@ -186,14 +191,18 @@ def evaluate_run(
                 md_ok = "代码缺陷检视意见列表" in md_txt
             else:
                 md_ok = all(sec in md_txt for sec in ("CWE 缺陷分类", "缺陷定位", "缺陷原因", "解决方案"))
-        if md_ok:
-            md_complete += 1
+        if not md_ok:
+            details.append({"case_id": cid, "outcome": "INCOMPLETE", "detail": "missing review content"})
+            continue
+        md_complete += 1
 
         cwe_match = False
         hier_match = False
-        if gt_vuln and pred_vuln:
+        target_findings = [f for f in findings if any(
+            (f.get(anchor) or {}).get("file") == gt["file"] for anchor in ("root_cause_location", "sink_location"))]
+        if gt_vuln and target_findings:
             tp += 1
-            for f in findings:
+            for f in target_findings:
                 pc = str(f.get("primary_cwe", "")).upper()
                 chain = [str(x).upper() for x in f.get("related_cwe_chain", [])]
                 if pc == gt_cwe:
@@ -210,15 +219,21 @@ def evaluate_run(
                 strict_fn += 1
             if hier_match:
                 cwe_hier += 1
-            if any((f.get("grounding") or {}).get("patch_status") == "APPLIED_CLEAN" for f in findings):
+            if any((f.get("grounding") or {}).get("patch_status") == "APPLIED_CLEAN" for f in target_findings):
                 patch_applied += 1
-            if any((f.get("grounding") or {}).get("patch_status") == "APPLIED_CLEAN" and (f.get("grounding") or {}).get("patch_hazards_cleared") is not False for f in findings):
+            if any((f.get("grounding") or {}).get("patch_status") == "APPLIED_CLEAN" and (f.get("grounding") or {}).get("patch_hazards_cleared") is not False for f in target_findings):
                 patch_cleared += 1
             outcome = "TP"
         elif (not gt_vuln) and pred_vuln:
             fp += 1
             strict_fp += 1
             outcome = "FP"
+        elif gt_vuln and pred_vuln:
+            fp += 1
+            fn += 1
+            strict_fp += 1
+            strict_fn += 1
+            outcome = "FP+FN"
         elif gt_vuln and (not pred_vuln):
             fn += 1
             strict_fn += 1
@@ -245,15 +260,10 @@ def evaluate_run(
 
         gt_items = []
         if gt_vuln:
-            gt_line = gt["lines"][0] if gt["lines"] else (findings[0]["root_cause_location"]["start_line"] if findings and findings[0].get("root_cause_location") else 1)
-            gt_items.append({
-                "primary_cwe": gt_cwe,
-                "root_cause_location": {
-                    "file": gt["file"],
-                    "start_line": gt_line,
-                    "end_line": gt["lines"][-1] if gt["lines"] else gt_line,
-                },
-            })
+            annotation = {"file": gt["file"]}
+            if gt.get("lines"):
+                annotation.update(start_line=gt["lines"][0], end_line=gt["lines"][-1])
+            gt_items.append({"primary_cwe": gt_cwe, "root_cause_location": annotation})
         scorer_cases.append({
             "case_id": cid,
             "language": gt["language"],
@@ -276,17 +286,21 @@ def evaluate_run(
 
     # Combine file-level F1 with scorer metrics for Pareto gate
     overall_pareto = dict(scorer_report["overall"])
+    overall_pareto["incomplete"] = len(manifest) - len(scorer_cases)
     overall_pareto["file_f1"] = round(f1, 4)
     overall_pareto["strict_cwe_f1"] = round(sf1, 4)
-    overall_pareto["cwe_exact_acc"] = round(cwe_exact / tp, 4) if tp else 0.0
-    overall_pareto["cwe_hierarchy_acc"] = round(cwe_hier / tp, 4) if tp else 0.0
-    overall_pareto["repair_rate"] = round(patch_cleared / max(1, tp + fn), 4)
+    overall_pareto["cwe_exact_acc"] = round(cwe_exact / tp, 4) if tp else None
+    overall_pareto["cwe_hierarchy_acc"] = round(cwe_hier / tp, 4) if tp else None
+    overall_pareto["repair_rate"] = round(patch_cleared / (tp + fn), 4) if tp + fn else None
 
     eval_report = {
         "schema_version": 1,
         "run_dir": run_dir.as_posix(),
         "file_level": {
             "total": len(manifest),
+            "completed": len(scorer_cases),
+            "incomplete": len(manifest) - len(scorer_cases),
+            "positive_delivery": round(tp / max(1, sum(bool(gt_by_id[r["case_id"]]["vulnerable"]) for r in manifest)), 4),
             "tp": tp, "fp": fp, "fn": fn, "tn": tn,
             "precision": round(prec, 4),
             "recall": round(rec, 4),

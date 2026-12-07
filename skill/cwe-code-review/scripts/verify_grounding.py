@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Deterministic Grounding, Unified-Diff In-Memory Verification, and Comment Quality Linter."""
+"""Deterministic Grounding, Git Patch Verification, and Comment Quality Linter."""
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
+
+from review_tree import source_root
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_CATALOG_PATH = SCRIPT_DIR.parent / "configs" / "cwe_catalog.json"
@@ -15,9 +19,11 @@ DEFAULT_RULES_PATH = SCRIPT_DIR.parent / "configs" / "hazard_rules.json"
 import sys
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
+from patch_check import business_edit_diff, candidate_digest, source_path, verify_patch, verify_equivalent_edits
+from ordinary_fix_target import header_target, checked_scope
+from ordinary_claim_check import check_patch_behavior
 from static_prefilter import scan_lines_with_rules  # noqa: E402
 
-HUNK_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 IDENT_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]{2,}\b")
 VAGUE_PATTERNS = [
     re.compile(r"可能存在.{0,10}(风险|问题|漏洞)[。.]?$"),
@@ -73,113 +79,58 @@ def _brace_paren_balance(text: str) -> tuple[int, int]:
     return braces, parens
 
 
-def apply_unified_diff_in_memory(orig_lines: list[str], diff_text: str) -> tuple[bool, list[str], list[int], str]:
-    """Apply unified diff hunks cleanly in memory without touching disk."""
-    if not diff_text or not diff_text.strip():
-        return False, orig_lines, [], "empty patch_diff"
-
-    diff_lines = diff_text.replace("\r\n", "\n").splitlines()
-    hunks: list[tuple[int, int, list[str]]] = []
-    cur_old_start = 0
-    cur_old_count = 0
-    cur_body: list[str] = []
-    in_hunk = False
-
-    for line in diff_lines:
-        if line.startswith(("diff --git ", "index ", "--- ", "+++ ")):
-            continue
-        m = HUNK_RE.match(line)
-        if m:
-            if in_hunk:
-                hunks.append((cur_old_start, cur_old_count, cur_body))
-            cur_old_start = int(m.group(1))
-            cur_old_count = int(m.group(2) or "1")
-            cur_body = []
-            in_hunk = True
-            continue
-        if in_hunk:
-            if line.startswith((" ", "+", "-")):
-                cur_body.append(line)
-            elif line.startswith("\\ No newline"):
-                continue
-    if in_hunk:
-        hunks.append((cur_old_start, cur_old_count, cur_body))
-
-    if not hunks:
-        return False, orig_lines, [], "no valid @@ hunk headers found in patch_diff"
-
-    result: list[str] = []
-    touched_orig_lines: list[int] = []
-    cursor = 0  # 0-based index into orig_lines
-
-    for old_start, _old_count, body in hunks:
-        target_idx = max(0, old_start - 1)
-        if target_idx < cursor:
-            return False, orig_lines, [], f"overlapping hunk at line {old_start}"
-        if target_idx > len(orig_lines):
-            return False, orig_lines, [], f"hunk start line {old_start} exceeds file length {len(orig_lines)}"
-        result.extend(orig_lines[cursor:target_idx])
-        idx = target_idx
-        for hline in body:
-            op = hline[0]
-            content = hline[1:]
-            if op == " ":
-                if idx >= len(orig_lines) or orig_lines[idx] != content:
-                    actual = orig_lines[idx] if idx < len(orig_lines) else "<EOF>"
-                    return False, orig_lines, [], f"context mismatch at line {idx + 1}: expected {content!r}, got {actual!r}"
-                result.append(orig_lines[idx])
-                idx += 1
-            elif op == "-":
-                if idx >= len(orig_lines) or orig_lines[idx] != content:
-                    actual = orig_lines[idx] if idx < len(orig_lines) else "<EOF>"
-                    return False, orig_lines, [], f"deletion mismatch at line {idx + 1}: expected {content!r}, got {actual!r}"
-                touched_orig_lines.append(idx + 1)
-                idx += 1
-            elif op == "+":
-                touched_orig_lines.append(max(1, idx))
-                result.append(content)
-        cursor = idx
-
-    result.extend(orig_lines[cursor:])
-    return True, result, sorted(set(touched_orig_lines)), "ok"
-
-
 def verify_candidate(
     cand: dict[str, Any],
     repo: Path,
     cwe_by_id: dict[str, dict[str, Any]],
     rules: list[dict[str, Any]],
     intake: dict[str, Any] | None = None,
+    allow_equivalent_edits: bool = False,
+    allow_ordinary_cross_file_fix: bool = False,
+    patch_behavior_records: list[dict] | None = None,
+    git_repo: Path | None = None,
 ) -> dict[str, Any]:
     cid = cand.get("candidate_id", "UNKNOWN")
     errors: list[str] = []
     warnings: list[str] = []
+    verdict = str(cand.get("falsifier_verdict", cand.get("verdict", ""))).upper()
+    if verdict in {"REFUTED", "NEEDS_EVIDENCE", "PRE_EXISTING_UNRELATED"}:
+        return {"candidate_id": cid, "candidate_sha256": candidate_digest(cand), "grounding_passed": False,
+                "patch_status": "NOT_REQUESTED", "patch_hazards_cleared": None, "errors": [], "warnings": [],
+                "verification_skipped": True}
+    malformed = [key for key in ("root_cause_location", "sink_location", "reason", "solution")
+                 if cand.get(key) is not None and not isinstance(cand[key], dict)]
+    if malformed:
+        return {"candidate_id": cid, "candidate_sha256": candidate_digest(cand), "grounding_passed": False,
+                "patch_status": "INVALID_FORMAT", "patch_hazards_cleared": None,
+                "errors": ["expected an object for " + ", ".join(malformed)], "warnings": []}
 
     loc = cand.get("root_cause_location") or {}
-    rel_file = Path(str(loc.get("file", ""))).as_posix().lstrip("./")
-    start_line = loc.get("start_line")
-    end_line = loc.get("end_line", start_line)
-    file_path = (repo / rel_file).resolve() if rel_file else None
-
     file_lines: list[str] = []
-    lang = "unknown"
-    if not rel_file or not file_path or not file_path.is_file():
-        errors.append(f"source file not found: {rel_file!r}")
-    else:
+    rel_file, file_path, lang = "", None, "unknown"
+    start_line, end_line = loc.get("start_line"), loc.get("end_line", loc.get("start_line"))
+
+    def anchor(location: dict, label: str):
+        rel, path = source_path(repo, location.get("file"))
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+        start = location.get("start_line")
+        end = location.get("end_line", start)
+        if type(start) is not int or type(end) is not int or not 1 <= start <= end <= len(lines):
+            raise ValueError(f"{label}: invalid source range {start!r}..{end!r} for {rel}")
+        snippet = location.get("code_snippet")
+        if snippet:
+            source = " ".join(" ".join(lines[start-1:end]).split())
+            if not isinstance(snippet, str) or " ".join(snippet.split()) not in source:
+                raise ValueError(f"{label}: snippet differs from the declared source range")
+        return rel, path, lines
+
+    try:
+        rel_file, file_path, file_lines = anchor(loc, "root_cause_location")
         lang = _detect_lang(rel_file)
-        file_lines = file_path.read_text(encoding="utf-8", errors="replace").splitlines()
-        if not isinstance(start_line, int) or start_line < 1 or start_line > len(file_lines):
-            errors.append(f"root_cause_location.start_line {start_line!r} out of range 1..{len(file_lines)}")
-        if not isinstance(end_line, int) or end_line < (start_line or 1) or end_line > len(file_lines):
-            errors.append(f"root_cause_location.end_line {end_line!r} out of range")
-        snippet = loc.get("code_snippet", "")
-        if snippet and isinstance(start_line, int) and 1 <= start_line <= len(file_lines):
-            win_s = max(0, start_line - 3)
-            win_e = min(len(file_lines), (end_line or start_line) + 3)
-            actual_norm = " ".join(" ".join(file_lines[win_s:win_e]).split())
-            snip_norm = " ".join(snippet.split())
-            if snip_norm and snip_norm[:40] not in actual_norm:
-                warnings.append("code_snippet did not closely match lines around root_cause_location")
+        if cand.get("sink_location") is not None:
+            anchor(cand["sink_location"], "sink_location")
+    except (OSError, ValueError, AttributeError) as exc:
+        errors.append(str(exc))
 
     # 2. CWE validity & language check
     primary_cwe = str(cand.get("primary_cwe", "")).strip().upper()
@@ -196,8 +147,10 @@ def verify_candidate(
     if intake and intake.get("mode") == "mr" and file_lines:
         mr_files = {f["path"]: f for f in intake.get("target_files", [])}
         if rel_file not in mr_files:
-            if mr_relation != "PRE_EXISTING_UNRELATED":
-                warnings.append(f"file {rel_file} is not in MR diff target_files")
+            linked = [cand.get("sink_location") or {}, *(cand.get("trace_steps") or [])]
+            if mr_relation != "PRE_EXISTING_UNRELATED" and not any(
+                    isinstance(loc, dict) and loc.get("file") in mr_files for loc in linked):
+                errors.append(f"no root, sink or trace file links {rel_file} to this MR")
         else:
             changed = set(mr_files[rel_file].get("changed_lines", []))
             for dh in mr_files[rel_file].get("deleted_hunks", []):
@@ -215,14 +168,49 @@ def verify_candidate(
     # 4. In-memory unified diff verification
     solution = cand.get("solution") or {}
     patch_diff = solution.get("patch_diff", "")
-    patch_status = "NO_PATCH"
+    patch_status = "NOT_CHECKED" if patch_diff else "NO_PATCH"
     patch_hazards_cleared: bool | None = None
-    if patch_diff and file_lines:
-        orig_text = "\n".join(file_lines)
-        ok, patched_lines, touched_lines, msg = apply_unified_diff_in_memory(file_lines, patch_diff)
-        if not ok:
+    verified_diff = None
+    prechecked, representation_receipt = None, {}
+    proposed_edits = "source_edits" in solution
+    fix_file, fix_path, fix_lines, fix_lang = rel_file, file_path, file_lines, lang
+    alt: dict = {}
+    if (allow_ordinary_cross_file_fix and (intake or {}).get("mode")=="mr" and
+            cand.get("finding_kind") in ("business_correctness","performance") and rel_file and patch_diff):
+        try:
+            explicit=header_target(patch_diff)
+            if explicit is not None and explicit!=rel_file:
+                fix_path,alt=checked_scope(cand,explicit,repo,git_repo or repo,intake,patch_diff)
+                fix_file=explicit
+                fix_lang="cpp" if Path(explicit).suffix.lower() in (".hh",".hxx") else _detect_lang(explicit)
+                fix_lines=fix_path.read_text(encoding="utf-8").splitlines()
+        except (ValueError,TypeError,OSError,subprocess.SubprocessError) as exc:
+            errors.append(f"patch_diff failed verification: {exc}")
+            patch_status,patch_diff="APPLY_FAILED",""
+            fix_path=None
+    if proposed_edits:
+        try:
+            if cand.get("finding_kind") not in ("business_correctness","performance") or fix_path is None:
+                raise ValueError("source_edits require one ordinary finding, a valid root file and no alternative diff")
+            if (allow_equivalent_edits or alt) and "patch_diff" in solution:
+                prechecked,representation_receipt=verify_equivalent_edits(fix_path,fix_file,solution["source_edits"],patch_diff)
+                patch_diff=prechecked[0]
+            elif patch_diff:
+                raise ValueError("source_edits require no alternative diff unless equivalence checking is explicitly enabled")
+            else:
+                patch_diff = business_edit_diff(fix_path,fix_file,solution["source_edits"])
+        except (ValueError,OSError,subprocess.SubprocessError) as exc:
+            errors.append(f"source_edits failed verification: {exc}")
+            patch_status, patch_diff = "APPLY_FAILED", ""
+    if patch_diff and fix_path is not None:
+        orig_text = "\n".join(fix_lines)
+        try:
+            publishable, patched_lines, touched_lines, normalized = prechecked or verify_patch(fix_path, fix_file, patch_diff)
+            if normalized or proposed_edits or alt:
+                verified_diff = publishable
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
             patch_status = "APPLY_FAILED"
-            errors.append(f"patch_diff failed to apply cleanly: {msg}")
+            errors.append(f"patch_diff failed verification: {exc}")
         else:
             b0, p0 = _brace_paren_balance(orig_text)
             b1, p1 = _brace_paren_balance("\n".join(patched_lines))
@@ -232,7 +220,7 @@ def verify_candidate(
             else:
                 patch_status = "APPLIED_CLEAN"
                 # Check alignment with root_cause_location
-                if isinstance(start_line, int) and touched_lines:
+                if not alt and isinstance(start_line, int) and touched_lines:
                     if not any(abs(tl - start_line) <= 12 for tl in touched_lines):
                         warnings.append(f"patch touches lines {touched_lines} which are far from root_cause_location {start_line}")
                 # Rescan hazards before vs after patch around touched lines (scoped to relevant CWEs)
@@ -242,18 +230,19 @@ def verify_candidate(
                 if primary_cwe in cwe_by_id and cwe_by_id[primary_cwe].get("parent_cwe"):
                     relevant_cwes.add(str(cwe_by_id[primary_cwe]["parent_cwe"]).upper())
                 before_hits = [
-                    h for h in scan_lines_with_rules(file_lines, lang, rules, rel_file)
+                    h for h in scan_lines_with_rules(fix_lines, fix_lang, rules, fix_file)
                     if not h.get("cwe_hints") or (set(h.get("cwe_hints", [])) & relevant_cwes)
                 ]
                 after_hits = [
-                    h for h in scan_lines_with_rules(patched_lines, lang, rules, rel_file)
+                    h for h in scan_lines_with_rules(patched_lines, fix_lang, rules, fix_file)
                     if not h.get("cwe_hints") or (set(h.get("cwe_hints", [])) & relevant_cwes)
                 ]
-                before_near = [h for h in before_hits if isinstance(start_line, int) and abs(h["line"] - start_line) <= 8]
-                after_near = [h for h in after_hits if isinstance(start_line, int) and abs(h["line"] - start_line) <= 12]
+                centers = alt["mr_lines"] if alt else [start_line] if isinstance(start_line,int) else []
+                before_near = [h for h in before_hits if any(abs(h["line"] - n)<=8 for n in centers)]
+                after_near = [h for h in after_hits if any(abs(h["line"] - n)<=12 for n in centers)]
                 anchor_before = [
                     h for h in before_hits
-                    if isinstance(start_line, int) and start_line <= h["line"] <= (end_line or start_line)
+                    if (h["line"] in centers if alt else isinstance(start_line,int) and start_line <= h["line"] <= (end_line or start_line))
                 ]
                 if anchor_before:
                     anchor_rules = {h.get("rule_id") for h in anchor_before}
@@ -291,7 +280,18 @@ def verify_candidate(
                 else:
                     patch_hazards_cleared = True
     elif not patch_diff:
-        warnings.append("missing unified patch_diff")
+        errors.append("missing unified patch_diff")
+
+    if alt and patch_status=="APPLIED_CLEAN":
+        alt.update(candidate_id=cid,candidate_sha256=candidate_digest(cand),
+                   patch_sha256=hashlib.sha256(verified_diff.encode()).hexdigest())
+        bindings=[rec for rec in (patch_behavior_records or []) if isinstance(rec,dict) and rec.get("candidate_id")==cid]
+        outcome=({"status":"missing_record" if not bindings else "ambiguous_record"} if len(bindings)!=1 else
+                 check_patch_behavior(bindings[0],cid,alt["head"],verified_diff))
+        alt["behavior_check"]=outcome
+        if outcome["status"]!="passes_recorded_cases":
+            patch_status="BEHAVIOR_PENDING"
+            errors.append("cross_file_patch_behavior: "+outcome["status"])
 
     # 5. Comment completeness linter
     reason = cand.get("reason") or {}
@@ -323,6 +323,10 @@ def verify_candidate(
 
     return {
         "candidate_id": cid,
+        "candidate_sha256": candidate_digest(cand),
+        **({"verified_patch_diff": verified_diff} if verified_diff is not None else {}),
+        **representation_receipt,
+        **({"ordinary_cross_file_fix":alt} if alt else {}),
         "grounding_passed": len(errors) == 0,
         "errors": errors,
         "warnings": warnings,
@@ -338,20 +342,28 @@ def verify_all(
     catalog_path: Path = DEFAULT_CATALOG_PATH,
     rules_path: Path = DEFAULT_RULES_PATH,
     output_path: Path | None = None,
+    allow_equivalent_edits: bool = False,
+    allow_ordinary_cross_file_fix: bool = False,
+    patch_behavior_records: list[dict | bytes] | None = None,
 ) -> dict[str, Any]:
-    repo = repo.resolve()
+    git_repo, repo = repo, source_root(repo, intake)
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     cwe_by_id = {c["cwe_id"].upper(): c for c in catalog.get("cwes", [])}
     rules = json.loads(rules_path.read_text(encoding="utf-8")).get("rules", [])
 
-    candidates = candidates_doc.get("candidates", [])
-    results = [verify_candidate(c, repo, cwe_by_id, rules, intake) for c in candidates]
+    candidates = candidates_doc.get("candidates")
+    if not isinstance(candidates, list) or not all(isinstance(c, dict) for c in candidates):
+        raise ValueError("expected an explicit candidates array")
+    records=[json.loads(x) if isinstance(x,bytes) else x for x in (patch_behavior_records or [])]
+    results = [verify_candidate(c, repo, cwe_by_id, rules, intake, allow_equivalent_edits,
+                                allow_ordinary_cross_file_fix, records, git_repo) for c in candidates]
     report = {
         "schema_version": 1,
         "artifact_kind": "grounding_verification_report",
         "total_candidates": len(results),
         "passed_count": sum(1 for r in results if r["grounding_passed"]),
-        "failed_count": sum(1 for r in results if not r["grounding_passed"]),
+        "failed_count": sum(1 for r in results if not r["grounding_passed"] and not r.get("verification_skipped")),
+        "skipped_count": sum(1 for r in results if r.get("verification_skipped")),
         "results": results,
     }
     if output_path is not None:
@@ -368,16 +380,23 @@ def main() -> int:
     parser.add_argument("--catalog", default=DEFAULT_CATALOG_PATH, type=Path)
     parser.add_argument("--rules", default=DEFAULT_RULES_PATH, type=Path)
     parser.add_argument("--output", default=None, type=Path)
+    parser.add_argument("--allow-equivalent-edits", action="store_true",
+                        help="accept dual ordinary fixes only when independent Git applications produce identical bytes")
+    parser.add_argument("--allow-ordinary-cross-file-fix", action="store_true",
+                        help="check an explicitly named changed production caller with a separate behavioral oracle")
+    parser.add_argument("--patch-behavior-record", type=Path, action="append", default=[])
     args = parser.parse_args()
 
     cands = json.loads(args.input.read_text(encoding="utf-8"))
     intake = json.loads(args.intake.read_text(encoding="utf-8")) if args.intake and args.intake.is_file() else None
     out = args.output or (args.input.parent / "05_grounding_report.json")
-    report = verify_all(args.repo, cands, intake, args.catalog, args.rules, out)
+    report = verify_all(args.repo, cands, intake, args.catalog, args.rules, out, args.allow_equivalent_edits,
+                        args.allow_ordinary_cross_file_fix,[p.read_bytes() for p in args.patch_behavior_record])
     print(json.dumps({
         "total_candidates": report["total_candidates"],
         "passed_count": report["passed_count"],
         "failed_count": report["failed_count"],
+        "skipped_count": report["skipped_count"],
         "report_path": out.as_posix(),
     }, ensure_ascii=False))
     return 0

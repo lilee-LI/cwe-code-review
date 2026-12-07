@@ -1,0 +1,69 @@
+{
+  "history_entry": {
+    "round": "R13",
+    "model": "deepseek-v4.1-flash[1m]",
+    "development_sources": [
+      "Defects4J",
+      "JETO-Bench"
+    ],
+    "first_public_refs": 4,
+    "first_public_formal": [
+      1,
+      1
+    ],
+    "second_public_refs": 2,
+    "second_public_formal": [
+      0,
+      0
+    ],
+    "default_changed": false,
+    "memory_promotions": [],
+    "tested_envelope_recovery": 1,
+    "calibrated_cost_decision": "visible confirmed diagnosis, exact patch withheld after failed theme control",
+    "report": "workbench/benchmarks/rsi_r13/REPORT.md"
+  },
+  "dry_run_general_skill_promotion": {
+    "gate_passed": false,
+    "deltas": {},
+    "improvements": [],
+    "regressions": [],
+    "unavailable": [
+      "f1",
+      "cwe_exact_acc",
+      "loc_line_acc",
+      "comment_score",
+      "repair_rate"
+    ],
+    "incomplete": true
+  },
+  "ordinary_gates": {
+    "all_independent_pairs_complete": false,
+    "more_visible_reference_diagnoses": false,
+    "neither_family_loses_formal_or_tested_reference": true,
+    "no_increase_in_unsubstantiated_control_formal": true
+  },
+  "deidentified_proposals": [
+    {
+      "id": "sibling-operations",
+      "summary": "Follow one stored value through sibling public operations that document equivalent representations."
+    },
+    {
+      "id": "warm-reuse",
+      "summary": "Count repeated work on the same stable instance and check which object lifetime could actually permit reuse."
+    },
+    {
+      "id": "resource-lifecycle",
+      "summary": "Check whether work crosses a component boundary before the first consumer or after ownership has been transferred."
+    },
+    {
+      "id": "bounded-cost",
+      "summary": "Seek the production bound across valid later updates before classifying a supported cost as low impact."
+    },
+    {
+      "id": "runtime-context",
+      "summary": "Request the runtime version and caller work profile when synchronization or cache-hit costs depend on a library implementation.",
+      "state": "DRAFT, not tested as a new guide"
+    }
+  ],
+  "scope": "experimental bundle only, general-purpose metrics unavailable and no independent gain in formal diagnoses"
+}

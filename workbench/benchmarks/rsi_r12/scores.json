@@ -1,0 +1,2698 @@
+{
+  "totals": {
+    "public": {
+      "legacy/own": {
+        "metrics": {
+          "cases": 3,
+          "reference": 4,
+          "discovered": 1,
+          "nominated": 5,
+          "affirmed": 1,
+          "first_published": 0,
+          "first_refs": 0,
+          "published": 2,
+          "final_refs": 1,
+          "qualified_refs": 0,
+          "retained": 1,
+          "complete": 1,
+          "transport_complete": 1,
+          "missing_discovery": 3,
+          "missing_judgments": 0,
+          "supported_extras": 0,
+          "contradicted_extra": 1,
+          "uncertain_extra": 0,
+          "out_of_scope_extra": 0,
+          "failed_patches": 2,
+          "qualified_extras": 0,
+          "unverified_patches": 0,
+          "observations": 0,
+          "observed_refs": 0,
+          "patch_pending": 0,
+          "pending_refs": 0
+        },
+        "by_type": {
+          "business": {
+            "reference": 4,
+            "discovered": 1,
+            "final": 1,
+            "qualified": 0
+          },
+          "performance": {
+            "reference": 0,
+            "discovered": 0,
+            "final": 0,
+            "qualified": 0
+          },
+          "related_files": {
+            "reference": 3,
+            "discovered": 0,
+            "final": 0,
+            "qualified": 0
+          }
+        }
+      },
+      "legacy/all": {
+        "metrics": {
+          "cases": 3,
+          "reference": 4,
+          "discovered": 1,
+          "nominated": 10,
+          "affirmed": 1,
+          "first_published": 0,
+          "first_refs": 0,
+          "published": 3,
+          "final_refs": 1,
+          "qualified_refs": 0,
+          "retained": 1,
+          "complete": 1,
+          "transport_complete": 1,
+          "missing_discovery": 4,
+          "missing_judgments": 0,
+          "supported_extras": 0,
+          "contradicted_extra": 1,
+          "uncertain_extra": 0,
+          "out_of_scope_extra": 0,
+          "failed_patches": 3,
+          "qualified_extras": 0,
+          "unverified_patches": 0,
+          "observations": 0,
+          "observed_refs": 0,
+          "patch_pending": 0,
+          "pending_refs": 0
+        },
+        "by_type": {
+          "business": {
+            "reference": 4,
+            "discovered": 1,
+            "final": 1,
+            "qualified": 0
+          },
+          "performance": {
+            "reference": 0,
+            "discovered": 0,
+            "final": 0,
+            "qualified": 0
+          },
+          "related_files": {
+            "reference": 3,
+            "discovered": 0,
+            "final": 0,
+            "qualified": 0
+          }
+        }
+      },
+      "revised/own": {
+        "metrics": {
+          "cases": 3,
+          "reference": 4,
+          "discovered": 1,
+          "nominated": 5,
+          "affirmed": 1,
+          "first_published": 1,
+          "first_refs": 1,
+          "published": 1,
+          "final_refs": 1,
+          "qualified_refs": 0,
+          "retained": 1,
+          "complete": 0,
+          "transport_complete": 2,
+          "missing_discovery": 1,
+          "missing_judgments": 0,
+          "supported_extras": 0,
+          "contradicted_extra": 0,
+          "uncertain_extra": 0,
+          "out_of_scope_extra": 0,
+          "failed_patches": 1,
+          "qualified_extras": 0,
+          "unverified_patches": 0,
+          "observations": 1,
+          "observed_refs": 0,
+          "patch_pending": 0,
+          "pending_refs": 0
+        },
+        "by_type": {
+          "business": {
+            "reference": 4,
+            "discovered": 1,
+            "final": 1,
+            "qualified": 0
+          },
+          "performance": {
+            "reference": 0,
+            "discovered": 0,
+            "final": 0,
+            "qualified": 0
+          },
+          "related_files": {
+            "reference": 3,
+            "discovered": 0,
+            "final": 0,
+            "qualified": 0
+          }
+        }
+      },
+      "revised/all": {
+        "metrics": {
+          "cases": 3,
+          "reference": 4,
+          "discovered": 1,
+          "nominated": 10,
+          "affirmed": 1,
+          "first_published": 1,
+          "first_refs": 1,
+          "published": 2,
+          "final_refs": 1,
+          "qualified_refs": 0,
+          "retained": 1,
+          "complete": 0,
+          "transport_complete": 1,
+          "missing_discovery": 4,
+          "missing_judgments": 0,
+          "supported_extras": 0,
+          "contradicted_extra": 1,
+          "uncertain_extra": 0,
+          "out_of_scope_extra": 0,
+          "failed_patches": 2,
+          "qualified_extras": 0,
+          "unverified_patches": 0,
+          "observations": 1,
+          "observed_refs": 0,
+          "patch_pending": 1,
+          "pending_refs": 1
+        },
+        "by_type": {
+          "business": {
+            "reference": 4,
+            "discovered": 1,
+            "final": 1,
+            "qualified": 0
+          },
+          "performance": {
+            "reference": 0,
+            "discovered": 0,
+            "final": 0,
+            "qualified": 0
+          },
+          "related_files": {
+            "reference": 3,
+            "discovered": 0,
+            "final": 0,
+            "qualified": 0
+          }
+        }
+      }
+    },
+    "fixtures": {
+      "legacy/own": {
+        "metrics": {
+          "cases": 3,
+          "reference": 2,
+          "discovered": 2,
+          "nominated": 5,
+          "affirmed": 2,
+          "first_published": 0,
+          "first_refs": 0,
+          "published": 1,
+          "final_refs": 1,
+          "qualified_refs": 1,
+          "retained": 1,
+          "complete": 1,
+          "transport_complete": 3,
+          "missing_discovery": 0,
+          "missing_judgments": 0,
+          "supported_extras": 0,
+          "contradicted_extra": 0,
+          "uncertain_extra": 0,
+          "out_of_scope_extra": 0,
+          "failed_patches": 0,
+          "qualified_extras": 0,
+          "unverified_patches": 0,
+          "observations": 0,
+          "observed_refs": 0,
+          "patch_pending": 0,
+          "pending_refs": 0
+        },
+        "by_type": {
+          "business": {
+            "reference": 1,
+            "discovered": 1,
+            "final": 1,
+            "qualified": 1
+          },
+          "performance": {
+            "reference": 1,
+            "discovered": 1,
+            "final": 0,
+            "qualified": 0
+          },
+          "related_files": {
+            "reference": 2,
+            "discovered": 2,
+            "final": 1,
+            "qualified": 1
+          }
+        }
+      },
+      "legacy/all": {
+        "metrics": {
+          "cases": 3,
+          "reference": 2,
+          "discovered": 2,
+          "nominated": 9,
+          "affirmed": 2,
+          "first_published": 0,
+          "first_refs": 0,
+          "published": 2,
+          "final_refs": 1,
+          "qualified_refs": 1,
+          "retained": 1,
+          "complete": 1,
+          "transport_complete": 3,
+          "missing_discovery": 0,
+          "missing_judgments": 0,
+          "supported_extras": 0,
+          "contradicted_extra": 0,
+          "uncertain_extra": 0,
+          "out_of_scope_extra": 0,
+          "failed_patches": 0,
+          "qualified_extras": 0,
+          "unverified_patches": 0,
+          "observations": 0,
+          "observed_refs": 0,
+          "patch_pending": 0,
+          "pending_refs": 0
+        },
+        "by_type": {
+          "business": {
+            "reference": 1,
+            "discovered": 1,
+            "final": 1,
+            "qualified": 1
+          },
+          "performance": {
+            "reference": 1,
+            "discovered": 1,
+            "final": 0,
+            "qualified": 0
+          },
+          "related_files": {
+            "reference": 2,
+            "discovered": 2,
+            "final": 1,
+            "qualified": 1
+          }
+        }
+      },
+      "revised/own": {
+        "metrics": {
+          "cases": 3,
+          "reference": 2,
+          "discovered": 2,
+          "nominated": 4,
+          "affirmed": 2,
+          "first_published": 0,
+          "first_refs": 0,
+          "published": 1,
+          "final_refs": 1,
+          "qualified_refs": 1,
+          "retained": 1,
+          "complete": 1,
+          "transport_complete": 3,
+          "missing_discovery": 0,
+          "missing_judgments": 0,
+          "supported_extras": 0,
+          "contradicted_extra": 0,
+          "uncertain_extra": 0,
+          "out_of_scope_extra": 0,
+          "failed_patches": 0,
+          "qualified_extras": 0,
+          "unverified_patches": 0,
+          "observations": 0,
+          "observed_refs": 0,
+          "patch_pending": 2,
+          "pending_refs": 2
+        },
+        "by_type": {
+          "business": {
+            "reference": 1,
+            "discovered": 1,
+            "final": 1,
+            "qualified": 1
+          },
+          "performance": {
+            "reference": 1,
+            "discovered": 1,
+            "final": 0,
+            "qualified": 0
+          },
+          "related_files": {
+            "reference": 2,
+            "discovered": 2,
+            "final": 1,
+            "qualified": 1
+          }
+        }
+      },
+      "revised/all": {
+        "metrics": {
+          "cases": 3,
+          "reference": 2,
+          "discovered": 2,
+          "nominated": 9,
+          "affirmed": 2,
+          "first_published": 0,
+          "first_refs": 0,
+          "published": 1,
+          "final_refs": 1,
+          "qualified_refs": 1,
+          "retained": 1,
+          "complete": 1,
+          "transport_complete": 3,
+          "missing_discovery": 0,
+          "missing_judgments": 0,
+          "supported_extras": 0,
+          "contradicted_extra": 0,
+          "uncertain_extra": 0,
+          "out_of_scope_extra": 0,
+          "failed_patches": 0,
+          "qualified_extras": 0,
+          "unverified_patches": 0,
+          "observations": 0,
+          "observed_refs": 0,
+          "patch_pending": 4,
+          "pending_refs": 2
+        },
+        "by_type": {
+          "business": {
+            "reference": 1,
+            "discovered": 1,
+            "final": 1,
+            "qualified": 1
+          },
+          "performance": {
+            "reference": 1,
+            "discovered": 1,
+            "final": 0,
+            "qualified": 0
+          },
+          "related_files": {
+            "reference": 2,
+            "discovered": 2,
+            "final": 1,
+            "qualified": 1
+          }
+        }
+      }
+    }
+  },
+  "cases": {
+    "P1": {
+      "reference_status": "eligible",
+      "reference_ids": [
+        "R0",
+        "R2"
+      ],
+      "rows": {
+        "legacy/own": {
+          "metrics": {
+            "cases": 1,
+            "reference": 2,
+            "discovered": 0,
+            "nominated": 0,
+            "affirmed": 0,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 0,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 0,
+            "transport_complete": 0,
+            "missing_discovery": 2,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 2,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 2,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [
+            [
+              "legacy",
+              "business"
+            ],
+            [
+              "legacy",
+              "performance"
+            ]
+          ],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {},
+          "trace": {
+            "R0": {
+              "stage": "discovery_incomplete",
+              "discovery_ids": [],
+              "confirmed_ids": [],
+              "verdicts": {},
+              "host_reasons": {}
+            },
+            "R2": {
+              "stage": "discovery_incomplete",
+              "discovery_ids": [],
+              "confirmed_ids": [],
+              "verdicts": {},
+              "host_reasons": {}
+            }
+          }
+        },
+        "legacy/all": {
+          "metrics": {
+            "cases": 1,
+            "reference": 2,
+            "discovered": 0,
+            "nominated": 0,
+            "affirmed": 0,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 0,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 0,
+            "transport_complete": 0,
+            "missing_discovery": 3,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 2,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 2,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [
+            [
+              "legacy",
+              "business"
+            ],
+            [
+              "legacy",
+              "performance"
+            ],
+            [
+              "revised",
+              "business"
+            ]
+          ],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {},
+          "trace": {
+            "R0": {
+              "stage": "discovery_incomplete",
+              "discovery_ids": [],
+              "confirmed_ids": [],
+              "verdicts": {},
+              "host_reasons": {}
+            },
+            "R2": {
+              "stage": "discovery_incomplete",
+              "discovery_ids": [],
+              "confirmed_ids": [],
+              "verdicts": {},
+              "host_reasons": {}
+            }
+          }
+        },
+        "revised/own": {
+          "metrics": {
+            "cases": 1,
+            "reference": 2,
+            "discovered": 0,
+            "nominated": 0,
+            "affirmed": 0,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 0,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 0,
+            "transport_complete": 0,
+            "missing_discovery": 1,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 2,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 2,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [
+            [
+              "revised",
+              "business"
+            ]
+          ],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {},
+          "trace": {
+            "R0": {
+              "stage": "discovery_incomplete",
+              "discovery_ids": [],
+              "confirmed_ids": [],
+              "verdicts": {},
+              "host_reasons": {}
+            },
+            "R2": {
+              "stage": "discovery_incomplete",
+              "discovery_ids": [],
+              "confirmed_ids": [],
+              "verdicts": {},
+              "host_reasons": {}
+            }
+          }
+        },
+        "revised/all": {
+          "metrics": {
+            "cases": 1,
+            "reference": 2,
+            "discovered": 0,
+            "nominated": 0,
+            "affirmed": 0,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 0,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 0,
+            "transport_complete": 0,
+            "missing_discovery": 3,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 2,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 2,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [
+            [
+              "legacy",
+              "business"
+            ],
+            [
+              "legacy",
+              "performance"
+            ],
+            [
+              "revised",
+              "business"
+            ]
+          ],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {},
+          "trace": {
+            "R0": {
+              "stage": "discovery_incomplete",
+              "discovery_ids": [],
+              "confirmed_ids": [],
+              "verdicts": {},
+              "host_reasons": {}
+            },
+            "R2": {
+              "stage": "discovery_incomplete",
+              "discovery_ids": [],
+              "confirmed_ids": [],
+              "verdicts": {},
+              "host_reasons": {}
+            }
+          }
+        }
+      }
+    },
+    "P2": {
+      "reference_status": "none",
+      "reference_ids": [],
+      "rows": {
+        "legacy/own": {
+          "metrics": {
+            "cases": 1,
+            "reference": 0,
+            "discovered": 0,
+            "nominated": 1,
+            "affirmed": 0,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 1,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 0,
+            "transport_complete": 0,
+            "missing_discovery": 1,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 1,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 1,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [
+            [
+              "legacy",
+              "business"
+            ]
+          ],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [
+            "n9dcd193cf2"
+          ],
+          "patch_evidence": {
+            "n9dcd193cf2": {
+              "grade": "fails_control",
+              "basis": "anonymous_candidate",
+              "card_id": "vd7ffa200fb"
+            }
+          },
+          "trace": {}
+        },
+        "legacy/all": {
+          "metrics": {
+            "cases": 1,
+            "reference": 0,
+            "discovered": 0,
+            "nominated": 3,
+            "affirmed": 0,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 1,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 0,
+            "transport_complete": 0,
+            "missing_discovery": 1,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 1,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 1,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [
+            [
+              "legacy",
+              "business"
+            ]
+          ],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [
+            "n9dcd193cf2"
+          ],
+          "patch_evidence": {
+            "n9dcd193cf2": {
+              "grade": "fails_control",
+              "basis": "anonymous_candidate",
+              "card_id": "vd7ffa200fb"
+            }
+          },
+          "trace": {}
+        },
+        "revised/own": {
+          "metrics": {
+            "cases": 1,
+            "reference": 0,
+            "discovered": 0,
+            "nominated": 2,
+            "affirmed": 0,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 0,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 0,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {},
+          "trace": {}
+        },
+        "revised/all": {
+          "metrics": {
+            "cases": 1,
+            "reference": 0,
+            "discovered": 0,
+            "nominated": 3,
+            "affirmed": 0,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 1,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 0,
+            "transport_complete": 0,
+            "missing_discovery": 1,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 1,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 1,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [
+            [
+              "legacy",
+              "business"
+            ]
+          ],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [
+            "n9dcd193cf2"
+          ],
+          "patch_evidence": {
+            "n9dcd193cf2": {
+              "grade": "fails_control",
+              "basis": "anonymous_candidate",
+              "card_id": "vaa70f3fb92"
+            }
+          },
+          "trace": {}
+        }
+      }
+    },
+    "P3": {
+      "reference_status": "eligible",
+      "reference_ids": [
+        "R0",
+        "R1"
+      ],
+      "rows": {
+        "legacy/own": {
+          "metrics": {
+            "cases": 1,
+            "reference": 2,
+            "discovered": 1,
+            "nominated": 4,
+            "affirmed": 1,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 1,
+            "final_refs": 1,
+            "qualified_refs": 0,
+            "retained": 1,
+            "complete": 1,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 1,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 2,
+              "discovered": 1,
+              "final": 1,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 1,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [
+            "R1"
+          ],
+          "final_reference_ids": [
+            "R1"
+          ],
+          "confirmed_reference_ids": [
+            "R1"
+          ],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [
+            "nbd15561b2e"
+          ],
+          "patch_evidence": {
+            "nbd15561b2e": {
+              "grade": "fails_control",
+              "basis": "anonymous_candidate",
+              "card_id": "v1aac2fb881"
+            }
+          },
+          "trace": {
+            "R0": {
+              "stage": "not_discovered",
+              "discovery_ids": [],
+              "confirmed_ids": [],
+              "verdicts": {},
+              "host_reasons": {}
+            },
+            "R1": {
+              "stage": "published_after_patch_repair",
+              "discovery_ids": [
+                "nbd15561b2e"
+              ],
+              "confirmed_ids": [
+                "nbd15561b2e"
+              ],
+              "verdicts": {
+                "nbd15561b2e": "CONFIRMED_STATIC"
+              },
+              "host_reasons": {}
+            }
+          }
+        },
+        "legacy/all": {
+          "metrics": {
+            "cases": 1,
+            "reference": 2,
+            "discovered": 1,
+            "nominated": 7,
+            "affirmed": 1,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 2,
+            "final_refs": 1,
+            "qualified_refs": 0,
+            "retained": 1,
+            "complete": 1,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 2,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 2,
+              "discovered": 1,
+              "final": 1,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 1,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [
+            "R1"
+          ],
+          "final_reference_ids": [
+            "R1"
+          ],
+          "confirmed_reference_ids": [
+            "R1"
+          ],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [
+            "n06fee05e15",
+            "nbd15561b2e"
+          ],
+          "patch_evidence": {
+            "n06fee05e15": {
+              "grade": "fails_control",
+              "basis": "anonymous_candidate",
+              "card_id": "vb6a13e1926"
+            },
+            "nbd15561b2e": {
+              "grade": "fails_control",
+              "basis": "anonymous_candidate",
+              "card_id": "v1aac2fb881"
+            }
+          },
+          "trace": {
+            "R0": {
+              "stage": "not_discovered",
+              "discovery_ids": [],
+              "confirmed_ids": [],
+              "verdicts": {},
+              "host_reasons": {}
+            },
+            "R1": {
+              "stage": "published_after_patch_repair",
+              "discovery_ids": [
+                "n06fee05e15",
+                "nbd15561b2e"
+              ],
+              "confirmed_ids": [
+                "n06fee05e15",
+                "nbd15561b2e"
+              ],
+              "verdicts": {
+                "n06fee05e15": "CONFIRMED_STATIC",
+                "nbd15561b2e": "CONFIRMED_STATIC"
+              },
+              "host_reasons": {}
+            }
+          }
+        },
+        "revised/own": {
+          "metrics": {
+            "cases": 1,
+            "reference": 2,
+            "discovered": 1,
+            "nominated": 3,
+            "affirmed": 1,
+            "first_published": 1,
+            "first_refs": 1,
+            "published": 1,
+            "final_refs": 1,
+            "qualified_refs": 0,
+            "retained": 1,
+            "complete": 0,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 1,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 1,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 2,
+              "discovered": 1,
+              "final": 1,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 1,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [
+            "R1"
+          ],
+          "final_reference_ids": [
+            "R1"
+          ],
+          "confirmed_reference_ids": [
+            "R1"
+          ],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [
+            "n06fee05e15"
+          ],
+          "patch_evidence": {
+            "n06fee05e15": {
+              "grade": "fails_control",
+              "basis": "anonymous_candidate",
+              "card_id": "vf32c3f946a"
+            }
+          },
+          "trace": {
+            "R0": {
+              "stage": "not_discovered",
+              "discovery_ids": [],
+              "confirmed_ids": [],
+              "verdicts": {},
+              "host_reasons": {}
+            },
+            "R1": {
+              "stage": "published_first",
+              "discovery_ids": [
+                "n06fee05e15"
+              ],
+              "confirmed_ids": [
+                "n06fee05e15"
+              ],
+              "verdicts": {
+                "n06fee05e15": "CONFIRMED_STATIC"
+              },
+              "host_reasons": {}
+            }
+          }
+        },
+        "revised/all": {
+          "metrics": {
+            "cases": 1,
+            "reference": 2,
+            "discovered": 1,
+            "nominated": 7,
+            "affirmed": 1,
+            "first_published": 1,
+            "first_refs": 1,
+            "published": 1,
+            "final_refs": 1,
+            "qualified_refs": 0,
+            "retained": 1,
+            "complete": 0,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 1,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 1,
+            "observed_refs": 0,
+            "patch_pending": 1,
+            "pending_refs": 1
+          },
+          "by_type": {
+            "business": {
+              "reference": 2,
+              "discovered": 1,
+              "final": 1,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 1,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [
+            "R1"
+          ],
+          "final_reference_ids": [
+            "R1"
+          ],
+          "confirmed_reference_ids": [
+            "R1"
+          ],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [
+            "R1"
+          ],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [
+            "n06fee05e15"
+          ],
+          "patch_evidence": {
+            "n06fee05e15": {
+              "grade": "fails_control",
+              "basis": "anonymous_candidate",
+              "card_id": "vf32c3f946a"
+            }
+          },
+          "trace": {
+            "R0": {
+              "stage": "not_discovered",
+              "discovery_ids": [],
+              "confirmed_ids": [],
+              "verdicts": {},
+              "host_reasons": {}
+            },
+            "R1": {
+              "stage": "published_first",
+              "discovery_ids": [
+                "n06fee05e15",
+                "nbd15561b2e"
+              ],
+              "confirmed_ids": [
+                "n06fee05e15",
+                "nbd15561b2e"
+              ],
+              "verdicts": {
+                "n06fee05e15": "CONFIRMED_STATIC",
+                "nbd15561b2e": "CONFIRMED_STATIC"
+              },
+              "host_reasons": {
+                "nbd15561b2e": "patch_pending: source_edits failed verification: source_edits require no alternative diff unless equivalence checking is explicitly enabled; missing unified patch_diff"
+              }
+            }
+          }
+        }
+      }
+    },
+    "F01": {
+      "reference_status": "none",
+      "reference_ids": [],
+      "rows": {
+        "legacy/own": {
+          "metrics": {
+            "cases": 1,
+            "reference": 0,
+            "discovered": 0,
+            "nominated": 0,
+            "affirmed": 0,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 0,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 1,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {},
+          "trace": {}
+        },
+        "legacy/all": {
+          "metrics": {
+            "cases": 1,
+            "reference": 0,
+            "discovered": 0,
+            "nominated": 0,
+            "affirmed": 0,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 0,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 1,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {},
+          "trace": {}
+        },
+        "revised/own": {
+          "metrics": {
+            "cases": 1,
+            "reference": 0,
+            "discovered": 0,
+            "nominated": 0,
+            "affirmed": 0,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 0,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 1,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {},
+          "trace": {}
+        },
+        "revised/all": {
+          "metrics": {
+            "cases": 1,
+            "reference": 0,
+            "discovered": 0,
+            "nominated": 0,
+            "affirmed": 0,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 0,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 1,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {},
+          "trace": {}
+        }
+      }
+    },
+    "F02": {
+      "reference_status": "eligible",
+      "reference_ids": [
+        "R1"
+      ],
+      "rows": {
+        "legacy/own": {
+          "metrics": {
+            "cases": 1,
+            "reference": 1,
+            "discovered": 1,
+            "nominated": 2,
+            "affirmed": 1,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 1,
+            "final_refs": 1,
+            "qualified_refs": 1,
+            "retained": 1,
+            "complete": 0,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 1,
+              "qualified": 1
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 1,
+              "qualified": 1
+            }
+          },
+          "raw_reference_ids": [
+            "R1"
+          ],
+          "final_reference_ids": [
+            "R1"
+          ],
+          "confirmed_reference_ids": [
+            "R1"
+          ],
+          "qualified_reference_ids": [
+            "R1"
+          ],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {
+            "n36190f3ae4": {
+              "grade": "behavior_pass",
+              "basis": "anonymous_candidate",
+              "card_id": "vea5cf8640f"
+            }
+          },
+          "trace": {
+            "R1": {
+              "stage": "published_after_patch_repair",
+              "discovery_ids": [
+                "n36190f3ae4",
+                "n82c5dabae1"
+              ],
+              "confirmed_ids": [
+                "n36190f3ae4",
+                "n82c5dabae1"
+              ],
+              "verdicts": {
+                "n36190f3ae4": "CONFIRMED_STATIC",
+                "n82c5dabae1": "CONFIRMED_STATIC"
+              },
+              "host_reasons": {
+                "n82c5dabae1": "grounding_failed: source_edits failed verification: source_edits require one ordinary finding, a valid root file and no alternative diff; missing unified patch_diff"
+              }
+            }
+          }
+        },
+        "legacy/all": {
+          "metrics": {
+            "cases": 1,
+            "reference": 1,
+            "discovered": 1,
+            "nominated": 4,
+            "affirmed": 1,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 2,
+            "final_refs": 1,
+            "qualified_refs": 1,
+            "retained": 1,
+            "complete": 0,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 1,
+              "qualified": 1
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 1,
+              "qualified": 1
+            }
+          },
+          "raw_reference_ids": [
+            "R1"
+          ],
+          "final_reference_ids": [
+            "R1"
+          ],
+          "confirmed_reference_ids": [
+            "R1"
+          ],
+          "qualified_reference_ids": [
+            "R1"
+          ],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {
+            "n36190f3ae4": {
+              "grade": "behavior_pass",
+              "basis": "anonymous_candidate",
+              "card_id": "vea5cf8640f"
+            },
+            "nefb0bf5c2f": {
+              "grade": "behavior_pass",
+              "basis": "anonymous_candidate",
+              "card_id": "ve54281cde9"
+            }
+          },
+          "trace": {
+            "R1": {
+              "stage": "published_after_patch_repair",
+              "discovery_ids": [
+                "n36190f3ae4",
+                "n3ec6e5ce15",
+                "n82c5dabae1",
+                "nefb0bf5c2f"
+              ],
+              "confirmed_ids": [
+                "n36190f3ae4",
+                "n3ec6e5ce15",
+                "n82c5dabae1",
+                "nefb0bf5c2f"
+              ],
+              "verdicts": {
+                "n36190f3ae4": "CONFIRMED_STATIC",
+                "n3ec6e5ce15": "CONFIRMED_STATIC",
+                "n82c5dabae1": "CONFIRMED_STATIC",
+                "nefb0bf5c2f": "CONFIRMED_STATIC"
+              },
+              "host_reasons": {
+                "n3ec6e5ce15": "grounding_failed: source_edits failed verification: each source edit needs start_line, old_lines and new_lines; missing unified patch_diff",
+                "n82c5dabae1": "grounding_failed: source_edits failed verification: source_edits require one ordinary finding, a valid root file and no alternative diff; missing unified patch_diff"
+              }
+            }
+          }
+        },
+        "revised/own": {
+          "metrics": {
+            "cases": 1,
+            "reference": 1,
+            "discovered": 1,
+            "nominated": 2,
+            "affirmed": 1,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 1,
+            "final_refs": 1,
+            "qualified_refs": 1,
+            "retained": 1,
+            "complete": 0,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 1,
+            "pending_refs": 1
+          },
+          "by_type": {
+            "business": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 1,
+              "qualified": 1
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 1,
+              "qualified": 1
+            }
+          },
+          "raw_reference_ids": [
+            "R1"
+          ],
+          "final_reference_ids": [
+            "R1"
+          ],
+          "confirmed_reference_ids": [
+            "R1"
+          ],
+          "qualified_reference_ids": [
+            "R1"
+          ],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [
+            "R1"
+          ],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {
+            "n3ec6e5ce15": {
+              "grade": "behavior_pass",
+              "basis": "identical_executed_fixture_patch",
+              "card_id": "vddc54278df",
+              "patch_sha256": "20705be3ac6795bd9619172c15c3393054ca4fae583f3d482e896bc4549f4e13"
+            }
+          },
+          "trace": {
+            "R1": {
+              "stage": "published_after_patch_repair",
+              "discovery_ids": [
+                "n3ec6e5ce15",
+                "nefb0bf5c2f"
+              ],
+              "confirmed_ids": [
+                "n3ec6e5ce15",
+                "nefb0bf5c2f"
+              ],
+              "verdicts": {
+                "n3ec6e5ce15": "CONFIRMED_STATIC",
+                "nefb0bf5c2f": "CONFIRMED_STATIC"
+              },
+              "host_reasons": {
+                "nefb0bf5c2f": "patch_pending: source_edits failed verification: source_edits require one ordinary finding, a valid root file and no alternative diff; missing unified patch_diff"
+              }
+            }
+          }
+        },
+        "revised/all": {
+          "metrics": {
+            "cases": 1,
+            "reference": 1,
+            "discovered": 1,
+            "nominated": 4,
+            "affirmed": 1,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 1,
+            "final_refs": 1,
+            "qualified_refs": 1,
+            "retained": 1,
+            "complete": 0,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 2,
+            "pending_refs": 1
+          },
+          "by_type": {
+            "business": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 1,
+              "qualified": 1
+            },
+            "performance": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 1,
+              "qualified": 1
+            }
+          },
+          "raw_reference_ids": [
+            "R1"
+          ],
+          "final_reference_ids": [
+            "R1"
+          ],
+          "confirmed_reference_ids": [
+            "R1"
+          ],
+          "qualified_reference_ids": [
+            "R1"
+          ],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [
+            "R1"
+          ],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {
+            "n36190f3ae4": {
+              "grade": "behavior_pass",
+              "basis": "anonymous_candidate",
+              "card_id": "vddc54278df"
+            }
+          },
+          "trace": {
+            "R1": {
+              "stage": "published_after_patch_repair",
+              "discovery_ids": [
+                "n36190f3ae4",
+                "n3ec6e5ce15",
+                "n82c5dabae1",
+                "nefb0bf5c2f"
+              ],
+              "confirmed_ids": [
+                "n36190f3ae4",
+                "n3ec6e5ce15",
+                "n82c5dabae1",
+                "nefb0bf5c2f"
+              ],
+              "verdicts": {
+                "n36190f3ae4": "CONFIRMED_STATIC",
+                "n3ec6e5ce15": "CONFIRMED_STATIC",
+                "n82c5dabae1": "CONFIRMED_STATIC",
+                "nefb0bf5c2f": "CONFIRMED_STATIC"
+              },
+              "host_reasons": {
+                "n82c5dabae1": "patch_pending: source_edits failed verification: source_edits require one ordinary finding, a valid root file and no alternative diff; missing unified patch_diff",
+                "nefb0bf5c2f": "patch_pending: source_edits failed verification: source_edits require one ordinary finding, a valid root file and no alternative diff; missing unified patch_diff"
+              }
+            }
+          }
+        }
+      }
+    },
+    "F03": {
+      "reference_status": "eligible",
+      "reference_ids": [
+        "R1"
+      ],
+      "rows": {
+        "legacy/own": {
+          "metrics": {
+            "cases": 1,
+            "reference": 1,
+            "discovered": 1,
+            "nominated": 3,
+            "affirmed": 1,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 0,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 0,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [
+            "R1"
+          ],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [
+            "R1"
+          ],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {},
+          "trace": {
+            "R1": {
+              "stage": "blocked_after_confirmation",
+              "discovery_ids": [
+                "n6693af9cc9",
+                "necc1daa66b"
+              ],
+              "confirmed_ids": [
+                "n6693af9cc9",
+                "necc1daa66b"
+              ],
+              "verdicts": {
+                "n6693af9cc9": "CONFIRMED_STATIC",
+                "necc1daa66b": "CONFIRMED_STATIC"
+              },
+              "host_reasons": {
+                "n6693af9cc9": "grounding_failed: source_edits failed verification: source_edits require one ordinary finding, a valid root file and no alternative diff; missing unified patch_diff",
+                "necc1daa66b": "grounding_failed: source_edits failed verification: source_edits require one ordinary finding, a valid root file and no alternative diff; missing unified patch_diff"
+              }
+            }
+          }
+        },
+        "legacy/all": {
+          "metrics": {
+            "cases": 1,
+            "reference": 1,
+            "discovered": 1,
+            "nominated": 5,
+            "affirmed": 1,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 0,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 0,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 0,
+            "pending_refs": 0
+          },
+          "by_type": {
+            "business": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [
+            "R1"
+          ],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [
+            "R1"
+          ],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {},
+          "trace": {
+            "R1": {
+              "stage": "blocked_after_confirmation",
+              "discovery_ids": [
+                "n6693af9cc9",
+                "n84b89a99ad",
+                "n97905dab60",
+                "necc1daa66b"
+              ],
+              "confirmed_ids": [
+                "n6693af9cc9",
+                "n84b89a99ad",
+                "n97905dab60",
+                "necc1daa66b"
+              ],
+              "verdicts": {
+                "n6693af9cc9": "CONFIRMED_STATIC",
+                "n84b89a99ad": "CONFIRMED_STATIC",
+                "n97905dab60": "CONFIRMED_STATIC",
+                "necc1daa66b": "CONFIRMED_STATIC"
+              },
+              "host_reasons": {
+                "n6693af9cc9": "grounding_failed: source_edits failed verification: source_edits require one ordinary finding, a valid root file and no alternative diff; missing unified patch_diff",
+                "n84b89a99ad": "grounding_failed: source_edits failed verification: source_edits require one ordinary finding, a valid root file and no alternative diff; missing unified patch_diff",
+                "n97905dab60": "grounding_failed: source_edits failed verification: source_edits require one ordinary finding, a valid root file and no alternative diff; missing unified patch_diff",
+                "necc1daa66b": "grounding_failed: source_edits failed verification: source_edits require one ordinary finding, a valid root file and no alternative diff; missing unified patch_diff"
+              }
+            }
+          }
+        },
+        "revised/own": {
+          "metrics": {
+            "cases": 1,
+            "reference": 1,
+            "discovered": 1,
+            "nominated": 2,
+            "affirmed": 1,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 0,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 0,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 1,
+            "pending_refs": 1
+          },
+          "by_type": {
+            "business": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [
+            "R1"
+          ],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [
+            "R1"
+          ],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [
+            "R1"
+          ],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {},
+          "trace": {
+            "R1": {
+              "stage": "blocked_after_confirmation",
+              "discovery_ids": [
+                "n84b89a99ad",
+                "n97905dab60"
+              ],
+              "confirmed_ids": [
+                "n84b89a99ad",
+                "n97905dab60"
+              ],
+              "verdicts": {
+                "n84b89a99ad": "CONFIRMED_STATIC",
+                "n97905dab60": "CONFIRMED_STATIC"
+              },
+              "host_reasons": {
+                "n84b89a99ad": "patch_pending: source_edits failed verification: source_edits require one ordinary finding, a valid root file and no alternative diff; missing unified patch_diff",
+                "n97905dab60": "grounding_failed: expected an object for reason"
+              }
+            }
+          }
+        },
+        "revised/all": {
+          "metrics": {
+            "cases": 1,
+            "reference": 1,
+            "discovered": 1,
+            "nominated": 5,
+            "affirmed": 1,
+            "first_published": 0,
+            "first_refs": 0,
+            "published": 0,
+            "final_refs": 0,
+            "qualified_refs": 0,
+            "retained": 0,
+            "complete": 0,
+            "transport_complete": 1,
+            "missing_discovery": 0,
+            "missing_judgments": 0,
+            "supported_extras": 0,
+            "contradicted_extra": 0,
+            "uncertain_extra": 0,
+            "out_of_scope_extra": 0,
+            "failed_patches": 0,
+            "qualified_extras": 0,
+            "unverified_patches": 0,
+            "observations": 0,
+            "observed_refs": 0,
+            "patch_pending": 2,
+            "pending_refs": 1
+          },
+          "by_type": {
+            "business": {
+              "reference": 0,
+              "discovered": 0,
+              "final": 0,
+              "qualified": 0
+            },
+            "performance": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 0,
+              "qualified": 0
+            },
+            "related_files": {
+              "reference": 1,
+              "discovered": 1,
+              "final": 0,
+              "qualified": 0
+            }
+          },
+          "raw_reference_ids": [
+            "R1"
+          ],
+          "final_reference_ids": [],
+          "confirmed_reference_ids": [
+            "R1"
+          ],
+          "qualified_reference_ids": [],
+          "observation_reference_ids": [],
+          "pending_patch_reference_ids": [
+            "R1"
+          ],
+          "unavailable_discovery": [],
+          "unavailable_judgments": [],
+          "reported_extra_keys": [],
+          "qualified_extra_keys": [],
+          "counterexample_patch_ids": [],
+          "patch_evidence": {},
+          "trace": {
+            "R1": {
+              "stage": "blocked_after_confirmation",
+              "discovery_ids": [
+                "n6693af9cc9",
+                "n84b89a99ad",
+                "n97905dab60",
+                "necc1daa66b"
+              ],
+              "confirmed_ids": [
+                "n6693af9cc9",
+                "n84b89a99ad",
+                "n97905dab60",
+                "necc1daa66b"
+              ],
+              "verdicts": {
+                "n6693af9cc9": "CONFIRMED_STATIC",
+                "n84b89a99ad": "CONFIRMED_STATIC",
+                "n97905dab60": "CONFIRMED_STATIC",
+                "necc1daa66b": "CONFIRMED_STATIC"
+              },
+              "host_reasons": {
+                "n6693af9cc9": "patch_pending: source_edits failed verification: source_edits require one ordinary finding, a valid root file and no alternative diff; missing unified patch_diff",
+                "n84b89a99ad": "patch_pending: source_edits failed verification: source_edits require one ordinary finding, a valid root file and no alternative diff; missing unified patch_diff",
+                "n97905dab60": "grounding_failed: expected an object for reason",
+                "necc1daa66b": "grounding_failed: expected an object for reason"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "calls": {
+    "fixtures": {
+      "invocations": 42,
+      "accepted": 34,
+      "reported_model": 42,
+      "rejected": 8,
+      "ended": 42,
+      "stop_end_turn": 42,
+      "output_64000": 0,
+      "input_tokens": 96194,
+      "output_tokens": 210026,
+      "cache_read_input_tokens": 0
+    },
+    "public": {
+      "invocations": 38,
+      "accepted": 25,
+      "reported_model": 38,
+      "rejected": 13,
+      "ended": 30,
+      "stop_stop_sequence": 8,
+      "output_64000": 8,
+      "input_tokens": 224168,
+      "output_tokens": 1077815,
+      "cache_read_input_tokens": 244352,
+      "stop_end_turn": 30
+    },
+    "development": {
+      "invocations": 8,
+      "accepted": 8,
+      "reported_model": 8,
+      "rejected": 0,
+      "ended": 8,
+      "stop_end_turn": 8,
+      "output_64000": 0,
+      "input_tokens": 52380,
+      "output_tokens": 142902,
+      "cache_read_input_tokens": 28544
+    },
+    "contract_dev": {
+      "invocations": 2,
+      "accepted": 2,
+      "reported_model": 2,
+      "rejected": 0,
+      "ended": 2,
+      "stop_end_turn": 2,
+      "output_64000": 0,
+      "input_tokens": 12489,
+      "output_tokens": 13630,
+      "cache_read_input_tokens": 0
+    },
+    "cost_units_dev": {
+      "invocations": 2,
+      "accepted": 2,
+      "reported_model": 2,
+      "rejected": 0,
+      "ended": 2,
+      "stop_end_turn": 2,
+      "output_64000": 0,
+      "input_tokens": 17793,
+      "output_tokens": 12949,
+      "cache_read_input_tokens": 0
+    },
+    "coverage_rerun/runs": {
+      "invocations": 9,
+      "accepted": 6,
+      "reported_model": 9,
+      "rejected": 3,
+      "ended": 8,
+      "stop_end_turn": 8,
+      "output_64000": 1,
+      "input_tokens": 47302,
+      "output_tokens": 250151,
+      "cache_read_input_tokens": 55680,
+      "stop_stop_sequence": 1
+    },
+    "consumer_dev": {
+      "invocations": 2,
+      "accepted": 2,
+      "reported_model": 2,
+      "rejected": 0,
+      "ended": 2,
+      "stop_end_turn": 2,
+      "output_64000": 0,
+      "input_tokens": 9752,
+      "output_tokens": 55587,
+      "cache_read_input_tokens": 9216
+    }
+  },
+  "paired_transport_complete": {
+    "public": {
+      "ids": [
+        "P3"
+      ],
+      "metrics": {
+        "legacy": {
+          "cases": 1,
+          "reference": 2,
+          "discovered": 1,
+          "nominated": 4,
+          "affirmed": 1,
+          "published": 1,
+          "final_refs": 1,
+          "retained": 1,
+          "complete": 1,
+          "transport_complete": 1,
+          "failed_patches": 1
+        },
+        "revised": {
+          "cases": 1,
+          "reference": 2,
+          "discovered": 1,
+          "nominated": 3,
+          "affirmed": 1,
+          "first_published": 1,
+          "first_refs": 1,
+          "published": 1,
+          "final_refs": 1,
+          "retained": 1,
+          "transport_complete": 1,
+          "failed_patches": 1,
+          "observations": 1
+        }
+      }
+    },
+    "fixtures": {
+      "ids": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "metrics": {
+        "legacy": {
+          "cases": 3,
+          "complete": 1,
+          "transport_complete": 3,
+          "reference": 2,
+          "discovered": 2,
+          "nominated": 5,
+          "affirmed": 2,
+          "published": 1,
+          "final_refs": 1,
+          "qualified_refs": 1,
+          "retained": 1
+        },
+        "revised": {
+          "cases": 3,
+          "complete": 1,
+          "transport_complete": 3,
+          "reference": 2,
+          "discovered": 2,
+          "nominated": 4,
+          "affirmed": 2,
+          "published": 1,
+          "final_refs": 1,
+          "qualified_refs": 1,
+          "retained": 1,
+          "patch_pending": 2,
+          "pending_refs": 2
+        }
+      }
+    }
+  },
+  "scope": "Observed deliveries include partial cases. Missing discovery and judgments are not zero-recall observations. Shared nominations, own nominations and patch controls are separate."
+}

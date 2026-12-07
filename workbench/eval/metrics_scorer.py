@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -41,7 +42,10 @@ def _best_loc_match(pred: dict[str, Any], gt: dict[str, Any], tol: int) -> tuple
             continue
         ps = int(p_loc.get("start_line") or 0)
         pe = int(p_loc.get("end_line") or ps)
-        if not (pe + tol < gt_s or gt_e + tol < ps):
+        if gt_s <= 0:
+            if gt.get("primary_cwe") and str(gt["primary_cwe"]).upper() == str(pred.get("primary_cwe", "")).upper():
+                matched = True  # File + independently annotated CWE; no line accuracy credit.
+        elif ps > 0 and not (pe + tol < gt_s or gt_e + tol < ps):
             matched = True
         best_iou = max(best_iou, _span_iou(ps, pe, gt_s, gt_e))
         if gt_sym and str(p_loc.get("symbol", "")).strip() == gt_sym:
@@ -96,16 +100,33 @@ def score_cases(
         tp = fp = fn = 0
         cwe_exact = cwe_hier = 0
         loc_file = loc_sym = sym_gt_count = loc_line = 0
+        file_gt_count = line_gt_count = incomplete = 0
         iou_sum = 0.0
         comment_scores: list[float] = []
         repair_attempts = repair_clean = 0
 
         for case in bucket_cases:
-            preds = list((case.get("predicted") or {}).get("findings", []))
+            prediction = case.get("predicted")
+            if (not isinstance(prediction, dict) or prediction.get("review_status", "complete") != "complete"
+                    or not isinstance(prediction.get("findings"), list)
+                    or not all(isinstance(p, dict) for p in prediction["findings"])):
+                incomplete += 1
+                continue
+            preds = prediction["findings"]
             gts = list(case.get("ground_truth", []))
             used_preds: set[int] = set()
+            gt_files = Counter(_norm_file(str((g.get("root_cause_location") or g)["file"]))
+                               for g in gts if (g.get("root_cause_location") or g).get("file"))
+            pred_files = Counter(_norm_file(str(p["root_cause_location"]["file"])) for p in preds
+                                 if (p.get("root_cause_location") or {}).get("file"))
+            loc_file += sum((gt_files & pred_files).values())
 
             for gt in gts:
+                annotation = gt.get("root_cause_location") or gt
+                file_gt_count += bool(annotation.get("file"))
+                has_line = bool(annotation.get("file") and int(annotation.get("start_line") or 0) > 0)
+                line_gt_count += has_line
+                sym_gt_count += bool(annotation.get("symbol"))
                 best_idx = None
                 best_score = (-1, -1.0)
                 gt_cwe = str(gt.get("primary_cwe", "")).upper()
@@ -129,15 +150,14 @@ def score_cases(
                 tp += 1
                 pred = preds[best_idx]
                 loc_ok, iou, sym_ok = _best_loc_match(pred, gt, line_tolerance)
-                loc_file += 1
-                if loc_ok:
+                if has_line and iou > 0:
                     loc_line += 1
                 gt_sym = str((gt.get("root_cause_location") or {}).get("symbol", gt.get("symbol", ""))).strip()
                 if gt_sym:
-                    sym_gt_count += 1
                     if sym_ok:
                         loc_sym += 1
-                iou_sum += iou
+                if has_line:
+                    iou_sum += iou
 
                 p_cwe = str(pred.get("primary_cwe", "")).upper()
                 if p_cwe == gt_cwe:
@@ -162,21 +182,23 @@ def score_cases(
         f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) else 0.0
         return {
             "case_count": len(bucket_cases),
+            "incomplete": incomplete,
             "tp": tp,
             "fp": fp,
             "fn": fn,
             "precision": round(precision, 4),
             "recall": round(recall, 4),
             "f1": round(f1, 4),
-            "cwe_exact_acc": round(cwe_exact / tp, 4) if tp else 0.0,
-            "cwe_hierarchy_acc": round(cwe_hier / tp, 4) if tp else 0.0,
-            "loc_file_acc": round(loc_file / tp, 4) if tp else 0.0,
+            "cwe_exact_acc": round(cwe_exact / tp, 4) if tp else None,
+            "cwe_hierarchy_acc": round(cwe_hier / tp, 4) if tp else None,
+            "loc_file_acc": round(loc_file / file_gt_count, 4) if file_gt_count else None,
+            "annotated_lines": line_gt_count,
             "loc_symbol_acc": round(loc_sym / sym_gt_count, 4) if sym_gt_count else None,
-            "loc_line_acc": round(loc_line / tp, 4) if tp else 0.0,
-            "loc_mean_iou": round(iou_sum / tp, 4) if tp else 0.0,
-            "comment_score": round(sum(comment_scores) / len(comment_scores), 4) if comment_scores else 0.0,
-            "repair_rate": round(repair_clean / max(1, tp), 4) if tp else 0.0,
-            "patch_apply_rate": round(repair_clean / repair_attempts, 4) if repair_attempts else 0.0,
+            "loc_line_acc": round(loc_line / line_gt_count, 4) if line_gt_count else None,
+            "loc_mean_iou": round(iou_sum / line_gt_count, 4) if line_gt_count else None,
+            "comment_score": round(sum(comment_scores) / len(comment_scores), 4) if comment_scores else None,
+            "repair_rate": round(repair_clean / tp, 4) if tp else None,
+            "patch_apply_rate": round(repair_clean / repair_attempts, 4) if repair_attempts else None,
         }
 
     return {

@@ -4781,6 +4781,295 @@
         "improvements": [],
         "regressions": []
       }
+    },
+    {
+      "round": "v6-clean -> R9 engineering corrections and falsifier experiment",
+      "date": "2026-12-04",
+      "status": "engineering_fixes_validated",
+      "semantic_prompt_status": "rejected",
+      "memory_promotions": [],
+      "baseline_commit": "e8fe3eeeb8dd4f994b3db9cbd64a0c0b31ef1a53",
+      "delivery_skill_sha256": "8f4b8041c73a0ef9e187ab9d69b53c16ce3058a195ddb86faa1ec4ce320cc6b9",
+      "decision_reason": "Ship verified corrections to MR input, grounding, patch publication and the classification catalog. The generic falsifier draft made no measurable improvement on either split and stays in the workbench.",
+      "git_scope": {
+        "baseline": 10,
+        "candidate": 26,
+        "planned": 26
+      },
+      "archived_patch_delivery": {
+        "cases": 28,
+        "candidates": 49,
+        "input_patches": 16,
+        "baseline_delivered": 16,
+        "baseline_git_accepted": 8,
+        "candidate_delivered": 12,
+        "candidate_git_accepted": 12,
+        "baseline_valid_inputs_lost": 0,
+        "withheld_invalid_inputs": 4
+      },
+      "dev_pareto_gate": {
+        "gate_passed": false,
+        "deltas": {
+          "f1": 0.0,
+          "cwe_exact_acc": 0.0,
+          "loc_line_acc": 0.0,
+          "comment_score": 0.0,
+          "repair_rate": 0.0
+        },
+        "improvements": [],
+        "regressions": [],
+        "unavailable": [],
+        "incomplete": false
+      },
+      "holdout_pareto_gate": {
+        "gate_passed": false,
+        "deltas": {
+          "f1": 0.0,
+          "cwe_exact_acc": 0.0,
+          "loc_line_acc": 0.0,
+          "comment_score": 0.0,
+          "repair_rate": 0.0
+        },
+        "improvements": [],
+        "regressions": [],
+        "unavailable": [],
+        "incomplete": false
+      },
+      "external_development": {
+        "juliet_java": "Line 8 correctly labeled CWE-481; clean control remained quiet.",
+        "reviewbench_java_pr": {
+          "scope_gold": 4,
+          "matched": 0,
+          "disputed_other_finding": 1
+        }
+      },
+      "report": "workbench/benchmarks/rsi_r9/REPORT.md"
+    },
+    {
+      "round": "R9 -> R9b discovery prompt experiment",
+      "date": "2026-12-04",
+      "status": "rejected",
+      "memory_promotions": [],
+      "decision_reason": "Both arms matched 0/4 in-scope reference issues on the known development PR. A separate four-case multi-method holdout showed identical core scores and no evidence for promotion.",
+      "dev_real_pr_matched": {
+        "baseline": 0,
+        "candidate": 0,
+        "reference_issues": 4
+      },
+      "holdout_results": {
+        "baseline": {
+          "planned": 4,
+          "incomplete": 0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "f1": 1.0,
+          "cwe_exact_acc": 0.5,
+          "loc_line_acc": 1.0,
+          "comment_score": 1.0,
+          "repair_rate": 1.0
+        },
+        "candidate": {
+          "planned": 4,
+          "incomplete": 0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "f1": 1.0,
+          "cwe_exact_acc": 0.5,
+          "loc_line_acc": 1.0,
+          "comment_score": 1.0,
+          "repair_rate": 1.0
+        }
+      },
+      "holdout_pareto_gate": {
+        "gate_passed": false,
+        "deltas": {
+          "f1": 0.0,
+          "cwe_exact_acc": 0.0,
+          "loc_line_acc": 0.0,
+          "comment_score": 0.0,
+          "repair_rate": 0.0
+        },
+        "improvements": [],
+        "regressions": [],
+        "unavailable": [],
+        "incomplete": false
+      },
+      "report": "workbench/benchmarks/rsi_r9b/REPORT.md"
+    },
+    {
+      "round": "R10 cross-file MR delivery and evidence",
+      "date": "2026-12-04",
+      "status": "engineering_released_semantic_candidate_not_promoted",
+      "memory_promotions": [],
+      "synthetic_first_run": {
+        "planned_cases_per_arm": 4,
+        "reference_issues": 2,
+        "raw_matches_baseline_candidate": [
+          1,
+          2
+        ],
+        "published_matches_baseline_candidate": [
+          0,
+          0
+        ],
+        "complete_reviews_baseline_candidate": [
+          2,
+          0
+        ]
+      },
+      "public_first_run": {
+        "planned_prs_per_arm": 2,
+        "reference_issues": 4,
+        "deliveries_per_arm": [
+          0,
+          0
+        ],
+        "provider_blocker_at_verification": "HTTP 403 insufficient quota"
+      },
+      "separate_engineering_replay": {
+        "unchanged_model_answers": true,
+        "published_reference_matches_baseline_candidate": [
+          0,
+          1
+        ],
+        "passing_assertions_for_recovered_performance_patch": 675
+      },
+      "decision": "workbench/benchmarks/rsi_r10/decision.json",
+      "report": "workbench/benchmarks/rsi_r10/REPORT.md"
+    },
+    {
+      "round": "R10 fixed-input repeat on the user's default model",
+      "date": "2026-12-04",
+      "review_model": "deepseek-v4.1-flash[1m]",
+      "status": "schema_clarified_semantic_guidance_not_promoted",
+      "memory_promotions": [],
+      "first_run": {
+        "planned_stages": 24,
+        "requested_model_receipts": 22,
+        "valid_model_stages": 19
+      },
+      "synthetic_first_run": {
+        "reference_issues": 2,
+        "specific_discovery_matches_baseline_candidate": [
+          0,
+          2
+        ],
+        "published_matches_baseline_candidate": [
+          0,
+          1
+        ],
+        "complete_reviews_baseline_candidate": [
+          2,
+          1
+        ]
+      },
+      "public_first_run": {
+        "reference_issues": 4,
+        "raw_matches_baseline_candidate": [
+          1,
+          2
+        ],
+        "published_matches_baseline_candidate": [
+          0,
+          0
+        ]
+      },
+      "scores": "workbench/benchmarks/rsi_r10/deepseek/scores.json",
+      "report": "workbench/benchmarks/rsi_r10/deepseek/REPORT.md"
+    },
+    {
+      "round": "R11 measured business and performance review retention",
+      "model": "deepseek-v4.1-flash[1m]",
+      "new_public_prs": 4,
+      "source_packets": 6,
+      "reference_issues": 15,
+      "shared_discovery_issues": 3,
+      "first_published_matches_baseline_candidate": [
+        1,
+        0
+      ],
+      "final_published_matches_baseline_candidate": [
+        1,
+        0
+      ],
+      "final_comments_baseline_candidate": [
+        7,
+        5
+      ],
+      "complete_reviews_baseline_candidate": [
+        2,
+        0
+      ],
+      "generic_adjudication_prompt_promoted": false,
+      "memory_promotions": [],
+      "engineering_changes": [
+        "Exact source edits for ordinary correctness and performance with the existing Git validation",
+        "Optional trusted measurement check that keeps conflicting interpretations pending without promoting them",
+        "Mechanism-level attribution of discovery, adjudication and patch losses"
+      ],
+      "scores": "workbench/benchmarks/rsi_r11/scores.json",
+      "report": "workbench/benchmarks/rsi_r11/REPORT.md"
+    },
+    {
+      "round": "R12 ordinary business and performance discovery and retention",
+      "date": "2026-12-05",
+      "review_model": "deepseek-v4.1-flash[1m]",
+      "new_public_prs": 3,
+      "new_controlled_java_repositories": 3,
+      "public_reference_issues": 4,
+      "public_primary_discovered_baseline_candidate": [
+        1,
+        1
+      ],
+      "public_primary_published_matches_baseline_candidate": [
+        1,
+        1
+      ],
+      "public_primary_qualified_repairs_baseline_candidate": [
+        0,
+        0
+      ],
+      "public_performance_reference_count": 0,
+      "fixture_primary_qualified_repairs_baseline_candidate": [
+        1,
+        1
+      ],
+      "fixture_same_answer_final_qualified_repairs_baseline_candidate": [
+        2,
+        2
+      ],
+      "generic_guidance_promoted": false,
+      "memory_promotions": [],
+      "release_scope": "Requested ordinary business or performance review. Preserve diagnosis, check patch behavior separately and disclose missing reviews.",
+      "decision": "workbench/benchmarks/rsi_r12/decision.json",
+      "report": "workbench/benchmarks/rsi_r12/REPORT.md"
+    },
+    {
+      "round": "R13",
+      "model": "deepseek-v4.1-flash[1m]",
+      "development_sources": [
+        "Defects4J",
+        "JETO-Bench"
+      ],
+      "first_public_refs": 4,
+      "first_public_formal": [
+        1,
+        1
+      ],
+      "second_public_refs": 2,
+      "second_public_formal": [
+        0,
+        0
+      ],
+      "default_changed": false,
+      "memory_promotions": [],
+      "tested_envelope_recovery": 1,
+      "calibrated_cost_decision": "visible confirmed diagnosis, exact patch withheld after failed theme control",
+      "report": "workbench/benchmarks/rsi_r13/REPORT.md"
     }
   ]
 }

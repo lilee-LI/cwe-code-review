@@ -17,6 +17,7 @@ import build_context_slice
 import build_repo_memory
 import inspect_repo
 import memory_retrieve
+import review_context
 import static_prefilter
 
 
@@ -30,6 +31,8 @@ def run_stage0(
     work_dir: Path | None = None,
     max_slice_lines: int = 300,
     max_stock_slices: int = 6,
+    context_bytes: int = review_context.DEFAULT_BYTES,
+    ordinary_paths: bool = False,
 ) -> dict[str, Any]:
     repo = repo.resolve()
     work_dir = (work_dir or (repo / ".review_work")).resolve()
@@ -65,6 +68,12 @@ def run_stage0(
         max_stock_slices=max_stock_slices,
     )
     timings_ms["build_context_slice"] = round((time.monotonic() - t2) * 1000, 2)
+
+    packet = None
+    if intake["mode"] == "mr":
+        started = time.monotonic()
+        packet = review_context.build(repo, intake, slices_manifest, work_dir, context_bytes)
+        timings_ms["review_context"] = round((time.monotonic() - started) * 1000, 2)
 
     t3 = time.monotonic()
     prefilter = static_prefilter.run_static_prefilter(
@@ -132,10 +141,8 @@ def run_stage0(
     total_deleted = sum(len(tf.get("deleted_hunks", [])) for tf in intake.get("target_files", []))
     hint_count = int(prefilter.get("hint_count", 0))
 
-    if hint_count == 0 and (
-        max_risk == 0
-        or (intake.get("mode") == "mr" and total_changed <= 15 and total_deleted == 0 and max_risk == 0)
-    ):
+    small_change = intake["mode"] != "mr" or (total_changed <= 15 and total_deleted == 0)
+    if hint_count == 0 and max_risk == 0 and small_change:
         routing_tier = "fast_low_risk"
     else:
         routing_tier = "deep_audit"
@@ -163,6 +170,26 @@ def run_stage0(
             "memory_priors": (work_dir / "02c_memory_priors.json").as_posix(),
         },
     }
+    if packet is not None:
+        summary["review_context"] = {k: packet[k] for k in ("bytes", "sha256", "complete")}
+        summary["review_context"]["omitted_sections"] = len(packet["omitted"])
+        summary["artifacts"]["review_context"] = (work_dir / review_context.PACK).as_posix()
+        summary["artifacts"]["review_context_index"] = (work_dir / review_context.INDEX).as_posix()
+    if ordinary_paths:
+        if intake["mode"] != "mr":
+            raise ValueError("--ordinary-paths requires a merge request or commit comparison")
+        from ordinary_review_paths import build as build_ordinary_paths
+        from ordinary_discovery_packets import build_packets
+        started = time.monotonic()
+        paths = build_ordinary_paths(repo, intake, slices_manifest, work_dir)
+        inputs = build_packets(repo, intake, work_dir)
+        summary["ordinary_paths"] = {"head": paths["head"], "packets": len(paths["paths"]),
+                                     "omitted_paths": paths["omitted_path_count"]}
+        summary["artifacts"]["ordinary_paths"] = (work_dir / "ordinary_paths/index.json").as_posix()
+        summary["ordinary_input_coverage"] = inputs["coverage"]
+        summary["artifacts"]["ordinary_discovery"] = (work_dir / "ordinary_discovery/index.json").as_posix()
+        timings_ms["ordinary_paths"] = round((time.monotonic() - started) * 1000, 2)
+        timings_ms["total"] = round(sum(v for k,v in timings_ms.items() if k != "total"), 2)
     (work_dir / "00_stage0_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return summary
 
@@ -178,6 +205,8 @@ def main() -> int:
     parser.add_argument("--work-dir", default=None, type=Path)
     parser.add_argument("--max-slice-lines", default=300, type=int)
     parser.add_argument("--max-stock-slices", default=6, type=int)
+    parser.add_argument("--context-bytes", default=review_context.DEFAULT_BYTES, type=int)
+    parser.add_argument("--ordinary-paths", action="store_true", help="prepare cross-file business and performance review packets for this MR")
     args = parser.parse_args()
 
     summary = run_stage0(
@@ -190,6 +219,8 @@ def main() -> int:
         work_dir=args.work_dir,
         max_slice_lines=args.max_slice_lines,
         max_stock_slices=args.max_stock_slices,
+        context_bytes=args.context_bytes,
+        ordinary_paths=args.ordinary_paths,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0

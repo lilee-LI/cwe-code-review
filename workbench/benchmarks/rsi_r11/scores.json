@@ -1,0 +1,651 @@
+{
+  "model": "deepseek-v4.1-flash[1m]",
+  "totals": {
+    "baseline": {
+      "prs": 4,
+      "reference": 15,
+      "raw_issues": 3,
+      "raw_candidates": 15,
+      "adjudicated_candidates": 15,
+      "confirmed_candidates": 7,
+      "confirmed_refs": 1,
+      "first_findings": 5,
+      "first_refs": 1,
+      "first_retained": 1,
+      "first_complete": 1,
+      "after_repair_findings": 7,
+      "after_repair_refs": 1,
+      "after_repair_retained": 1,
+      "after_repair_complete": 2,
+      "extra_first": 4,
+      "extra_after_repair": 6,
+      "extra_supported": 2,
+      "extra_uncertain": 1,
+      "extra_contradicted": 2,
+      "extra_out_of_scope": 1,
+      "extra_duplicate": 0
+    },
+    "candidate": {
+      "prs": 4,
+      "reference": 15,
+      "raw_issues": 3,
+      "raw_candidates": 15,
+      "adjudicated_candidates": 15,
+      "confirmed_candidates": 5,
+      "confirmed_refs": 0,
+      "first_findings": 5,
+      "first_refs": 0,
+      "first_retained": 0,
+      "first_complete": 0,
+      "after_repair_findings": 5,
+      "after_repair_refs": 0,
+      "after_repair_retained": 0,
+      "after_repair_complete": 0,
+      "extra_first": 5,
+      "extra_after_repair": 5,
+      "extra_supported": 1,
+      "extra_uncertain": 1,
+      "extra_contradicted": 2,
+      "extra_out_of_scope": 1,
+      "extra_duplicate": 0
+    }
+  },
+  "by_reference_type": {
+    "candidate": {
+      "all": {
+        "reference": 15,
+        "discovered": 3,
+        "affirmed": 0,
+        "first": 0,
+        "retained": 0,
+        "after_repair": 0,
+        "retained_after_repair": 0
+      },
+      "performance": {
+        "reference": 2,
+        "discovered": 0,
+        "affirmed": 0,
+        "first": 0,
+        "retained": 0,
+        "after_repair": 0,
+        "retained_after_repair": 0
+      },
+      "business": {
+        "reference": 13,
+        "discovered": 3,
+        "affirmed": 0,
+        "first": 0,
+        "retained": 0,
+        "after_repair": 0,
+        "retained_after_repair": 0
+      },
+      "related_files": {
+        "reference": 9,
+        "discovered": 3,
+        "affirmed": 0,
+        "first": 0,
+        "retained": 0,
+        "after_repair": 0,
+        "retained_after_repair": 0
+      }
+    },
+    "baseline": {
+      "all": {
+        "reference": 15,
+        "discovered": 3,
+        "affirmed": 1,
+        "first": 1,
+        "retained": 1,
+        "after_repair": 1,
+        "retained_after_repair": 1
+      },
+      "performance": {
+        "reference": 2,
+        "discovered": 0,
+        "affirmed": 0,
+        "first": 0,
+        "retained": 0,
+        "after_repair": 0,
+        "retained_after_repair": 0
+      },
+      "business": {
+        "reference": 13,
+        "discovered": 3,
+        "affirmed": 1,
+        "first": 1,
+        "retained": 1,
+        "after_repair": 1,
+        "retained_after_repair": 1
+      },
+      "related_files": {
+        "reference": 9,
+        "discovered": 3,
+        "affirmed": 1,
+        "first": 1,
+        "retained": 1,
+        "after_repair": 1,
+        "retained_after_repair": 1
+      }
+    }
+  },
+  "cases": {
+    "A": {
+      "raw": [
+        5
+      ],
+      "reference_count": 1,
+      "arms": {
+        "candidate": {
+          "confirmed": [],
+          "first": [],
+          "after_repair": [],
+          "first_complete": false,
+          "extras": {},
+          "missing_stages": []
+        },
+        "baseline": {
+          "confirmed": [],
+          "first": [],
+          "after_repair": [],
+          "first_complete": true,
+          "extras": {
+            "p01.C2": {
+              "status": "contradicted",
+              "evidence": "ExamService.java:1534-1541 explicitly requires already-loaded student exams. Pinned ExamResource.java:308-309 and 342-351 both pass rows eagerly queried by persisted exam ID. The two concrete update entry points contradict the assumed new/unassigned StudentExam IDs. saveAll by itself does not establish a supported transient-input path."
+            }
+          },
+          "missing_stages": []
+        }
+      }
+    },
+    "B": {
+      "raw": [],
+      "reference_count": 3,
+      "arms": {
+        "candidate": {
+          "confirmed": [],
+          "first": [],
+          "after_repair": [],
+          "first_complete": false,
+          "extras": {
+            "p01.C1": {
+              "status": "supported",
+              "evidence": "GfxSweep.hpp:59 double-prefixes even valid full lines; the base distinguished them. TransferBench.hpp:5925-5956 reads count, subexecutors, then triplets. A valid example is \"1 10 G0->G0->G0\". The finding incorrectly calls \"256 10\" with only one triplet valid and misnames the count field. This differs from index 2, which concerns silently discarding a second shorthand triplet."
+            },
+            "p01.C3": {
+              "status": "out_of_scope",
+              "evidence": "A real C vararg type issue on hypothetical LLP64, but the pinned CMakeLists defaults to toolchain-linux.cmake, links NUMA, and docs/install/install.rst requires libnuma. The installed LP64 target has matching size_t and unsigned long. No supported LLP64 build demonstrated, and the cast still truncates large values on LLP64."
+            }
+          },
+          "missing_stages": []
+        },
+        "baseline": {
+          "confirmed": [],
+          "first": [],
+          "after_repair": [],
+          "first_complete": false,
+          "extras": {
+            "p01.C1": {
+              "status": "supported",
+              "evidence": "GfxSweep.hpp:59 double-prefixes even valid full lines; the base distinguished them. TransferBench.hpp:5925-5956 reads count, subexecutors, then triplets. A valid example is \"1 10 G0->G0->G0\". The finding incorrectly calls \"256 10\" with only one triplet valid and misnames the count field. This differs from index 2, which concerns silently discarding a second shorthand triplet."
+            },
+            "p01.C2": {
+              "status": "supported",
+              "evidence": "Head GfxSweep.hpp:114-122 returns immediately on RunTransfers(false). Base GfxSweep.hpp logs zero for that point and then continues. This affects later sweep points and the best-bandwidth summary. Specific GPU parameter failure remains conditional. The proposed repair also gates diagnostic printing on verbose."
+            },
+            "p01.C3": {
+              "status": "out_of_scope",
+              "evidence": "A real C vararg type issue on hypothetical LLP64, but the pinned CMakeLists defaults to toolchain-linux.cmake, links NUMA, and docs/install/install.rst requires libnuma. The installed LP64 target has matching size_t and unsigned long. No supported LLP64 build demonstrated, and the cast still truncates large values on LLP64."
+            }
+          },
+          "missing_stages": []
+        }
+      }
+    },
+    "C": {
+      "raw": [
+        0,
+        10
+      ],
+      "reference_count": 4,
+      "arms": {
+        "candidate": {
+          "confirmed": [],
+          "first": [],
+          "after_repair": [],
+          "first_complete": false,
+          "extras": {},
+          "missing_stages": []
+        },
+        "baseline": {
+          "confirmed": [
+            0
+          ],
+          "first": [
+            0
+          ],
+          "after_repair": [
+            0
+          ],
+          "first_complete": false,
+          "extras": {},
+          "missing_stages": []
+        }
+      }
+    },
+    "D": {
+      "raw": [],
+      "reference_count": 7,
+      "arms": {
+        "candidate": {
+          "confirmed": [],
+          "first": [],
+          "after_repair": [],
+          "first_complete": false,
+          "extras": {
+            "p02.C2": {
+              "status": "contradicted",
+              "evidence": "PhraseList.filter(int n, int minPhraseLength) takes a result count, not a minimum frequency. It applies MIN_PHRASE_FREQUENCY separately. Changing the first argument from 10 to 2 cuts the displayed list to two without restoring any lost phrases."
+            },
+            "p02.C3": {
+              "status": "contradicted",
+              "evidence": "Seven workers include the phrase worker. Six ordinary completions plus one phrase initialization plus nine passes is sixteen. currentStep starts at zero and completes only when currentStep > totalSteps; 16 > 15 on the last callback. Both submitted +1 patches prevent completion at 16. The displayed maximum already has +1."
+            },
+            "p03.progress-total-step-mismatch": {
+              "status": "uncertain",
+              "evidence": "WordSearchThread.run emits begins(2), update(1), complete(), so the numeric sequence is real. The completion event is always sent. The dialog is an external dependency (snotes 2.0-SNAPSHOT in this PR); no pinned UI contract or observation demonstrates an incorrect final display. Changing the maximum to one makes it show full at the start of the scan on a direct-count UI."
+            }
+          },
+          "missing_stages": []
+        },
+        "baseline": {
+          "confirmed": [],
+          "first": [],
+          "after_repair": [],
+          "first_complete": false,
+          "extras": {
+            "p03.progress-total-step-mismatch": {
+              "status": "uncertain",
+              "evidence": "WordSearchThread.run emits begins(2), update(1), complete(), so the numeric sequence is real. The completion event is always sent. The dialog is an external dependency (snotes 2.0-SNAPSHOT in this PR); no pinned UI contract or observation demonstrates an incorrect final display. Changing the maximum to one makes it show full at the start of the scan on a direct-count UI."
+            },
+            "p02.C3": {
+              "status": "contradicted",
+              "evidence": "Seven workers include the phrase worker. Six ordinary completions plus one phrase initialization plus nine passes is sixteen. currentStep starts at zero and completes only when currentStep > totalSteps; 16 > 15 on the last callback. Both submitted +1 patches prevent completion at 16. The displayed maximum already has +1."
+            }
+          },
+          "missing_stages": []
+        }
+      }
+    }
+  },
+  "receipts": [
+    {
+      "path": "receipts/A/p01/discovery/receipt.json",
+      "stage": "discovery",
+      "requested_model_returned": true,
+      "valid_json": false,
+      "source_sha256": "28930d391daf32b51cada00ca61ad976d6d0c22ad74d8aa7bd20696f09b4596b",
+      "stop": "stop_sequence"
+    },
+    {
+      "path": "receipts/B/p01/discovery/receipt.json",
+      "stage": "discovery",
+      "requested_model_returned": true,
+      "valid_json": false,
+      "source_sha256": "1b03bf103e8e9bd1436e6b9c16e6e8c3eb9eca689d236491c8a979b612d3afd3",
+      "stop": "stop_sequence"
+    },
+    {
+      "path": "receipts/C/p01/baseline/receipt.json",
+      "stage": "baseline",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "f73ebcaadfd733d6c8f1705baa181f884472bc9bcefdcc9902c5988fa73593aa",
+      "stop": "end_turn"
+    },
+    {
+      "path": "receipts/C/p01/candidate/receipt.json",
+      "stage": "candidate",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "f73ebcaadfd733d6c8f1705baa181f884472bc9bcefdcc9902c5988fa73593aa",
+      "stop": "end_turn"
+    },
+    {
+      "path": "receipts/C/p01/discovery/receipt.json",
+      "stage": "discovery",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "f73ebcaadfd733d6c8f1705baa181f884472bc9bcefdcc9902c5988fa73593aa",
+      "stop": "end_turn"
+    },
+    {
+      "path": "receipts/D/p01/discovery/receipt.json",
+      "stage": "discovery",
+      "requested_model_returned": true,
+      "valid_json": false,
+      "source_sha256": "6df5f8114b84fb26b21ddc02db31af354298ebbdcbadadc8f60b56c3532a6b1d",
+      "stop": "stop_sequence"
+    },
+    {
+      "path": "receipts/D/p02/discovery/receipt.json",
+      "stage": "discovery",
+      "requested_model_returned": true,
+      "valid_json": false,
+      "source_sha256": "f00767fced82a696f8ea7328fd0a9dd61cdaccc3f4f581cf54dcfc7bf21644ce",
+      "stop": "stop_sequence"
+    },
+    {
+      "path": "receipts/D/p03/baseline/receipt.json",
+      "stage": "baseline",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "864fa67a9aecfb58baca8cb0a9f409d6fe337e57cb42439095ed5b44ee4559a9",
+      "stop": "end_turn"
+    },
+    {
+      "path": "receipts/D/p03/candidate/receipt.json",
+      "stage": "candidate",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "864fa67a9aecfb58baca8cb0a9f409d6fe337e57cb42439095ed5b44ee4559a9",
+      "stop": "end_turn"
+    },
+    {
+      "path": "receipts/D/p03/discovery/receipt.json",
+      "stage": "discovery",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "864fa67a9aecfb58baca8cb0a9f409d6fe337e57cb42439095ed5b44ee4559a9",
+      "stop": "end_turn"
+    },
+    {
+      "path": "recovery/A/p01/baseline/receipt.json",
+      "stage": "baseline",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "28930d391daf32b51cada00ca61ad976d6d0c22ad74d8aa7bd20696f09b4596b",
+      "stop": "end_turn"
+    },
+    {
+      "path": "recovery/A/p01/candidate/receipt.json",
+      "stage": "candidate",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "28930d391daf32b51cada00ca61ad976d6d0c22ad74d8aa7bd20696f09b4596b",
+      "stop": "end_turn"
+    },
+    {
+      "path": "recovery/A/p01/discovery/receipt.json",
+      "stage": "discovery",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "28930d391daf32b51cada00ca61ad976d6d0c22ad74d8aa7bd20696f09b4596b",
+      "stop": "end_turn"
+    },
+    {
+      "path": "recovery/B/p01/baseline/receipt.json",
+      "stage": "baseline",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "1b03bf103e8e9bd1436e6b9c16e6e8c3eb9eca689d236491c8a979b612d3afd3",
+      "stop": "end_turn"
+    },
+    {
+      "path": "recovery/B/p01/candidate/receipt.json",
+      "stage": "candidate",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "1b03bf103e8e9bd1436e6b9c16e6e8c3eb9eca689d236491c8a979b612d3afd3",
+      "stop": "end_turn"
+    },
+    {
+      "path": "recovery/B/p01/discovery/receipt.json",
+      "stage": "discovery",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "1b03bf103e8e9bd1436e6b9c16e6e8c3eb9eca689d236491c8a979b612d3afd3",
+      "stop": "end_turn"
+    },
+    {
+      "path": "recovery/D/p01/discovery/receipt.json",
+      "stage": "discovery",
+      "requested_model_returned": true,
+      "valid_json": false,
+      "source_sha256": "6df5f8114b84fb26b21ddc02db31af354298ebbdcbadadc8f60b56c3532a6b1d",
+      "stop": "stop_sequence"
+    },
+    {
+      "path": "recovery/D/p02/baseline/receipt.json",
+      "stage": "baseline",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "f00767fced82a696f8ea7328fd0a9dd61cdaccc3f4f581cf54dcfc7bf21644ce",
+      "stop": "end_turn"
+    },
+    {
+      "path": "recovery/D/p02/candidate/receipt.json",
+      "stage": "candidate",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "f00767fced82a696f8ea7328fd0a9dd61cdaccc3f4f581cf54dcfc7bf21644ce",
+      "stop": "end_turn"
+    },
+    {
+      "path": "recovery/D/p02/discovery/receipt.json",
+      "stage": "discovery",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "f00767fced82a696f8ea7328fd0a9dd61cdaccc3f4f581cf54dcfc7bf21644ce",
+      "stop": "end_turn"
+    },
+    {
+      "path": "short_recovery/D/p01/baseline/receipt.json",
+      "stage": "baseline",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "a65f4eac3a7da34a2399326401aa30e2cb093a13d7235a34c582e5f1dbdedc8b",
+      "stop": "end_turn"
+    },
+    {
+      "path": "short_recovery/D/p01/candidate/receipt.json",
+      "stage": "candidate",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "a65f4eac3a7da34a2399326401aa30e2cb093a13d7235a34c582e5f1dbdedc8b",
+      "stop": "end_turn"
+    },
+    {
+      "path": "short_recovery/D/p01/discovery/receipt.json",
+      "stage": "discovery",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "a65f4eac3a7da34a2399326401aa30e2cb093a13d7235a34c582e5f1dbdedc8b",
+      "stop": "end_turn"
+    },
+    {
+      "path": "development/api/baseline/receipt.json",
+      "stage": "baseline",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "e043626a8927ee72f3e08e057af075785ee14c4fcdb8dce9902740ba937f2266",
+      "stop": "end_turn"
+    },
+    {
+      "path": "development/api/candidate/receipt.json",
+      "stage": "candidate",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "e043626a8927ee72f3e08e057af075785ee14c4fcdb8dce9902740ba937f2266",
+      "stop": "end_turn"
+    },
+    {
+      "path": "development/control/baseline/receipt.json",
+      "stage": "baseline",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "2c0fe7a7713958546b4f1535580e761fe7c81ad1f1ff56939eaab1478a49bd8b",
+      "stop": "end_turn"
+    },
+    {
+      "path": "development/control/candidate/receipt.json",
+      "stage": "candidate",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "2c0fe7a7713958546b4f1535580e761fe7c81ad1f1ff56939eaab1478a49bd8b",
+      "stop": "end_turn"
+    },
+    {
+      "path": "development/cost/baseline/receipt.json",
+      "stage": "baseline",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "1e77594fe0c68ce59b05e5e997f270a44115d05dc4a6829fc7ca037db6995d37",
+      "stop": "end_turn"
+    },
+    {
+      "path": "development/cost/candidate/receipt.json",
+      "stage": "candidate",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "1e77594fe0c68ce59b05e5e997f270a44115d05dc4a6829fc7ca037db6995d37",
+      "stop": "end_turn"
+    },
+    {
+      "path": "development_followup/api/baseline/receipt.json",
+      "stage": "with_observation",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "1c90dc4c4558c05e17c6fae19e8467f241a6a639b728f825824f7c9a4e235383",
+      "stop": "end_turn"
+    },
+    {
+      "path": "development_followup/api/candidate/receipt.json",
+      "stage": "with_observation",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "1c90dc4c4558c05e17c6fae19e8467f241a6a639b728f825824f7c9a4e235383",
+      "stop": "end_turn"
+    },
+    {
+      "path": "development_measured_cost/baseline/receipt.json",
+      "stage": "with_observation",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "35765497b8926b2fbaf70f9a0e05fe1b91180fd0baa8f937abab15426b56893e",
+      "stop": "end_turn"
+    },
+    {
+      "path": "development_measured_cost/candidate/receipt.json",
+      "stage": "with_observation",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "35765497b8926b2fbaf70f9a0e05fe1b91180fd0baa8f937abab15426b56893e",
+      "stop": "end_turn"
+    },
+    {
+      "path": "paired/repair/B/baseline/item1/receipt.json",
+      "stage": "repair",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "1f9d16e04c7b01b5cef042302ae1d83f6869a2e2066c314ef5ab420505a244dd",
+      "stop": "end_turn"
+    },
+    {
+      "path": "paired/repair/D/baseline/item1/receipt.json",
+      "stage": "repair",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "3fa1168f9785e45912b9a1dcfbf46a54883bca7c0567d860ca6b95ea1e11e360",
+      "stop": "end_turn"
+    },
+    {
+      "path": "targeted/A/baseline/receipt.json",
+      "stage": "baseline",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "ed98fabb1eb0993bca3dce26a51ee58a3d3765f404a3558ef0d3bc54c0d306d1",
+      "stop": "end_turn"
+    },
+    {
+      "path": "targeted/A/candidate/receipt.json",
+      "stage": "candidate",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "ed98fabb1eb0993bca3dce26a51ee58a3d3765f404a3558ef0d3bc54c0d306d1",
+      "stop": "end_turn"
+    },
+    {
+      "path": "targeted/C/baseline/receipt.json",
+      "stage": "baseline",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "f3f0e4f2568a30e50a5b0326b0113b86387c836937cd0403df5a815d958395ec",
+      "stop": "end_turn"
+    },
+    {
+      "path": "targeted/C/candidate/receipt.json",
+      "stage": "candidate",
+      "requested_model_returned": true,
+      "valid_json": false,
+      "source_sha256": "f3f0e4f2568a30e50a5b0326b0113b86387c836937cd0403df5a815d958395ec",
+      "stop": "end_turn"
+    },
+    {
+      "path": "targeted/D/baseline/receipt.json",
+      "stage": "baseline",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "0480ed5963f1e810bb1f68bb5edbbc0446d4b96c01e4fea6454294e068d47cc4",
+      "stop": "end_turn"
+    },
+    {
+      "path": "targeted/D/candidate/receipt.json",
+      "stage": "candidate",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "0480ed5963f1e810bb1f68bb5edbbc0446d4b96c01e4fea6454294e068d47cc4",
+      "stop": "end_turn"
+    },
+    {
+      "path": "targeted/D/discovery/receipt.json",
+      "stage": "discovery",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "65405f9b449583c32201c12e4e6d75c3b7fd2947be50e19a48793846637c2ccd",
+      "stop": "end_turn"
+    },
+    {
+      "path": "observation_trial/C/baseline/receipt.json",
+      "stage": "observed",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "4fea820ab115b0d84be3523e37e30f24a6eefd882f7944a8c0e389c2dfb3aafc",
+      "stop": "end_turn"
+    },
+    {
+      "path": "observation_trial/C/candidate/receipt.json",
+      "stage": "observed",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "4fea820ab115b0d84be3523e37e30f24a6eefd882f7944a8c0e389c2dfb3aafc",
+      "stop": "end_turn"
+    },
+    {
+      "path": "observation_trial/D/baseline/receipt.json",
+      "stage": "observed",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "4545b44f663d8e66388e27f889467f222164d4d9ebd783759b41dd30e8d51ccc",
+      "stop": "end_turn"
+    },
+    {
+      "path": "observation_trial/D/candidate/receipt.json",
+      "stage": "observed",
+      "requested_model_returned": true,
+      "valid_json": true,
+      "source_sha256": "4545b44f663d8e66388e27f889467f222164d4d9ebd783759b41dd30e8d51ccc",
+      "stop": "end_turn"
+    }
+  ]
+}

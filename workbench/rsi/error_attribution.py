@@ -33,6 +33,10 @@ def attribute_errors(cases: list[dict[str, Any]], line_tolerance: int = 5) -> di
         lang = case.get("language", "unknown")
         mode = case.get("mode", "stock")
         pred_doc = case.get("predicted") or {}
+        if (not isinstance(pred_doc, dict) or not isinstance(pred_doc.get("findings"), list)
+                or pred_doc.get("review_status", "complete") != "complete"):
+            record(cid, lang, "INCOMPLETE_DELIVERY", "Missing or incomplete review artifact.")
+            continue
         preds = pred_doc.get("findings", [])
         filtered = pred_doc.get("filtered_out", [])
         gts = case.get("ground_truth", [])
@@ -53,7 +57,8 @@ def attribute_errors(cases: list[dict[str, Any]], line_tolerance: int = 5) -> di
                     if _norm_file(str(ploc.get("file", ""))) == gt_file:
                         ps = int(ploc.get("start_line") or 0)
                         pe = int(ploc.get("end_line") or ps)
-                        if not (pe + line_tolerance < gt_s or gt_e + line_tolerance < ps):
+                        no_line_match = gt_s <= 0 and bool(gt_cwe) and str(p.get("primary_cwe", "")).upper() == gt_cwe
+                        if no_line_match or (gt_s > 0 and ps > 0 and not (pe + line_tolerance < gt_s or gt_e + line_tolerance < ps)):
                             matched_idx = pi
                             break
                 if matched_idx is not None:
@@ -110,7 +115,7 @@ def attribute_errors(cases: list[dict[str, Any]], line_tolerance: int = 5) -> di
             p_root = p.get("root_cause_location") or {}
             ps = int(p_root.get("start_line") or 0)
             pe = int(p_root.get("end_line") or ps)
-            if pe + line_tolerance < gt_s or gt_e + line_tolerance < ps:
+            if gt_s > 0 and (pe + line_tolerance < gt_s or gt_e + line_tolerance < ps):
                 record(cid, lang, "LOC_DRIFT_OR_SINK", f"Root cause line {ps}-{pe} drifted from {gt_s}-{gt_e} (only sink matched).")
 
             g = p.get("grounding") or {}

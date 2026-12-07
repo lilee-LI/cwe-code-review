@@ -10,6 +10,9 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from java_call_evidence import JavaCallIndex
+from review_tree import source_root
+
 CONTROL_KEYWORDS = {
     "if", "else", "for", "while", "switch", "catch", "synchronized", "try", "finally",
     "do", "return", "sizeof", "alignof", "decltype", "static_assert", "typeof",
@@ -465,17 +468,42 @@ def build_context_slices(
     max_callers: int = 8,
     max_stock_slices: int = 6,
 ) -> dict[str, Any]:
-    repo = repo.resolve()
+    repo = source_root(repo, intake)
     slices_dir = work_dir / "slices"
     slices_dir.mkdir(parents=True, exist_ok=True)
     mode = intake["mode"]
     all_sources = intake.get("all_source_files", [])
+    java_index = None
+    if any(f["language"] == "java" for f in intake.get("target_files", [])):
+        java_sources = {s for s in all_sources if s.endswith(".java")}
+        if not java_sources or mode == "stock":
+            # Stock intake can be restricted to one file. Index filenames once so its
+            # unchanged helpers can be opened on demand, without scanning every body.
+            for directory, dirs, names in os.walk(repo):
+                dirs[:] = [d for d in dirs if d not in IGNORED_WALK_DIRS and not d.startswith(".")]
+                for name in names:
+                    candidate = Path(directory, name)
+                    if name.endswith(".java") and not candidate.is_symlink():
+                        java_sources.add(candidate.relative_to(repo).as_posix())
+        java_sources.update(f["path"] for f in intake.get("target_files", [])
+                            if f["language"] == "java" and not f.get("deleted"))
+        java_index = JavaCallIndex(repo, [p for p in java_sources if (repo / p).is_file() and not _is_test_source(p)])
 
     slices: list[dict[str, Any]] = []
     coverage_files: list[dict[str, Any]] = []
     omitted_low_risk: list[dict[str, Any]] = []
     spans_cache: dict[str, tuple[list[str], list[dict[str, Any]]]] = {}
     slice_idx = 0
+
+    def call_context(source, path, window, lang, function_name=None):
+        if lang == "java":
+            blocks, meta, edges = java_index.collect(
+                path, window["start_line"], window["end_line"], set(window.get("changed_lines_in_slice", [])),
+                function_name, format_numbered_lines)
+            return blocks, meta, {"java_call_edges": edges}
+        blocks, meta = _collect_inline_callees(
+            repo, source, path, window["start_line"], window["end_line"], lang, all_sources, spans_cache)
+        return blocks, meta, {}
 
     for entry in intake.get("target_files", []):
         rel = entry["path"]
@@ -560,17 +588,20 @@ def build_context_slices(
                     m.group(1) for m in CALL_EXPR_RE.finditer(fn_code)
                     if m.group(1) not in CONTROL_KEYWORDS and m.group(1) != win["symbol"]
                 })[:20]
-                callers = _find_repo_callers(repo, win["symbol"], rel, all_sources, max_callers)
+                callers = _find_repo_callers(repo, win["symbol"], rel, all_sources,
+                                             max_callers * 3 if lang == "java" else max_callers)
+                if lang == "java":
+                    callers = java_index.callers(callers, rel, win["start_line"], win["end_line"], win["symbol"], max_callers)
                 slice_file = slices_dir / f"{slice_id}.txt"
                 cfg_blocks = _collect_referenced_configs(repo, fn_code)
-                callee_blocks, inlined_callees = _collect_inline_callees(
-                    repo, fn_code, rel, win["start_line"], win["end_line"], lang, all_sources, spans_cache
-                )
+                callee_blocks, inlined_callees, call_meta = call_context(
+                    fn_code, rel, win, lang, win["symbol"] if win["kind"] == "mr_changed_function" else None)
                 header_info = [
                     f"=== {slice_id} | {rel} ({lang}) | symbol={win['symbol']} | lines={win['start_line']}-{win['end_line']} ===",
                     f"MR changed lines: {win['changed_lines_in_slice']}",
                     f"Deleted hunks in file: {json.dumps(entry.get('deleted_hunks', []), ensure_ascii=False)}",
-                    f"1-hop callers in repo: {json.dumps(callers, ensure_ascii=False)}",
+                    ("Callers matched to source declarations" if lang == "java" else "1-hop callers in repo")
+                    + f": {json.dumps(callers, ensure_ascii=False)}",
                     f"Callees referenced: {callees}",
                     "",
                     numbered,
@@ -589,9 +620,11 @@ def build_context_slices(
                     "start_line": win["start_line"],
                     "end_line": win["end_line"],
                     "changed_lines": win["changed_lines_in_slice"],
+                    "risk_score": len(RISK_KEYWORDS_RE.findall(fn_code)),
                     "callers": callers,
                     "callees": callees,
                     "inlined_callees": inlined_callees,
+                    **call_meta,
                     "slice_path": slice_file.relative_to(work_dir).as_posix(),
                 })
         else:
@@ -655,9 +688,7 @@ def build_context_slices(
                 slice_file = slices_dir / f"{slice_id}.txt"
                 raw_chunk = "\n".join(lines[win["start_line"] - 1 : win["end_line"]])
                 cfg_blocks = _collect_referenced_configs(repo, raw_chunk)
-                callee_blocks, inlined_callees = _collect_inline_callees(
-                    repo, raw_chunk, rel, win["start_line"], win["end_line"], lang, all_sources, spans_cache
-                )
+                callee_blocks, inlined_callees, call_meta = call_context(raw_chunk, rel, win, lang)
                 chunk_text = f"=== {slice_id} | {rel} ({lang}) | symbols=[{win['symbol']}] | lines={win['start_line']}-{win['end_line']} | risk={win['risk_score']} ===\n\n{numbered}\n"
                 if callee_blocks:
                     chunk_text += "\n" + "\n\n".join(callee_blocks) + "\n"
@@ -674,9 +705,19 @@ def build_context_slices(
                     "end_line": win["end_line"],
                     "risk_score": win["risk_score"],
                     "inlined_callees": inlined_callees,
+                    **call_meta,
                     "slice_path": slice_file.relative_to(work_dir).as_posix(),
                 })
 
+    manifest_path = work_dir / "02_context_slices.json"
+    # Only retire files owned by the previous manifest. Keep unrelated files intact.
+    if manifest_path.is_file():
+        prior = json.loads(manifest_path.read_text(encoding="utf-8"))
+        active = {row["slice_path"] for row in slices}
+        for row in prior.get("slices", []):
+            rel = row.get("slice_path", "")
+            if rel not in active and re.fullmatch(r"slices/SLICE-[0-9]+\.txt", rel):
+                (work_dir / rel).unlink(missing_ok=True)
     manifest = {
         "schema_version": 1,
         "artifact_kind": "context_slices",

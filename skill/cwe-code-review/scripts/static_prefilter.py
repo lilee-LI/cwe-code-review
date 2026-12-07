@@ -10,6 +10,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from review_tree import source_root
+
 DEFAULT_RULES_PATH = Path(__file__).resolve().parent.parent / "configs" / "hazard_rules.json"
 
 
@@ -345,7 +347,7 @@ def run_static_prefilter(
     work_dir: Path | None = None,
     enable_optional_tools: bool = False,
 ) -> dict[str, Any]:
-    repo = repo.resolve()
+    repo = source_root(repo, intake)
     rules = json.loads(rules_path.read_text(encoding="utf-8")).get("rules", [])
     mode = intake.get("mode", "stock")
 
